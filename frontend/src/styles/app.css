@@ -134,3 +134,46 @@ body {
 
 /* 管理端里 el-drawer / el-dialog 需要覆盖整个 admin-frame */
 .admin-frame .el-overlay { position: absolute; }
+
+/* ---- 语义化按钮重置、键盘焦点与禁用态 ---- */
+button.btn,
+button.dbtn,
+button.send,
+button.switch,
+button.s,
+button.o,
+button.trail-btn {
+  font-family: inherit;
+  cursor: pointer;
+}
+button.btn:not(.btn-ghost),
+button.send,
+button.switch {
+  border: 0;
+}
+button.switch {
+  padding: 0;
+}
+button.trail-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+button.btn:disabled,
+button.dbtn:disabled,
+button.send:disabled,
+button.switch:disabled,
+button.s:disabled,
+button.o:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  box-shadow: none;
+}

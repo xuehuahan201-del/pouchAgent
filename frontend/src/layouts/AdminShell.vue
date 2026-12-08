@@ -1,11 +1,19 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import UiIcon from '../components/ui/UiIcon'
 
 const route = useRoute()
+const bodyEl = ref<HTMLElement | null>(null)
 const active = computed(() => (route.meta.active as string) || '')
 const title = computed(() => (route.meta.title as string) || '')
+
+watch(
+  () => route.fullPath,
+  () => {
+    if (bodyEl.value) bodyEl.value.scrollTop = 0
+  }
+)
 
 const NAV = [
   { grp: '总览', items: [{ key: 'dashboard', label: '数据概览', icon: 'grid', to: '/admin/dashboard' }] },
@@ -78,7 +86,7 @@ const NAV = [
           </div>
         </header>
 
-        <div class="admin-body">
+        <div ref="bodyEl" class="admin-body">
           <router-view v-slot="{ Component }">
             <transition name="fade-slide" mode="out-in">
               <component :is="Component" />

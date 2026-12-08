@@ -1,26 +1,37 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onBeforeUnmount, reactive, ref } from 'vue'
 import UiIcon from '../../components/ui/UiIcon'
 import { aiModels, modelFallback } from '../../mock'
 
-const chat = aiModels.find((m) => m.scene === 'chat')!
-const vision = aiModels.find((m) => m.scene === 'vision')!
-const embed = aiModels.find((m) => m.scene === 'embedding')!
+const chat = reactive({ ...aiModels.find((m) => m.scene === 'chat')! })
+const vision = reactive({ ...aiModels.find((m) => m.scene === 'vision')! })
+const embed = reactive({ ...aiModels.find((m) => m.scene === 'embedding')! })
+const chatTimeout = ref(30)
 
 const endpoint = 'https://dashscope.aliyuncs.com/compatible-mode/v1'
 const fallbackOn = ref(true)
 
-const testing = ref<string | null>(null)
+const testing = reactive<Record<string, boolean>>({})
 const testResult = ref<Record<string, string>>({})
+const testTimers = new Map<string, number>()
 
 function testModel(key: string, latency: string) {
-  testing.value = key
+  const prev = testTimers.get(key)
+  if (prev !== undefined) window.clearTimeout(prev)
+  testing[key] = true
   testResult.value[key] = '测试中…'
-  window.setTimeout(() => {
+  const id = window.setTimeout(() => {
+    testTimers.delete(key)
     testResult.value[key] = `200 OK · ${latency}`
-    testing.value = null
+    testing[key] = false
   }, 700)
+  testTimers.set(key, id)
 }
+
+onBeforeUnmount(() => {
+  testTimers.forEach((id) => window.clearTimeout(id))
+  testTimers.clear()
+})
 
 const keyRows = [
   { user: '晓雨', key: 'sk-••••••••3f9a', quota: 68, last: '2 分钟前', configured: true },
@@ -50,7 +61,7 @@ const keyRows = [
         <div class="mono tiny" style="margin-top: 2px">{{ endpoint }}</div>
       </div>
       <span class="dtag ok">OpenAI 兼容 · LangChain ChatOpenAI</span>
-      <span class="dbtn"><UiIcon name="edit" :size="13" />修改</span>
+      <button type="button" class="dbtn"><UiIcon name="edit" :size="13" />修改</button>
     </div>
 
     <div class="dgrid dgrid-2" style="margin-top: 14px">
@@ -76,7 +87,7 @@ const keyRows = [
           </div>
           <div>
             <div class="tiny" style="margin-bottom: 6px">超时（秒）</div>
-            <el-input-number :model-value="30" :min="5" :max="180" style="width: 100%" />
+            <el-input-number v-model="chatTimeout" :min="5" :max="180" style="width: 100%" />
           </div>
         </div>
         <div class="divider" />
@@ -89,10 +100,10 @@ const keyRows = [
           <span class="dtag mute">周报摘要</span>
         </div>
         <div class="hstack" style="margin-top: 14px">
-          <span class="dbtn acc" :style="{ opacity: testing === 'chat' ? 0.6 : 1 }" @click="testModel('chat', '1.2s')">
+          <button type="button" class="dbtn acc" :disabled="testing.chat" @click="testModel('chat', '1.2s')">
             <UiIcon name="play" :size="13" />连通性测试
-          </span>
-          <span class="dbtn">保存</span>
+          </button>
+          <button type="button" class="dbtn">保存</button>
           <span class="grow" />
           <span class="tiny">{{ testResult.chat ?? '上次测试 1.2s · 200 OK' }}</span>
         </div>
@@ -132,8 +143,10 @@ const keyRows = [
           <div style="line-height: 1.5">多模态请求下 json_schema 会自动降级为 json_object，解析层已统一处理两种模式。</div>
         </div>
         <div class="hstack" style="margin-top: 12px">
-          <span class="dbtn acc" @click="testModel('vision', '2.9s')"><UiIcon name="play" :size="13" />连通性测试</span>
-          <span class="dbtn">保存</span>
+          <button type="button" class="dbtn acc" :disabled="testing.vision" @click="testModel('vision', '2.9s')">
+            <UiIcon name="play" :size="13" />连通性测试
+          </button>
+          <button type="button" class="dbtn">保存</button>
           <span class="grow" />
           <span class="tiny">{{ testResult.vision ?? '上次测试 2.9s' }}</span>
         </div>
@@ -165,8 +178,10 @@ const keyRows = [
           </div>
         </div>
         <div class="hstack" style="margin-top: 14px">
-          <span class="dbtn acc" @click="testModel('embed', '0.3s')"><UiIcon name="play" :size="13" />连通性测试</span>
-          <span class="dbtn">保存</span>
+          <button type="button" class="dbtn acc" :disabled="testing.embed" @click="testModel('embed', '0.3s')">
+            <UiIcon name="play" :size="13" />连通性测试
+          </button>
+          <button type="button" class="dbtn">保存</button>
           <span class="grow" />
           <span class="tiny">{{ testResult.embed ?? '' }}</span>
         </div>
@@ -191,17 +206,27 @@ const keyRows = [
             </span>
             <span class="grow" />
             <span class="tiny">{{ i === 0 ? '1.2s' : i === 1 ? '未实测' : '—' }}</span>
-            <span
+            <button
               v-if="i > 0"
+              type="button"
               class="dbtn"
               style="height: 24px; font-size: 10.5px; padding: 0 8px"
+              :disabled="testing[name]"
               @click="testModel(name, i === 1 ? '1.6s' : '2.2s')"
-            >测试</span>
+            >测试</button>
           </div>
         </div>
         <div class="divider" />
         <div class="hstack">
-          <span class="switch" :class="{ on: fallbackOn }" @click="fallbackOn = !fallbackOn" />
+          <button
+            type="button"
+            role="switch"
+            :aria-checked="fallbackOn"
+            aria-label="主模型超时或限流时自动降级"
+            class="switch"
+            :class="{ on: fallbackOn }"
+            @click="fallbackOn = !fallbackOn"
+          />
           <span class="tiny">主模型超时/限流时自动降级（最多 2 次）</span>
         </div>
 <div v-if="testResult['qwen-turbo']" class="tiny" style="margin-top: 8px; color: var(--income)">

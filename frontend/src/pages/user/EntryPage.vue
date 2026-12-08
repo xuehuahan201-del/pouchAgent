@@ -49,8 +49,8 @@ function save() {
 
     <div class="page">
       <div class="type-toggle">
-        <button :class="{ on: direction === 'expense', exp: direction === 'expense' }" @click="direction = 'expense'">支出</button>
-        <button :class="{ on: direction === 'income', inc: direction === 'income' }" @click="direction = 'income'">收入</button>
+        <button type="button" :class="{ on: direction === 'expense', exp: direction === 'expense' }" :aria-pressed="direction === 'expense'" @click="direction = 'expense'">支出</button>
+        <button type="button" :class="{ on: direction === 'income', inc: direction === 'income' }" :aria-pressed="direction === 'income'" @click="direction = 'income'">收入</button>
       </div>
 
       <div class="input big-amount" style="background: #fff; margin-bottom: 18px">
@@ -70,12 +70,14 @@ function save() {
           <button
             v-for="c in topCategories"
             :key="c.id"
+            type="button"
             :class="{ on: categoryId === c.id }"
+            :aria-pressed="categoryId === c.id"
             @click="categoryId = c.id"
           >
             <span class="icon-bubble" :class="BUBBLE[c.name]"><UiIcon :name="c.icon" :size="19" /></span>{{ c.name }}
           </button>
-          <button>
+          <button type="button">
             <span class="icon-bubble"><UiIcon name="more" :size="19" /></span>更多
           </button>
         </div>
@@ -125,15 +127,23 @@ function save() {
             </div>
           </div>
           <span class="grow" />
-          <span class="switch" :class="{ on: inBudget }" @click="inBudget = !inBudget" />
+          <button
+            type="button"
+            role="switch"
+            :aria-checked="inBudget"
+            aria-label="计入预算"
+            class="switch"
+            :class="{ on: inBudget }"
+            @click="inBudget = !inBudget"
+          />
         </div>
       </div>
 
       <div class="hstack" style="gap: 10px; margin-top: 22px">
-        <div class="btn grow">存草稿</div>
-        <div class="btn btn-primary grow" style="flex: 2" @click="save">
+        <button type="button" class="btn grow">存草稿</button>
+        <button type="button" class="btn btn-primary grow" style="flex: 2" :disabled="amountCent <= 0" @click="save">
           <UiIcon name="check" :size="17" />确认记账 {{ sign }}{{ yuan(amountCent) }}
-        </div>
+        </button>
       </div>
 
       <div class="tiny" style="text-align: center; margin-top: 14px">

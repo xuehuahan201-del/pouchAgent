@@ -27,48 +27,64 @@ function submit() {
 
     <div class="page" style="padding-top: 26px">
       <div class="seg" style="margin-bottom: 20px">
-        <button :class="{ on: mode === 'login' }" @click="mode = 'login'">登录</button>
-        <button :class="{ on: mode === 'register' }" @click="mode = 'register'">注册</button>
+        <button type="button" :class="{ on: mode === 'login' }" :aria-pressed="mode === 'login'" @click="mode = 'login'">登录</button>
+        <button type="button" :class="{ on: mode === 'register' }" :aria-pressed="mode === 'register'" @click="mode = 'register'">注册</button>
       </div>
 
-      <div class="field">
-        <label>账号</label>
-        <div class="input">
-          <UiIcon name="user" :size="18" style="color: var(--ink-400)" />
-          <input v-model="form.account" placeholder="手机号或账号" autocomplete="username" />
-          <span v-if="form.account" class="trail">
-            <UiIcon name="check" :size="14" style="color: var(--income)" />
-          </span>
+      <form @submit.prevent="submit">
+        <div class="field">
+          <label>账号</label>
+          <div class="input">
+            <UiIcon name="user" :size="18" style="color: var(--ink-400)" />
+            <input v-model="form.account" placeholder="手机号或账号" autocomplete="username" />
+            <span v-if="form.account" class="trail">
+              <UiIcon name="check" :size="14" style="color: var(--income)" />
+            </span>
+          </div>
         </div>
-      </div>
 
-      <div class="field">
-        <label>密码</label>
-        <div class="input">
-          <UiIcon name="key" :size="18" style="color: var(--ink-400)" />
-          <input
-            v-model="form.password"
-            :type="showPassword ? 'text' : 'password'"
-            placeholder="至少 8 位"
-            autocomplete="current-password"
-          />
-          <span class="trail" style="cursor: pointer" @click="showPassword = !showPassword">
-            <UiIcon name="eye" :size="15" />
-          </span>
+        <div class="field">
+          <label>密码</label>
+          <div class="input">
+            <UiIcon name="key" :size="18" style="color: var(--ink-400)" />
+            <input
+              v-model="form.password"
+              :type="showPassword ? 'text' : 'password'"
+              placeholder="至少 8 位"
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              class="trail trail-btn"
+              :aria-label="showPassword ? '隐藏密码' : '显示密码'"
+              :aria-pressed="showPassword"
+              @click="showPassword = !showPassword"
+            >
+              <UiIcon name="eye" :size="15" />
+            </button>
+          </div>
         </div>
-      </div>
 
-      <div class="hstack" style="margin: 4px 0 20px">
-        <div class="hstack" style="gap: 6px; font-size: 11.5px; color: var(--ink-500)">
-          <span class="switch" :class="{ on: remember }" @click="remember = !remember" />记住我 7 天
+        <div class="hstack" style="margin: 4px 0 20px">
+          <div class="hstack" style="gap: 6px; font-size: 11.5px; color: var(--ink-500)">
+            <button
+              type="button"
+              role="switch"
+              :aria-checked="remember"
+              aria-label="记住我 7 天"
+              class="switch"
+              :class="{ on: remember }"
+              @click="remember = !remember"
+            />记住我 7 天
+          </div>
+          <span class="grow" />
+          <span style="font-size: 11.5px; color: var(--brand-ink)">忘记密码？</span>
         </div>
-        <span class="grow" />
-        <span style="font-size: 11.5px; color: var(--brand-ink)">忘记密码？</span>
-      </div>
 
-      <a class="btn btn-primary btn-block" @click="submit">
-        {{ mode === 'login' ? '登录' : '注册并登录' }} <UiIcon name="arrowRight" :size="17" />
-      </a>
+        <button type="submit" class="btn btn-primary btn-block">
+          {{ mode === 'login' ? '登录' : '注册并登录' }} <UiIcon name="arrowRight" :size="17" />
+        </button>
+      </form>
       <p v-if="submitted && (!form.account || !form.password)" class="tiny" style="color: var(--expense); margin: 8px 0 0">
         请填写账号与密码（演示可用 demo / demo1234）。
       </p>
@@ -80,9 +96,9 @@ function submit() {
       </div>
 
       <div class="oauth">
-        <a class="o" @click="form.account = 'demo'; form.password = 'demo1234'; submit()">
+        <button type="button" class="o" @click="form.account = 'demo'; form.password = 'demo1234'; submit()">
           <UiIcon name="shield" :size="16" />演示账号快速进入
-        </a>
+        </button>
       </div>
 
       <div class="card" style="margin-top: 24px; padding: 14px 16px; background: #FFFBF5; border: 1px solid #F8ECD8">

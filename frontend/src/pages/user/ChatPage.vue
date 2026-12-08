@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, ref } from 'vue'
+import { nextTick, onBeforeUnmount, reactive, ref } from 'vue'
 import UiIcon from '../../components/ui/UiIcon'
 import { chatThread } from '../../mock'
 
@@ -46,28 +46,35 @@ const REPLY: Msg = {
   cites: ['分类额度 6 条', '近 90 天流水', '偏好记忆 2 条']
 }
 
-let timer: number | undefined
+const timers = new Set<number>()
 
 function send(preset?: string) {
   const text = (preset ?? input.value).trim()
   if (!text) return
   messages.value.push({ role: 'me', text })
   input.value = ''
-  const pending: Msg = { role: 'ai', text: '', streaming: true }
+  const pending = reactive<Msg>({ role: 'ai', text: '', streaming: true })
   messages.value.push(pending)
   scrollToBottom()
-  clearTimeout(timer)
-  timer = window.setTimeout(() => {
+  const id = window.setTimeout(() => {
+    timers.delete(id)
     Object.assign(pending, { ...REPLY, streaming: false })
     scrollToBottom()
   }, 900)
+  timers.add(id)
 }
 
 function scrollToBottom() {
   nextTick(() => {
-    if (scrollEl.value) scrollEl.value.scrollTop = scrollEl.value.scrollHeight
+    const container = (scrollEl.value?.closest('.frame-scroll') as HTMLElement | null) ?? scrollEl.value
+    if (container) container.scrollTop = container.scrollHeight
   })
 }
+
+onBeforeUnmount(() => {
+  timers.forEach((id) => window.clearTimeout(id))
+  timers.clear()
+})
 </script>
 
 <template>
@@ -128,7 +135,7 @@ function scrollToBottom() {
     <div class="composer sticky">
       <div style="flex: 1; min-width: 0">
         <div class="sugg">
-          <span v-for="s in SUGG" :key="s" class="s" style="cursor: pointer" @click="send(s)">{{ s }}</span>
+          <button v-for="s in SUGG" :key="s" type="button" class="s" @click="send(s)">{{ s }}</button>
         </div>
         <div class="hstack" style="gap: 8px">
           <div class="box">
@@ -140,7 +147,9 @@ function scrollToBottom() {
               @keyup.enter="send()"
             />
           </div>
-          <div class="send" style="cursor: pointer" @click="send()"><UiIcon name="arrowUp" :size="19" /></div>
+          <button type="button" class="send" :disabled="!input.trim()" aria-label="发送" @click="send()">
+            <UiIcon name="arrowUp" :size="19" />
+          </button>
         </div>
       </div>
     </div>
