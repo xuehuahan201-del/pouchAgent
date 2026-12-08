@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据概览 · 管理端</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="screen-page">
+<div class="stage">
+  <div class="stage-head" style="max-width:1280px">
+    <div>
+      <p class="kicker">管理端 · 01</p>
+      <h1>数据概览</h1>
+      <p>用户规模、记账活跃、AI 调用与 Agent 运行总览。</p>
+    </div>
+    <a class="back" href="index.html" aria-label="返回总览"><i data-icon="arrowLeft" data-size="18"></i></a>
+  </div>
+
+  <div class="admin-frame">
+    <aside class="admin-side" id="side"></aside>
+    <div class="admin-main">
+      <header class="admin-top" id="top"></header>
+      <div class="admin-body">
+
+        <div class="metric-grid">
+          <div class="metric">
+            <div class="k">注册用户</div>
+            <div class="v num">1,284</div>
+            <div class="d"><span style="color:var(--income)">+38</span> 本周新增</div>
+          </div>
+          <div class="metric">
+            <div class="k">日活用户</div>
+            <div class="v num">412</div>
+            <div class="d">DAU / MAU 34.6%</div>
+          </div>
+          <div class="metric">
+            <div class="k">今日流水</div>
+            <div class="v num">3,208</div>
+            <div class="d">其中 AI 记账 1,986（62%）</div>
+          </div>
+          <div class="metric">
+            <div class="k">今日 AI 调用</div>
+            <div class="v num">5,731</div>
+            <div class="d">失败率 <span style="color:var(--expense)">0.42%</span> · 987k tokens</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-top:14px">
+          <div class="dcard">
+            <div class="dcard-hd">
+              <h3>AI 调用量 · 近 14 天</h3>
+              <span class="more">按场景 <i data-icon="chevronRight" data-size="12"></i></span>
+            </div>
+            <div class="bars" style="height:150px;gap:9px">
+              <div class="b"><span style="height:42%"></span><em>11</em></div>
+              <div class="b"><span style="height:55%"></span><em>12</em></div>
+              <div class="b"><span style="height:48%"></span><em>13</em></div>
+              <div class="b"><span style="height:66%"></span><em>14</em></div>
+              <div class="b"><span style="height:58%"></span><em>15</em></div>
+              <div class="b"><span style="height:72%"></span><em>16</em></div>
+              <div class="b"><span style="height:38%"></span><em>17</em></div>
+              <div class="b"><span style="height:64%"></span><em>18</em></div>
+              <div class="b"><span style="height:76%"></span><em>19</em></div>
+              <div class="b"><span style="height:88%"></span><em>20</em></div>
+              <div class="b"><span style="height:62%"></span><em>21</em></div>
+              <div class="b"><span style="height:70%"></span><em>22</em></div>
+              <div class="b"><span style="height:82%"></span><em>23</em></div>
+              <div class="b"><span style="height:100%"></span><em>24</em></div>
+            </div>
+          </div>
+
+          <div class="dcard">
+            <div class="dcard-hd"><h3>调用场景分布</h3></div>
+            <div class="decomp">
+              <div class="dc"><span class="nm" style="width:72px">一句话记账</span><span class="track"><i style="width:52%;background:linear-gradient(90deg,#F7AE4C,#EE7A2F)"></i></span><span class="pv">52%</span></div>
+              <div class="dc"><span class="nm" style="width:72px">截图记账</span><span class="track"><i style="width:22%;background:linear-gradient(90deg,#9A7BFF,#7C5CF5)"></i></span><span class="pv">22%</span></div>
+              <div class="dc"><span class="nm" style="width:72px">财务问答</span><span class="track"><i style="width:15%;background:linear-gradient(90deg,#6E93FF,#4A78EE)"></i></span><span class="pv">15%</span></div>
+              <div class="dc"><span class="nm" style="width:72px">消费诊断</span><span class="track"><i style="width:8%;background:linear-gradient(90deg,#4FD6AF,#0EA37B)"></i></span><span class="pv">8%</span></div>
+              <div class="dc"><span class="nm" style="width:72px">分类 L3</span><span class="track"><i style="width:3%;background:#C3C9D2"></i></span><span class="pv">3%</span></div>
+            </div>
+            <div class="divider"></div>
+            <div class="stat3">
+              <div><div class="k">平均耗时</div><div class="v num" style="font-size:14px">1.84s</div></div>
+              <div><div class="k">P95 耗时</div><div class="v num" style="font-size:14px">4.62s</div></div>
+              <div><div class="k">Token/日</div><div class="v num" style="font-size:14px">987k</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:14px;margin-top:14px">
+          <div class="dcard">
+            <div class="dcard-hd"><h3>模型健康状态</h3><span class="more">连通性测试 5 分钟前</span></div>
+            <table class="dtable">
+              <thead><tr><th>用途</th><th>型号</th><th>状态</th><th>平均延迟</th></tr></thead>
+              <tbody>
+                <tr><td>对话</td><td class="mono">qwen-plus</td><td><span class="dtag ok">正常</span></td><td class="num">1.2s</td></tr>
+                <tr><td>视觉</td><td class="mono">qwen-vl-max</td><td><span class="dtag ok">正常</span></td><td class="num">2.9s</td></tr>
+                <tr><td>向量</td><td class="mono">text-embedding-v4</td><td><span class="dtag ok">正常</span></td><td class="num">0.3s</td></tr>
+                <tr><td>降级</td><td class="mono">qwen-flash</td><td><span class="dtag warn">未实测</span></td><td class="num">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="dcard">
+            <div class="dcard-hd">
+              <h3>最近 Agent 运行</h3>
+              <a class="more" href="admin-tool-logs.html">全部日志 <i data-icon="chevronRight" data-size="12"></i></a>
+            </div>
+            <table class="dtable">
+              <thead><tr><th>目标</th><th>用户</th><th>工具</th><th>耗时</th><th>状态</th></tr></thead>
+              <tbody>
+                <tr><td>10 月消费诊断</td><td>晓雨</td><td class="num">8</td><td class="num">8.2s</td><td><span class="dtag ok">完成</span></td></tr>
+                <tr><td>外卖支出专项</td><td>晓雨</td><td class="num">5</td><td class="num">6.1s</td><td><span class="dtag ok">完成</span></td></tr>
+                <tr><td>预算异常排查</td><td>阿哲</td><td class="num">2</td><td class="num">—</td><td><span class="dtag info">运行中</span></td></tr>
+                <tr><td>9 月复盘</td><td>林深</td><td class="num">3</td><td class="num">12.4s</td><td><span class="dtag err">失败</span></td></tr>
+                <tr><td>年度储蓄计划</td><td>Momo</td><td class="num">6</td><td class="num">7.7s</td><td><span class="dtag ok">完成</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px">
+          <div class="dcard">
+            <div class="dcard-hd"><h3>分类判定来源分布</h3><span class="more">今日 3,208 笔</span></div>
+            <div class="decomp">
+              <div class="dc"><span class="nm" style="width:78px">L1 规则</span><span class="track"><i style="width:61%;background:linear-gradient(90deg,#4FD6AF,#0EA37B)"></i></span><span class="pv">61%</span></div>
+              <div class="dc"><span class="nm" style="width:78px">L2 统计</span><span class="track"><i style="width:26%;background:linear-gradient(90deg,#6E93FF,#4A78EE)"></i></span><span class="pv">26%</span></div>
+              <div class="dc"><span class="nm" style="width:78px">L3 LLM</span><span class="track"><i style="width:9%;background:linear-gradient(90deg,#9A7BFF,#7C5CF5)"></i></span><span class="pv">9%</span></div>
+              <div class="dc"><span class="nm" style="width:78px">转人工</span><span class="track"><i style="width:4%;background:#F2634A"></i></span><span class="pv">4%</span></div>
+            </div>
+            <div class="tiny" style="margin-top:12px;line-height:1.6">
+              确定性层覆盖 87%，LLM 兜底仅占 9% —— 成本与延迟都在预期内。
+            </div>
+          </div>
+
+          <div class="dcard">
+            <div class="dcard-hd"><h3>待处理事项</h3></div>
+            <div class="list">
+              <div class="row-item" style="padding:11px 0">
+                <span class="dtag warn">配置</span>
+                <div class="grow" style="margin-left:6px;font-size:12px">qwen-flash 降级模型未实测连通性</div>
+                <span class="tiny">2 天前</span>
+              </div>
+              <div class="row-item" style="padding:11px 0">
+                <span class="dtag err">异常</span>
+                <div class="grow" style="margin-left:6px;font-size:12px">6 笔分类转人工待确认</div>
+                <span class="tiny">今天</span>
+              </div>
+              <div class="row-item" style="padding:11px 0">
+                <span class="dtag info">审核</span>
+                <div class="grow" style="margin-left:6px;font-size:12px">Prompt 模板 v3 待启用</div>
+                <span class="tiny">1 天前</span>
+              </div>
+              <div class="row-item" style="padding:11px 0">
+                <span class="dtag warn">预算</span>
+                <div class="grow" style="margin-left:6px;font-size:12px">百炼月度配额已用 68%</div>
+                <span class="tiny">今天</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/ui.js"></script>
+<script>UI.admin({ active: 'dashboard', title: '数据概览', sub: '2026-10-24' });</script>
+</body>
+</html>

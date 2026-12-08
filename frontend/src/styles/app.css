@@ -1,0 +1,136 @@
+/* ============================================================
+   应用层样式：只在原型设计系统之上做「工程化」增量
+   原型稿（prototype/）保持不动，这里补充 Vue 场景所需：
+   1) 舞台居中与响应式收缩（窄屏时手机框等比缩放）
+   2) 路由过渡
+   3) 少量 Element-Plus 组件的位置修正
+   ============================================================ */
+
+#app {
+  min-height: 100vh;
+}
+
+/* 原型用 body.screen-page 承载字体与底色，Vue 里挂在 body 上（评审舞台样式随原型段落被裁掉，这里补回） */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font);
+  background: radial-gradient(120% 80% at 50% 0%, #F0F2F6 0%, #E6E9EF 100%);
+  color: var(--ink-900);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* 用户端：移动优先。手机满屏无边框；平板/桌面为居中限宽列（不整体缩放） */
+.stage {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 0;
+}
+
+/* 基础（手机）：满屏、去机框装饰、隐藏假状态栏 */
+.frame {
+  width: 100%;
+  height: 100dvh;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.statusbar { display: none; }
+
+/* 平板及以上：居中限宽列，保持移动端信息密度 */
+@media (min-width: 640px) {
+  body { background: #E9ECF1; }
+  .stage { padding: 0; }
+  .frame {
+    width: min(430px, 100vw);
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: 0 0 0 1px rgba(15, 20, 28, .06);
+  }
+}
+
+/* 桌面：列宽略放宽，两侧留白，不做 scale */
+@media (min-width: 1024px) {
+  .frame {
+    width: 520px;
+    border-radius: 0;
+    box-shadow: 0 0 0 1px rgba(15, 20, 28, .06), 0 18px 60px rgba(15, 20, 28, .10);
+  }
+}
+
+/* 底部 Tab 与悬浮记账按钮：适配 iPhone 安全区 */
+.tabbar {
+  padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  height: calc(78px + env(safe-area-inset-bottom, 0px));
+}
+.page { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
+
+/* 管理端：桌面优先自适应。舞台铺满视口，不再做 1280×800 固定缩放 */
+.admin-stage {
+  min-height: 100vh;
+  display: flex;
+  padding: 20px;
+}
+.admin-stage .admin-frame {
+  margin: 0 auto;
+  height: calc(100vh - 40px);
+}
+@media (max-width: 900px) {
+  .admin-stage { padding: 0; }
+  .admin-stage .admin-frame {
+    height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* ---- 路由过渡（手机端轻微下滑，管理端淡入）---- */
+.fade-slide-enter-active,
+.fade-slide-leave-active {
+  transition: opacity .18s ease, transform .18s ease;
+}
+.fade-slide-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.fade-slide-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+/* ---- 站内工具类 ---- */
+.mt-8 { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.mt-14 { margin-top: 14px; }
+.mt-16 { margin-top: 16px; }
+.w-full { width: 100%; }
+.row-gap-8 { display: flex; align-items: center; gap: 8px; }
+.col { display: flex; flex-direction: column; }
+
+/* Element-Plus 表格放进 dcard 时不产生双边框 */
+.dcard > .el-table { border-radius: 0 0 16px 16px; }
+.dcard > .el-table::before { display: none; }
+
+/* 手机框内的 EP 弹层（dialog）改为手机内浮层 */
+.frame .el-overlay { position: absolute; }
+
+/* 聊天页输入区：原型里绝对定位于机框底部；Vue 中页面处于滚动容器内，改为粘附底部。
+   注意不要用负外边距扩张：flex 列里自动宽度会被负 margin 撑破机框。 */
+.composer.sticky {
+  position: sticky;
+  left: auto;
+  right: auto;
+  bottom: 0;
+  margin: 0;
+  padding-bottom: 14px;
+}
+
+/* 管理端里 el-drawer / el-dialog 需要覆盖整个 admin-frame */
+.admin-frame .el-overlay { position: absolute; }

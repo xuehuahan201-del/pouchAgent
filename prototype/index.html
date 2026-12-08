@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>钱袋子 Agent · 高保真原型总览</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  body { background: #F5F6F8; }
+  .hero-top-proto {
+    border-radius: 24px; padding: 34px 32px;
+    background:
+      radial-gradient(120% 110% at 92% -20%, rgba(242,154,56,.4), transparent 58%),
+      radial-gradient(90% 90% at 0% 110%, rgba(124,92,245,.24), transparent 62%),
+      linear-gradient(150deg,#1B2130,#232B3C);
+    color: #fff;
+    max-width: 1180px; margin: 0 auto;
+    box-shadow: 0 24px 60px rgba(23,29,43,.22);
+  }
+  .hero-top-proto .kick { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.45); }
+  .hero-top-proto h1 { font-size: 32px; margin: 12px 0 10px; letter-spacing: -.03em; }
+  .hero-top-proto p { margin: 0; font-size: 13px; line-height: 1.8; color: rgba(255,255,255,.62); max-width: 700px; }
+  .hero-top-proto .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+  .hero-top-proto .chips span {
+    font-size: 11px; padding: 6px 11px; border-radius: 999px;
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14);
+  }
+  .tokens { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 24px; }
+  .tokens div .k { font-size: 10.5px; color: rgba(255,255,255,.42); }
+  .tokens div .v { font-size: 15px; font-weight: 600; margin-top: 3px; }
+  .note-bar {
+    max-width: 1180px; margin: 16px auto 0;
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 16px; border-radius: 14px;
+    background: #fff; border: 1px solid var(--line);
+    font-size: 12px; color: var(--ink-500);
+  }
+  .proto-card .links { display: flex; gap: 6px; margin-top: 6px; }
+  .proto-card .links a {
+    font-size: 11px; padding: 4px 9px; border-radius: 7px;
+    background: #F5F6F8; color: var(--ink-500);
+  }
+  .proto-card .links a:hover { background: var(--brand-soft); color: var(--brand-ink); }
+</style>
+</head>
+<body>
+<div class="proto-wrap" style="padding-top:28px">
+
+  <div class="hero-top-proto">
+    <div class="kick">钱袋子 Agent · Prototype v0.1 · 2026-12-06</div>
+    <h1>高保真界面原型</h1>
+    <p>
+      移动优先的记账体验 + 桌面端管理后台。这一版只做视觉与信息架构，不含真实接口；
+      所有页面均为可点击的静态 HTML，用于先对齐观感与交互，再转 Vue3 + Element-Plus 实现。
+    </p>
+    <div class="chips">
+      <span>Vue3 视觉基调</span>
+      <span>Element-Plus 可映射</span>
+      <span>390 × 844 移动基准</span>
+      <span>24 个页面</span>
+      <span>纯静态 · 无依赖</span>
+    </div>
+    <div class="tokens">
+      <div><div class="k">主色</div><div class="v">#F29A38 暖金</div></div>
+      <div><div class="k">深色卡</div><div class="v">#1B2130</div></div>
+      <div><div class="k">底</div><div class="v">#F5F6F8</div></div>
+      <div><div class="k">圆角</div><div class="v">20 / 14 px</div></div>
+      <div><div class="k">字体</div><div class="v">PingFang SC</div></div>
+    </div>
+  </div>
+
+  <div class="note-bar">
+    <i data-icon="info" data-size="15" style="color:var(--brand-ink)"></i>
+    <span>原型阶段：这些是设计稿级页面，不是最终功能实现。确认视觉后按页转 Vue 组件（工作量约 1:1.2）。</span>
+  </div>
+
+  <div class="proto-sec">
+    <h2>用户端 · 移动 390px</h2>
+    <div class="proto-grid">
+
+      <a class="proto-card" href="login.html">
+        <div class="n">00 / AUTH</div>
+        <h3>登录 / 注册</h3>
+        <p>JWT 登录、演示账号、注册入口。</p>
+        <div class="tags"><span class="chip">认证</span><span class="chip">空态</span></div>
+      </a>
+
+      <a class="proto-card" href="home.html">
+        <div class="n">01 / HOME</div>
+        <h3>首页概况</h3>
+        <p>本月结余钱包卡、四渠道快捷入口、超支预警、AI 洞察。</p>
+        <div class="tags"><span class="chip brand">核心</span><span class="chip">图表</span></div>
+      </a>
+
+      <a class="proto-card" href="entry.html">
+        <div class="n">02 / ENTRY</div>
+        <h3>手动记账</h3>
+        <p>大额键盘、分类宫格、商户联想、计入预算开关。</p>
+        <div class="tags"><span class="chip brand">核心</span></div>
+      </a>
+
+      <a class="proto-card" href="entry-ai.html">
+        <div class="n">03 / AI ENTRY</div>
+        <h3>一句话 / 截图记账</h3>
+        <p>LLM 提取 → 现场核对卡片（可改可撤销）→ 确认入账。</p>
+        <div class="tags"><span class="chip purple">AI 亮点</span><span class="chip">核对</span></div>
+      </a>
+
+      <a class="proto-card" href="entry-import.html">
+        <div class="n">04 / IMPORT</div>
+        <h3>Excel 导入</h3>
+        <p>四步流程、校验统计、异常行修正、导入预览。</p>
+        <div class="tags"><span class="chip">批量</span></div>
+      </a>
+
+      <a class="proto-card" href="bills.html">
+        <div class="n">05 / BILLS</div>
+        <h3>我的账本</h3>
+        <p>多账本切换、日分组流水、来源溯源标签。</p>
+        <div class="tags"><span class="chip">列表</span></div>
+      </a>
+
+      <a class="proto-card" href="budget.html">
+        <div class="n">06 / BUDGET</div>
+        <h3>预算与超支预警</h3>
+        <p>总额环 + 分类额度进度、预警条目、结转说明。</p>
+        <div class="tags"><span class="chip brand">核心</span><span class="chip">预警</span></div>
+      </a>
+
+      <a class="proto-card" href="diagnosis.html">
+        <div class="n">07 / AGENT</div>
+        <h3>消费诊断 + 执行抽屉</h3>
+        <p>诊断结论、可采纳建议、执行历史、工具调用时间线。</p>
+        <div class="tags"><span class="chip purple">AI 亮点</span><span class="chip">抽屉</span></div>
+      </a>
+
+      <a class="proto-card" href="chat.html">
+        <div class="n">08 / CHAT</div>
+        <h3>财务问答（SSE）</h3>
+        <p>气泡对话、KPI 内嵌、打字态、引用来源。</p>
+        <div class="tags"><span class="chip purple">AI 亮点</span><span class="chip">流式</span></div>
+      </a>
+
+      <a class="proto-card" href="report.html">
+        <div class="n">09 / REPORT</div>
+        <h3>周报 / 月报</h3>
+        <p>支出总览、日柱图、TOP3 类别、AI 一句话总结。</p>
+        <div class="tags"><span class="chip">报告</span></div>
+      </a>
+
+      <a class="proto-card" href="profile.html">
+        <div class="n">10 / ME</div>
+        <h3>我的 / 偏好记忆</h3>
+        <p>资料、AI 记忆条目开关、存钱目标、设置入口。</p>
+        <div class="tags"><span class="chip">设置</span></div>
+      </a>
+
+    </div>
+  </div>
+
+  <div class="proto-sec">
+    <h2>管理端 · 桌面 1280px</h2>
+    <div class="proto-grid">
+
+      <a class="proto-card" href="admin-dashboard.html">
+        <div class="n">01 / DASH</div>
+        <h3>数据概览</h3>
+        <p>用户/流水/AI 指标卡、调用趋势、模型健康、待处理事项。</p>
+        <div class="tags"><span class="chip blue">总览</span></div>
+      </a>
+
+      <a class="proto-card" href="admin-users.html">
+        <div class="n">02 / USERS</div>
+        <h3>用户管理</h3>
+        <p>用户列表、AI 用量、配额告警、启停。</p>
+        <div class="tags"><span class="chip">表格</span></div>
+      </a>
+
+      <a class="proto-card" href="admin-categories.html">
+        <div class="n">03 / CATEGORY</div>
+        <h3>分类体系</h3>
+        <p>两级分类树、图标/颜色、计入预算、启停排序。</p>
+        <div class="tags"><span class="chip">主数据</span></div>
+      </a>
+
+      <a class="proto-card" href="admin-merchants.html">
+        <div class="n">04 / MERCHANT</div>
+        <h3>商户库</h3>
+        <p>别名归一、默认分类、待归并候选卡。</p>
+        <div class="tags"><span class="chip">主数据</span></div>
+      </a>
+
+      <a class="proto-card" href="admin-params.html">
+        <div class="n">05 / PARAMS</div>
+        <h3>系统参数</h3>
+        <p>分类阈值、预算结转、AI 限额、Agent 步数。</p>
+        <div class="tags"><span class="chip">配置</span></div>
+      </a>
+
+      <a class="proto-card" href="admin-models.html">
+        <div class="n">06 / MODELS</div>
+        <h3>AI 模型配置</h3>
+        <p>对话/视觉/向量三类模型、降级链、连通性测试、Key 管理。</p>
+        <div class="tags"><span class="chip purple">AI 亮点</span></div>
+      </a>
+
+      <a class="proto-card" href="admin-prompts.html">
+        <div class="n">07 / PROMPT</div>
+        <h3>Prompt 模板</h3>
+        <p>按场景版本、变量白名单、few-shot、版本效果对比。</p>
+        <div class="tags"><span class="chip purple">AI 亮点</span></div>
+      </a>
+
+      <a class="proto-card" href="admin-rules.html">
+        <div class="n">08 / RULES</div>
+        <h3>分类规则</h3>
+        <p>规则列表、条件构造器、优先级、引擎顺序说明。</p>
+        <div class="tags"><span class="chip brand">核心</span></div>
+      </a>
+
+      <a class="proto-card" href="admin-rules-test.html">
+        <div class="n">09 / TEST</div>
+        <h3>分类测试台</h3>
+        <p>模拟流水 → 逐层判定过程 → 批量回归准确率。</p>
+        <div class="tags"><span class="chip brand">核心亮点</span></div>
+      </a>
+
+      <a class="proto-card" href="admin-tools.html">
+        <div class="n">10 / TOOLS</div>
+        <h3>工具中心</h3>
+        <p>读写分离的工具卡、调用量、注册规范。</p>
+        <div class="tags"><span class="chip purple">观测</span></div>
+      </a>
+
+      <a class="proto-card" href="admin-tool-logs.html">
+        <div class="n">11 / TOOL LOG</div>
+        <h3>工具调用日志</h3>
+        <p>按 run_id 聚合、单步入参出参下钻、按工具统计。</p>
+        <div class="tags"><span class="chip purple">观测</span></div>
+      </a>
+
+      <a class="proto-card" href="admin-ai-logs.html">
+        <div class="n">12 / AI LOG</div>
+        <h3>AI 调用观测</h3>
+        <p>调用量趋势、场景拆分、Token 成本、异常分布。</p>
+        <div class="tags"><span class="chip purple">观测</span></div>
+      </a>
+
+    </div>
+  </div>
+
+  <div class="proto-sec">
+    <h2>设计说明</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px">
+      <div class="proto-card">
+        <h3 style="font-size:13px">为什么移动优先</h3>
+        <p>记账是碎片化高频动作，蜜蜂记账的核心体验也在手机上。桌面端交给管理后台，两端职责清晰。</p>
+      </div>
+      <div class="proto-card">
+        <h3 style="font-size:13px">确定性优先的视觉语言</h3>
+        <p>金额与时间一律等宽数字 + 千分位；来源标签（AI / 手动 / 导入）在列表直接可见，不用点进去才知道。</p>
+      </div>
+      <div class="proto-card">
+        <h3 style="font-size:13px">AI 不抢主人</h3>
+        <p>AI 记账必须走核对卡片；诊断建议必须手动「采纳」；写工具需确认。视觉上用紫色系与品牌金区分「AI 生成」与「你的数据」。</p>
+      </div>
+      <div class="proto-card">
+        <h3 style="font-size:13px">可解释性即卖点</h3>
+        <p>分类测试台把 L1/L2/L3 每层判定摊开，Agent 抽屉把工具入参出参摊开 —— 这是竞赛答辩最容易被记住的部分。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-bar" style="margin-top:24px">
+    <i data-icon="alert" data-size="15" style="color:var(--brand-ink)"></i>
+    <span>所有数据为演示用虚构数据，不含真实用户信息。视觉稿未经用户验收，转 Vue 前需确认。</span>
+  </div>
+
+</div>
+
+<script src="assets/ui.js"></script>
+<script>UI.hydrate();</script>
+</body>
+</html>

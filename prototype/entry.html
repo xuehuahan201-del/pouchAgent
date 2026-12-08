@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>记一笔 · 钱袋子 Agent</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="screen-page">
+<div class="stage">
+  <div class="stage-head">
+    <div>
+      <p class="kicker">用户端 · 02</p>
+      <h1>统一记账 · 手动</h1>
+      <p>金额键盘优先、四向类型切换、分类宫格；提交后立即出现在账本。</p>
+    </div>
+    <a class="back" href="index.html" aria-label="返回总览"><i data-icon="arrowLeft" data-size="18"></i></a>
+  </div>
+
+  <div class="frame">
+    <div class="frame-scroll">
+      <div class="appbar">
+        <a class="icon-btn" href="home.html"><i data-icon="close" data-size="17"></i></a>
+        <div class="title">记一笔<small>账本 · 日常</small></div>
+        <a class="plain" href="entry-ai.html" style="display:flex;align-items:center;gap:4px">
+          <i data-icon="sparkles" data-size="14"></i>AI 记账
+        </a>
+      </div>
+
+      <div class="page">
+
+        <div class="type-toggle">
+          <button class="on exp">支出</button>
+          <button>收入</button>
+        </div>
+
+        <div class="input big-amount" style="background:#fff;margin-bottom:18px">
+          <span style="color:var(--expense);font-weight:700">¥</span>
+          <span class="num">128.50</span>
+          <span class="trail" style="margin-left:auto"><i data-icon="refresh" data-size="14"></i></span>
+        </div>
+
+        <div class="field">
+          <label>分类</label>
+          <div class="cat-grid">
+            <a class="on"><span class="icon-bubble food"><i data-icon="food" data-size="19"></i></span>餐饮</a>
+            <a><span class="icon-bubble move"><i data-icon="car" data-size="19"></i></span>交通</a>
+            <a><span class="icon-bubble daily"><i data-icon="bag" data-size="19"></i></span>日用</a>
+            <a><span class="icon-bubble fun"><i data-icon="gamepad" data-size="19"></i></span>娱乐</a>
+            <a><span class="icon-bubble health"><i data-icon="heart" data-size="19"></i></span>医疗</a>
+            <a><span class="icon-bubble"><i data-icon="house" data-size="19"></i></span>居住</a>
+            <a><span class="icon-bubble"><i data-icon="study" data-size="19"></i></span>学习</a>
+            <a><span class="icon-bubble"><i data-icon="more" data-size="19"></i></span>更多</a>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:16px">
+          <label>商户</label>
+          <div class="input">
+            <i data-icon="store" data-size="17" style="color:var(--ink-400)"></i>
+            <span>海底捞（万象城店）</span>
+            <span class="trail"><i data-icon="chevronRight" data-size="14"></i></span>
+          </div>
+          <div class="hstack" style="gap:6px;margin-top:8px">
+            <span class="src-tag manual">最近使用</span>
+            <span class="chip outline">田老师红烧肉</span>
+            <span class="chip outline">星巴克</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>时间</label>
+          <div class="input">
+            <i data-icon="calendar" data-size="17" style="color:var(--ink-400)"></i>
+            <span class="num">2026-10-24 12:38</span>
+            <span class="trail"><i data-icon="chevronRight" data-size="14"></i></span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>备注</label>
+          <div class="input" style="height:70px;align-items:flex-start;padding-top:13px">
+            <span class="ph" style="font-size:13px">午餐和同事拼单…</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>计入预算</label>
+          <div class="hstack" style="padding:2px 0">
+            <div>
+              <div style="font-size:13px">餐饮 · 正餐</div>
+              <div class="tiny" style="margin-top:2px">剩余额度 ¥114，计入后剩余 ¥-14</div>
+            </div>
+            <span class="grow"></span>
+            <span class="switch on"></span>
+          </div>
+        </div>
+
+        <div class="hstack" style="gap:10px;margin-top:22px">
+          <a class="btn grow" href="bills.html">存草稿</a>
+          <a class="btn btn-primary grow" href="bills.html" style="flex:2">
+            <i data-icon="check" data-size="17"></i>确认记账
+          </a>
+        </div>
+
+        <div class="tiny" style="text-align:center;margin-top:14px">
+          连续记账 <b style="color:var(--ink-700)">23</b> 天 · 本月已记 63 笔
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/ui.js"></script>
+<script>UI.chrome({});</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>财务问答 · 钱袋子 Agent</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="screen-page">
+<div class="stage">
+  <div class="stage-head">
+    <div>
+      <p class="kicker">用户端 · 08</p>
+      <h1>财务问答（SSE 流式）</h1>
+      <p>三路上下文（统计摘要 + 记忆 Top-K + 对话历史）注入，Marked 渲染 + DOMPurify 消毒。</p>
+    </div>
+    <a class="back" href="index.html" aria-label="返回总览"><i data-icon="arrowLeft" data-size="18"></i></a>
+  </div>
+
+  <div class="frame">
+    <div class="frame-scroll" style="padding-bottom:96px">
+      <div class="appbar">
+        <a class="icon-btn" href="home.html"><i data-icon="chevronLeft" data-size="17"></i></a>
+        <div class="title">财务问答<small>已读取本月 63 笔 + 5 条记忆</small></div>
+        <a class="icon-btn" href="chat.html"><i data-icon="history" data-size="16"></i></a>
+      </div>
+
+      <div class="page" style="padding-bottom:0">
+        <div class="chat-list">
+          <div class="msg me">
+            <div class="bub">这个月我花在吃饭上的钱是不是太多了？</div>
+          </div>
+
+          <div class="msg ai">
+            <span class="ai-av"><i data-icon="sparkles" data-size="16"></i></span>
+            <div class="bub">
+              <p style="margin:0 0 8px">是的，<b>餐饮是本月最大支出项</b>，并且已经超出分类额度。</p>
+              <div class="kpi-line">
+                <div><div class="k">餐饮支出</div><div class="v num">¥1,586</div></div>
+                <div><div class="k">额度</div><div class="v num">¥1,500</div></div>
+                <div><div class="k">超支</div><div class="v num" style="color:var(--expense)">¥86</div></div>
+              </div>
+              <p style="margin:0 0 8px">占本月总支出 <b>29.2%</b>，比上月同期高 12%。</p>
+              <ul style="margin:0;padding-left:16px;line-height:1.8">
+                <li>周末外卖 8 笔共 ¥312，占餐饮 34%</li>
+                <li>正餐客单价 ¥46，高于你的历史均值 ¥38</li>
+                <li>咖啡与奶茶共 6 笔 ¥128（上周你说过要压这块）</li>
+              </ul>
+              <div class="divider"></div>
+              <div class="tiny" style="display:flex;gap:6px;align-items:center">
+                <i data-icon="info" data-size="12"></i>
+                引用：本月统计摘要 · 记忆「想减少外卖」 · 近 30 天流水
+              </div>
+            </div>
+          </div>
+
+          <div class="msg me">
+            <div class="bub">那我下个月预算该怎么调？</div>
+          </div>
+
+          <div class="msg ai">
+            <span class="ai-av"><i data-icon="sparkles" data-size="16"></i></span>
+            <div class="bub">
+              <div class="typing"><i></i><i></i><i></i></div>
+              <div class="tiny" style="margin-top:6px;color:var(--ink-400)">正在生成…（SSE 流式输出中）</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hstack" style="justify-content:center;margin:14px 0 0">
+          <span class="tiny" style="display:flex;align-items:center;gap:5px">
+            <i data-icon="shield" data-size="11"></i>回答基于你的账本数据，不构成投资建议
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 输入区 -->
+    <div class="composer">
+      <div style="flex:1;min-width:0">
+        <div class="sugg">
+          <span class="s">本月哪类花得最多？</span>
+          <span class="s">我离存钱目标还差多少</span>
+          <span class="s">周末支出为什么高</span>
+        </div>
+        <div class="hstack" style="gap:8px">
+          <div class="box">
+            <i data-icon="sparkles" data-size="17" style="color:var(--brand)"></i>
+            <span class="ph">问问你的账本…</span>
+          </div>
+          <span class="send"><i data-icon="arrowUp" data-size="19"></i></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/ui.js"></script>
+<script>UI.chrome({});</script>
+</body>
+</html>

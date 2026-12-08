@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>登录 · 钱袋子 Agent</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="screen-page">
+<div class="stage">
+  <div class="stage-head">
+    <div>
+      <p class="kicker">用户端 · 00</p>
+      <h1>登录 / 注册</h1>
+      <p>JWT 认证入口，注册即建默认账本与预置分类。</p>
+    </div>
+    <a class="back" href="index.html" aria-label="返回总览"><i data-icon="arrowLeft" data-size="18"></i></a>
+  </div>
+
+  <div class="frame">
+    <div class="frame-scroll">
+      <div class="login-hero">
+        <div class="logo"><i data-icon="wallet" data-size="27"></i></div>
+        <h1>钱袋子 Agent</h1>
+        <p>记账不必费力 —— 一句话、一张截图就够了。</p>
+      </div>
+
+      <div class="page" style="padding-top:26px">
+
+        <div class="seg" style="margin-bottom:20px">
+          <button class="on">登录</button>
+          <button>注册</button>
+        </div>
+
+        <div class="field">
+          <label>账号</label>
+          <div class="input">
+            <i data-icon="user" data-size="18" style="color:var(--ink-400)"></i>
+            <span>xuehua_97</span>
+            <span class="trail"><i data-icon="check" data-size="14" style="color:var(--income)"></i></span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>密码</label>
+          <div class="input">
+            <i data-icon="key" data-size="18" style="color:var(--ink-400)"></i>
+            <span class="num" style="letter-spacing:.12em">••••••••</span>
+            <span class="trail"><i data-icon="eye" data-size="15"></i></span>
+          </div>
+        </div>
+
+        <div class="hstack" style="margin:4px 0 20px">
+          <div class="hstack" style="gap:6px;font-size:11.5px;color:var(--ink-500)">
+            <span class="switch on"></span>记住我 7 天
+          </div>
+          <span class="grow"></span>
+          <span style="font-size:11.5px;color:var(--brand-ink)">忘记密码？</span>
+        </div>
+
+        <a class="btn btn-primary btn-block" href="home.html">
+          登录 <i data-icon="arrowRight" data-size="17"></i>
+        </a>
+
+        <div class="hstack" style="margin:22px 0 16px;gap:10px">
+          <span class="divider grow" style="margin:0"></span>
+          <span class="tiny">或</span>
+          <span class="divider grow" style="margin:0"></span>
+        </div>
+
+        <div class="oauth">
+          <a class="o" href="#"><i data-icon="shield" data-size="16"></i>演示账号快速进入</a>
+        </div>
+
+        <div class="card" style="margin-top:28px;padding:14px 16px;background:#FFFBF5;border:1px solid #F8ECD8;box-shadow:none">
+          <div class="hstack" style="gap:8px">
+            <i data-icon="info" data-size="15" style="color:var(--brand-ink)"></i>
+            <div class="tiny" style="color:#8A5210;line-height:1.6">
+              演示环境可用 <b>demo / demo1234</b> 直接登录，内置 3 个月演示流水与预算数据。
+            </div>
+          </div>
+        </div>
+
+        <p class="tiny" style="text-align:center;margin:24px 0 0">
+          注册即代表同意 <span style="color:var(--ink-500)">用户协议</span> 与 <span style="color:var(--ink-500)">隐私政策</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/ui.js"></script>
+<script>UI.chrome({});</script>
+</body>
+</html>

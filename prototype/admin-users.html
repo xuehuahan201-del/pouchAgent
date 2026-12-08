@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用户管理 · 管理端</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="screen-page">
+<div class="stage">
+  <div class="stage-head" style="max-width:1280px">
+    <div>
+      <p class="kicker">管理端 · 02</p>
+      <h1>用户管理</h1>
+      <p>账号状态、账本规模、AI 用量与最近活跃。</p>
+    </div>
+    <a class="back" href="index.html" aria-label="返回总览"><i data-icon="arrowLeft" data-size="18"></i></a>
+  </div>
+
+  <div class="admin-frame">
+    <aside class="admin-side" id="side"></aside>
+    <div class="admin-main">
+      <header class="admin-top" id="top"></header>
+      <div class="admin-body">
+
+        <div class="dtoolbar">
+          <span class="dinput"><i data-icon="search" data-size="14"></i>昵称 / 账号</span>
+          <span class="dinput"><i data-icon="calendar" data-size="14"></i>注册时间</span>
+          <span class="dinput">状态：全部 <i data-icon="chevronRight" data-size="12" style="transform:rotate(90deg)"></i></span>
+          <span class="grow"></span>
+          <span class="dbtn"><i data-icon="download" data-size="14"></i>导出</span>
+          <span class="dbtn acc"><i data-icon="plus" data-size="14"></i>新建用户</span>
+        </div>
+
+        <div class="dcard" style="padding:0;overflow:hidden">
+          <table class="dtable">
+            <thead>
+              <tr>
+                <th style="width:220px">用户</th>
+                <th>状态</th>
+                <th>账本</th>
+                <th>流水</th>
+                <th>AI 记账占比</th>
+                <th>本月 AI 调用</th>
+                <th>最近活跃</th>
+                <th style="width:120px">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="hstack" style="gap:9px">
+                    <div class="avatar sm">晓</div>
+                    <div><div style="font-weight:600">晓雨</div><div class="tiny mono">xuehua_97</div></div>
+                  </div>
+                </td>
+                <td><span class="dtag ok">正常</span></td>
+                <td class="num">4</td>
+                <td class="num">1,284</td>
+                <td class="num">62%</td>
+                <td class="num">1,842</td>
+                <td class="num">2 分钟前</td>
+                <td>
+                  <span style="color:var(--blue);font-size:11.5px;margin-right:8px">查看</span>
+                  <span style="color:var(--ink-400);font-size:11.5px">禁用</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="hstack" style="gap:9px">
+                    <div class="avatar sm" style="background:linear-gradient(135deg,#BBD0FF,#7FA3F5);color:#1E3A75">哲</div>
+                    <div><div style="font-weight:600">阿哲</div><div class="tiny mono">azhe_dev</div></div>
+                  </div>
+                </td>
+                <td><span class="dtag ok">正常</span></td>
+                <td class="num">2</td>
+                <td class="num">436</td>
+                <td class="num">48%</td>
+                <td class="num">612</td>
+                <td class="num">12 分钟前</td>
+                <td><span style="color:var(--blue);font-size:11.5px;margin-right:8px">查看</span><span style="color:var(--ink-400);font-size:11.5px">禁用</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="hstack" style="gap:9px">
+                    <div class="avatar sm" style="background:linear-gradient(135deg,#D3C2FF,#9A7BFF);color:#3B1F8A">林</div>
+                    <div><div style="font-weight:600">林深</div><div class="tiny mono">linshen</div></div>
+                  </div>
+                </td>
+                <td><span class="dtag warn">配额告警</span></td>
+                <td class="num">1</td>
+                <td class="num">92</td>
+                <td class="num">74%</td>
+                <td class="num">3,204</td>
+                <td class="num">1 小时前</td>
+                <td><span style="color:var(--blue);font-size:11.5px;margin-right:8px">查看</span><span style="color:var(--ink-400);font-size:11.5px">禁用</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="hstack" style="gap:9px">
+                    <div class="avatar sm" style="background:linear-gradient(135deg,#BFEFE0,#5ED3B2);color:#065F46">M</div>
+                    <div><div style="font-weight:600">Momo</div><div class="tiny mono">momo_27</div></div>
+                  </div>
+                </td>
+                <td><span class="dtag ok">正常</span></td>
+                <td class="num">3</td>
+                <td class="num">728</td>
+                <td class="num">55%</td>
+                <td class="num">964</td>
+                <td class="num">3 小时前</td>
+                <td><span style="color:var(--blue);font-size:11.5px;margin-right:8px">查看</span><span style="color:var(--ink-400);font-size:11.5px">禁用</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="hstack" style="gap:9px">
+                    <div class="avatar sm" style="background:#EEF0F4;color:#8A94A8">陈</div>
+                    <div><div style="font-weight:600">陈小明</div><div class="tiny mono">chenxm</div></div>
+                  </div>
+                </td>
+                <td><span class="dtag mute">已禁用</span></td>
+                <td class="num">1</td>
+                <td class="num">14</td>
+                <td class="num">0%</td>
+                <td class="num">0</td>
+                <td class="num">21 天前</td>
+                <td><span style="color:var(--blue);font-size:11.5px;margin-right:8px">查看</span><span style="color:var(--income);font-size:11.5px">启用</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="padding:12px 16px">
+            <div class="dpager">共 1,284 条 <span><i data-icon="chevronLeft" data-size="11"></i></span><b>1</b><span>2</span><span>3</span><span>…</span><span>65</span><span><i data-icon="chevronRight" data-size="11"></i></span></div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px">
+          <div class="dcard" style="padding:14px 16px">
+            <div class="tiny">7 日留存</div>
+            <div class="num" style="font-size:20px;font-weight:700;margin-top:4px">48.2%</div>
+          </div>
+          <div class="dcard" style="padding:14px 16px">
+            <div class="tiny">人均账本</div>
+            <div class="num" style="font-size:20px;font-weight:700;margin-top:4px">1.8</div>
+          </div>
+          <div class="dcard" style="padding:14px 16px">
+            <div class="tiny">人均月流水</div>
+            <div class="num" style="font-size:20px;font-weight:700;margin-top:4px">86</div>
+          </div>
+          <div class="dcard" style="padding:14px 16px">
+            <div class="tiny">已配 Key 用户</div>
+            <div class="num" style="font-size:20px;font-weight:700;margin-top:4px">34%</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/ui.js"></script>
+<script>UI.admin({ active: 'users', title: '用户管理', sub: '共 1,284 人' });</script>
+</body>
+</html>

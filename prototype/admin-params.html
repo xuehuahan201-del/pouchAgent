@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>系统参数 · 管理端</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="screen-page">
+<div class="stage">
+  <div class="stage-head" style="max-width:1280px">
+    <div>
+      <p class="kicker">管理端 · 05</p>
+      <h1>系统参数</h1>
+      <p>全局开关与阈值；用户级参数在用户侧覆盖。</p>
+    </div>
+    <a class="back" href="index.html" aria-label="返回总览"><i data-icon="arrowLeft" data-size="18"></i></a>
+  </div>
+
+  <div class="admin-frame">
+    <aside class="admin-side" id="side"></aside>
+    <div class="admin-main">
+      <header class="admin-top" id="top"></header>
+      <div class="admin-body">
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div class="dcard">
+            <div class="dcard-hd"><h3>记账与分类</h3><span class="more">即时生效</span></div>
+            <div class="set-row">
+              <div class="grow"><div class="t">开启分类三层兜底</div><div class="s">L1 规则 → L2 统计 → L3 LLM</div></div>
+              <span class="switch on"></span>
+            </div>
+            <div class="set-row">
+              <div class="grow"><div class="t">允许分类转人工</div><div class="s">三层全未命中时进入待确认列表</div></div>
+              <span class="switch on"></span>
+            </div>
+            <div class="set-row">
+              <div class="grow"><div class="t">L2 统计窗口</div><div class="s">时间衰减半衰期</div></div>
+              <div class="dinput" style="width:68px;justify-content:center;color:var(--ink-900)">90 天</div>
+            </div>
+            <div class="set-row">
+              <div class="grow"><div class="t">L2 置信阈值</div><div class="s">低于此值交给 L3</div></div>
+              <div class="dinput" style="width:68px;justify-content:center;color:var(--ink-900)">0.60</div>
+            </div>
+            <div class="set-row">
+              <div class="grow"><div class="t">AI 记账打溯源标记</div><div class="s">流水标注 #AI</div></div>
+              <span class="switch on"></span>
+            </div>
+          </div>
+
+          <div class="dcard">
+            <div class="dcard-hd"><h3>预算与预警</h3><span class="more">即时生效</span></div>
+            <div class="set-row">
+              <div class="grow"><div class="t">预算结余结转</div><div class="s">上月 leftover 转入下月</div></div>
+              <span class="switch on"></span>
+            </div>
+            <div class="set-row">
+              <div class="grow"><div class="t">接近上限提醒阈值</div><div class="s">使用率达到该值时提醒</div></div>
+              <div class="dinput" style="width:68px;justify-content:center;color:var(--ink-900)">90%</div>
+            </div>
+            <div class="set-row">
+              <div class="grow"><div class="t">超支即时推送</div><div class="s">leftover 转负即生成预警</div></div>
+              <span class="switch on"></span>
+            </div>
+            <div class="set-row">
+              <div class="grow"><div class="t">预警自动已读</div><div class="s">进入预算页 7 天后自动已读</div></div>
+              <span class="switch"></span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px">
+          <div class="dcard">
+            <div class="dcard-hd"><h3>AI 调用限制</h3></div>
+            <div class="set-row">
+              <div class="grow"><div class="t">单用户日调用上限</div><div class="s">超出后返回友好提示</div></div>
+              <div class="dinput" style="width:68px;justify-content:center;color:var(--ink-900)">300</div>
+            </div>
+            <div class="set-row">
+              <div class="grow"><div class="t">一句话记账最大长度</div><div class="s">字符数</div></div>
+              <div class="dinput" style="width:68px;justify-content:center;color:var(--ink-900)">500</div>
+            </div>
+            <div class="set-row">
+              <div class="grow"><div class="t">截图压缩长边</div><div class="s">超过则等比缩放</div></div>
+              <div class="dinput" style="width:68px;justify-content:center;color:var(--ink-900)">1536</div>
+            </div>
+            <div class="set-row">
+              <div class="grow"><div class="t">截图单张上限</div><div class="s">超出直接拒绝</div></div>
+              <div class="dinput" style="width:68px;justify-content:center;color:var(--ink-900)">8 MB</div>
+            </div>
+            <div class="set-row">
+              <div class="grow"><div class="t">解析失败自动重试</div><div class="s">Pydantic 校验失败重试次数</div></div>
+              <div class="dinput" style="width:68px;justify-content:center;color:var(--ink-900)">1 次</div>
+            </div>
+            <div class="set-row">
+              <div class="grow"><div class="t">Embedding 单批上限</div><div class="s">text-embedding-v4 限制</div></div>
+              <div class="dinput" style="width:68px;justify-content:center;color:var(--ink-900)">10 条</div>
+            </div>
+          </div>
+
+          <div class="dcard">
+            <div class="dcard-hd"><h3>Agent 与观测</h3></div>
+            <div class="set-row">
+              <div class="grow"><div class="t">诊断 Agent 最大步数</div><div class="s">超过则强制生成结论</div></div>
+              <div class="dinput" style="width:68px;justify-content:center;color:var(--ink-900)">12</div>
+            </div>
+            <div class="set-row">
+              <div class="grow"><div class="t">单次诊断超时</div><div class="s">超时标记失败并落库</div></div>
+              <div class="dinput" style="width:68px;justify-content:center;color:var(--ink-900)">90s</div>
+            </div>
+            <div class="set-row">
+              <div class="grow"><div class="t">记忆召回 Top-K</div><div class="s">问答与诊断共用</div></div>
+              <div class="dinput" style="width:68px;justify-content:center;color:var(--ink-900)">5</div>
+            </div>
+            <div class="set-row">
+              <div class="grow"><div class="t">工具日志留存</div><div class="s">过期自动清理</div></div>
+              <div class="dinput" style="width:68px;justify-content:center;color:var(--ink-900)">90 天</div>
+            </div>
+            <div class="set-row">
+              <div class="grow"><div class="t">记录完整 Prompt</div><div class="s">关闭后只记摘要，省存储</div></div>
+              <span class="switch on"></span>
+            </div>
+            <div class="set-row">
+              <div class="grow"><div class="t">写工具需用户确认</div><div class="s">采纳建议 / 保存反馈</div></div>
+              <span class="switch on"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dcard" style="margin-top:14px;display:flex;align-items:center;gap:12px">
+          <span class="tiny grow">参数变更会记为审计日志；最近一次变更：晓雨 · 10-22 16:20 · 记忆召回 Top-K 3 → 5</span>
+          <span class="dbtn">重置默认</span>
+          <span class="dbtn acc"><i data-icon="check" data-size="14"></i>保存变更</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/ui.js"></script>
+<script>UI.admin({ active: 'params', title: '系统参数', sub: '全局配置' });</script>
+</body>
+</html>

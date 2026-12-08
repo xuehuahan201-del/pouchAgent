@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首页概况 · 钱袋子 Agent</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="screen-page">
+<div class="stage">
+  <div class="stage-head">
+    <div>
+      <p class="kicker">用户端 · 01</p>
+      <h1>首页概况</h1>
+      <p>本月收支、预算执行、分类占比与账本入口一屏聚合。</p>
+    </div>
+    <a class="back" href="index.html" aria-label="返回总览"><i data-icon="arrowLeft" data-size="18"></i></a>
+  </div>
+
+  <div class="frame">
+    <div class="frame-scroll">
+
+      <div class="greet">
+        <div>
+          <div class="hi">10 月 24 日 · 周五</div>
+          <div class="who">下午好，晓雨</div>
+        </div>
+        <div class="right">
+          <a class="dot-btn" href="chat.html" aria-label="财务问答"><i data-icon="sparkles" data-size="17"></i></a>
+          <a class="dot-btn" href="profile.html" aria-label="消息"><i data-icon="bell" data-size="17"></i><b></b></a>
+        </div>
+      </div>
+
+      <div class="page">
+
+        <!-- 钱包卡 -->
+        <div class="hero" style="margin:0 0 0">
+          <div class="hero-top">
+            <div class="hero-eyebrow">2026 年 10 月 · 本月结余</div>
+            <span class="chip" style="background:rgba(255,255,255,.12);color:#fff">账本 · 日常</span>
+          </div>
+          <div class="big num"><span class="cur">¥</span>2,770</div>
+          <span class="delta"><i data-icon="arrowUp" data-size="12"></i> 支出比上月少 12.4%</span>
+          <div class="hero-split">
+            <div>
+              <div class="k">本月收入</div>
+              <div class="v income num">¥8,200.00</div>
+            </div>
+            <div>
+              <div class="k">本月支出</div>
+              <div class="v expense num">¥5,430.00</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 快捷入口 -->
+        <div class="quick" style="margin:14px 0 0">
+          <a href="entry.html">
+            <span class="bubble t1"><i data-icon="pen" data-size="20"></i></span>
+            <span class="lbl">手动记账</span>
+          </a>
+          <a href="entry-ai.html">
+            <span class="bubble t2"><i data-icon="sparkles" data-size="20"></i></span>
+            <span class="lbl">一句话记账</span>
+          </a>
+          <a href="entry-ai.html#shot">
+            <span class="bubble t3"><i data-icon="camera" data-size="20"></i></span>
+            <span class="lbl">截图记账</span>
+          </a>
+          <a href="entry-import.html">
+            <span class="bubble t4"><i data-icon="upload" data-size="20"></i></span>
+            <span class="lbl">Excel 导入</span>
+          </a>
+        </div>
+
+        <!-- 超支预警 -->
+        <a class="notice alert" href="budget.html" style="margin-top:16px">
+          <i data-icon="alert" data-size="17"></i>
+          <div>
+            <b>餐饮大类本月已超支 ¥86</b>
+            <div style="opacity:.8;margin-top:2px">预算 ¥1,500 · 已用 ¥1,586</div>
+          </div>
+          <span class="go"><i data-icon="chevronRight" data-size="14"></i></span>
+        </a>
+
+        <!-- AI 洞察 -->
+        <div class="section-title">
+          <h2>AI 消费洞察</h2>
+          <a class="more" href="diagnosis.html">查看诊断 <i data-icon="chevronRight" data-size="12"></i></a>
+        </div>
+
+        <div class="card" style="padding:16px">
+          <div class="hstack" style="gap:10px;margin-bottom:10px">
+            <span class="icon-bubble purple" style="width:34px;height:34px;border-radius:11px"><i data-icon="sparkles" data-size="17"></i></span>
+            <div class="grow">
+              <div style="font-size:12.5px;font-weight:600">周末外卖支出环比上升 34%</div>
+              <div class="tiny" style="margin-top:2px">10 月 18 日 自动诊断 · 调用 4 个工具</div>
+            </div>
+          </div>
+          <p style="margin:0;font-size:12px;line-height:1.7;color:var(--ink-500)">
+            本月 8 笔外卖集中在周六日，客单价 ¥46 高于工作日均值 ¥32。若把周末两餐改成自炊，
+            预计每月可省 <b style="color:var(--ink-900)">¥112</b>。
+          </p>
+          <div class="hstack" style="margin-top:12px;gap:8px">
+            <span class="chip purple"><i data-icon="robot" data-size="11"></i> ReAct · 4 步</span>
+            <span class="chip">记忆命中 2 条</span>
+            <span class="grow"></span>
+            <a class="btn btn-sm btn-ghost" href="diagnosis.html">详情</a>
+          </div>
+        </div>
+
+        <!-- 分类占比 -->
+        <div class="section-title">
+          <h2>支出结构</h2>
+          <span class="more">10 月 · 按大类</span>
+        </div>
+        <div class="card">
+          <div class="donut-wrap">
+            <div class="donut-box">
+              <div class="donut"></div>
+              <div class="donut-center"><span><b>¥5,430</b>总支出</span></div>
+            </div>
+            <div class="legend">
+              <div class="lg"><i style="background:#F29A38"></i>餐饮 <b>¥1,586</b></div>
+              <div class="lg"><i style="background:#4A78EE"></i>交通 <b>¥680</b></div>
+              <div class="lg"><i style="background:#7C5CF5"></i>购物 <b>¥1,240</b></div>
+              <div class="lg"><i style="background:#0EA37B"></i>居住 <b>¥1,320</b></div>
+              <div class="lg"><i style="background:#E8506E"></i>其他 <b>¥604</b></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 收支趋势 -->
+        <div class="section-title">
+          <h2>近 7 日支出</h2>
+          <a class="more" href="report.html">周报 <i data-icon="chevronRight" data-size="12"></i></a>
+        </div>
+        <div class="card">
+          <div class="bars">
+            <div class="b"><span style="height:38%"></span><em>18</em></div>
+            <div class="b"><span style="height:66%"></span><em>19</em></div>
+            <div class="b dim"><span style="height:22%"></span><em>20</em></div>
+            <div class="b"><span style="height:92%"></span><em>21</em></div>
+            <div class="b"><span style="height:48%"></span><em>22</em></div>
+            <div class="b"><span style="height:74%"></span><em>23</em></div>
+            <div class="b dim"><span style="height:18%"></span><em>24</em></div>
+          </div>
+          <div class="divider"></div>
+          <div class="stat3">
+            <div><div class="k">日均支出</div><div class="v num">¥175</div></div>
+            <div><div class="k">最高单日</div><div class="v num">¥421</div></div>
+            <div><div class="k">记账笔数</div><div class="v num">63</div></div>
+          </div>
+        </div>
+
+        <!-- 最近流水 -->
+        <div class="section-title">
+          <h2>最近流水</h2>
+          <a class="more" href="bills.html">全部 <i data-icon="chevronRight" data-size="12"></i></a>
+        </div>
+        <div class="card" style="padding:6px 18px">
+          <div class="list">
+            <div class="row-item">
+              <span class="icon-bubble food"><i data-icon="food" data-size="19"></i></span>
+              <div class="row-main">
+                <div class="t">午餐 · 沙县小吃 <span class="src-tag ai">AI</span></div>
+                <div class="s">今天 12:38 · 餐饮 / 正餐</div>
+              </div>
+              <div class="row-amt num">-¥28.00</div>
+            </div>
+            <div class="row-item">
+              <span class="icon-bubble move"><i data-icon="car" data-size="19"></i></span>
+              <div class="row-main">
+                <div class="t">打车 · 滴滴出行 <span class="src-tag manual">手动</span></div>
+                <div class="s">今天 09:14 · 交通 / 打车</div>
+              </div>
+              <div class="row-amt num">-¥19.50</div>
+            </div>
+            <div class="row-item">
+              <span class="icon-bubble daily"><i data-icon="bag" data-size="19"></i></span>
+              <div class="row-main">
+                <div class="t">超市采购 · 永辉超市 <span class="src-tag import">导入</span></div>
+                <div class="s">昨天 20:02 · 日用 / 采购</div>
+              </div>
+              <div class="row-amt num">-¥184.30</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 周报入口 -->
+        <div class="card" style="margin-top:16px;padding:16px">
+          <div class="hstack" style="gap:11px">
+            <span class="icon-bubble" style="background:var(--brand-soft);color:var(--brand-ink)"><i data-icon="fileText" data-size="19"></i></span>
+            <div class="grow">
+              <div style="font-size:13px;font-weight:600">10 月第 4 周周报已生成</div>
+              <div class="tiny" style="margin-top:2px">支出 ¥1,842 · 预算执行 118%</div>
+            </div>
+            <a class="btn btn-sm btn-ghost" href="report.html">查看</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/ui.js"></script>
+<script>UI.chrome({ tab: 'home' });</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>周报月报 · 钱袋子 Agent</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="screen-page">
+<div class="stage">
+  <div class="stage-head">
+    <div>
+      <p class="kicker">用户端 · 09</p>
+      <h1>周报 / 月报</h1>
+      <p>确定性统计 + 一段 AI 摘要；可导出为图片分享。</p>
+    </div>
+    <a class="back" href="index.html" aria-label="返回总览"><i data-icon="arrowLeft" data-size="18"></i></a>
+  </div>
+
+  <div class="frame">
+    <div class="frame-scroll">
+      <div class="appbar">
+        <a class="icon-btn" href="home.html"><i data-icon="chevronLeft" data-size="17"></i></a>
+        <div class="title">财务报告<small>2026-10-18 ~ 10-24</small></div>
+        <a class="icon-btn" href="report.html"><i data-icon="download" data-size="16"></i></a>
+      </div>
+
+      <div class="page">
+        <div class="seg">
+          <button class="on">周报</button>
+          <button>月报</button>
+        </div>
+
+        <div class="report-hero" style="margin-top:14px">
+          <div class="k">10 月第 4 周 · 总支出</div>
+          <div class="v num">¥1,842.30</div>
+          <p>比上周少 <b>¥318</b>（-14.7%），餐饮与娱乐是下降主力；预算执行 118%，仍是本月第 2 高的一周。</p>
+        </div>
+
+        <div class="section-title">
+          <h2>本周概览</h2>
+          <span class="more">10-18 ~ 10-24</span>
+        </div>
+        <div class="card" style="padding:16px">
+          <div class="stat3">
+            <div><div class="k">支出</div><div class="v num" style="color:var(--expense)">¥1,842</div></div>
+            <div><div class="k">收入</div><div class="v num" style="color:var(--income)">¥0</div></div>
+            <div><div class="k">笔数</div><div class="v num">21</div></div>
+          </div>
+          <div class="divider"></div>
+          <div class="bars" style="height:88px">
+            <div class="b"><span style="height:34%"></span><em>一</em></div>
+            <div class="b"><span style="height:52%"></span><em>二</em></div>
+            <div class="b"><span style="height:28%"></span><em>三</em></div>
+            <div class="b"><span style="height:88%"></span><em>四</em></div>
+            <div class="b"><span style="height:64%"></span><em>五</em></div>
+            <div class="b"><span style="height:100%"></span><em>六</em></div>
+            <div class="b dim"><span style="height:16%"></span><em>日</em></div>
+          </div>
+          <div class="tiny" style="text-align:center;margin-top:6px">周六 ¥421 为本周峰值 · 周日仅 ¥28</div>
+        </div>
+
+        <div class="section-title">
+          <h2>支出 TOP 3 类别</h2>
+          <span class="more">占总支出 78%</span>
+        </div>
+        <div class="card" style="padding:4px 18px">
+          <div class="budget-row">
+            <div class="budget-top">
+              <span class="name">餐饮</span>
+              <span class="chip expense" style="font-size:9.5px">超支</span>
+              <span class="nums"><b class="num">¥742</b> · 40%</span>
+            </div>
+            <div class="bar warn"><i style="width:100%"></i></div>
+          </div>
+          <div class="budget-row">
+            <div class="budget-top">
+              <span class="name">购物</span>
+              <span class="nums"><b class="num">¥486</b> · 26%</span>
+            </div>
+            <div class="bar"><i style="width:66%"></i></div>
+          </div>
+          <div class="budget-row">
+            <div class="budget-top">
+              <span class="name">交通</span>
+              <span class="nums"><b class="num">¥218</b> · 12%</span>
+            </div>
+            <div class="bar"><i style="width:32%"></i></div>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <h2>AI 一句话总结</h2>
+          <span class="more"><i data-icon="sparkles" data-size="11"></i> qwen-plus</span>
+        </div>
+        <div class="card" style="padding:16px">
+          <p style="margin:0;font-size:12.5px;line-height:1.78;color:var(--ink-500)">
+            这周你把伙食费的失控点从「每天外卖」收敛到了「周末一顿火锅 + 一场电影」，
+            单笔金额大但频次低，属于可预期支出。<span style="color:var(--ink-900);font-weight:600">购物类本月首次进入前三（¥486）</span>，
+            其中 2 笔数码配件合计 ¥356 属于一次性支出，不影响长期趋势。
+            建议下周把餐饮周预算提到 ¥600、购物压到 ¥200。
+          </p>
+        </div>
+
+        <div class="section-title">
+          <h2>亮点</h2>
+          <span class="more">3 条</span>
+        </div>
+        <div class="stack">
+          <div class="card" style="padding:13px 16px">
+            <div class="hstack" style="gap:8px">
+              <span class="chip income"><i data-icon="check" data-size="10"></i>连续 23 天记账</span>
+              <span class="grow"></span>
+              <span class="tiny">个人最佳 31 天</span>
+            </div>
+          </div>
+          <div class="card" style="padding:13px 16px">
+            <div class="hstack" style="gap:8px">
+              <span class="chip blue"><i data-icon="sparkles" data-size="10"></i>AI 记账占比 62%</span>
+              <span class="grow"></span>
+              <span class="tiny">13 / 21 笔</span>
+            </div>
+          </div>
+          <div class="card" style="padding:13px 16px">
+            <div class="hstack" style="gap:8px">
+              <span class="chip brand"><i data-icon="target" data-size="10"></i>交通额度余 32%</span>
+              <span class="grow"></span>
+              <span class="tiny">¥320 可用</span>
+            </div>
+          </div>
+        </div>
+
+        <a class="btn btn-primary btn-block" style="margin-top:18px" href="report.html">
+          <i data-icon="download" data-size="16"></i>导出图片分享
+        </a>
+        <p class="tiny" style="text-align:center;margin-top:10px">月报于每月 1 日 08:00 自动生成</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/ui.js"></script>
+<script>UI.chrome({ tab: 'diagnosis' });</script>
+</body>
+</html>

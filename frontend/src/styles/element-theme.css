@@ -1,0 +1,110 @@
+/* ============================================================
+   Element-Plus 主题对齐
+   把 EP 的 CSS 变量映射到原型设计 token（--brand / --ink / --line …）
+   ============================================================ */
+
+:root {
+  --el-color-primary: #F29A38;
+  --el-color-primary-light-3: #F7B76B;
+  --el-color-primary-light-5: #F9C98F;
+  --el-color-primary-light-7: #FCDBAF;
+  --el-color-primary-light-8: #FDE6C7;
+  --el-color-primary-light-9: #FFF3E3;
+  --el-color-primary-dark-2: #EE7A2F;
+
+  --el-color-success: #0EA37B;
+  --el-color-success-light-9: #E6F7F2;
+  --el-color-danger: #F2634A;
+  --el-color-danger-light-9: #FFEEE9;
+  --el-color-error: #F2634A;
+  --el-color-warning: #E8A020;
+  --el-color-warning-light-9: #FFF6E5;
+  --el-color-info: #6B7280;
+  --el-color-info-light-9: #F2F4F7;
+
+  --el-text-color-primary: #14181F;
+  --el-text-color-regular: #2B313B;
+  --el-text-color-secondary: #6B7280;
+  --el-text-color-placeholder: #9AA1AC;
+  --el-text-color-disabled: #C3C9D2;
+
+  --el-border-color: #EDEFF3;
+  --el-border-color-light: #F5F7FA;
+  --el-border-color-lighter: #F5F7FA;
+  --el-fill-color-blank: #FFFFFF;
+  --el-fill-color-light: #F7F8FA;
+  --el-bg-color: #FFFFFF;
+  --el-bg-color-overlay: #FFFFFF;
+
+  --el-border-radius-base: 10px;
+  --el-border-radius-small: 8px;
+  --el-border-radius-round: 999px;
+
+  --el-font-family: var(--font);
+  --el-font-size-base: 13px;
+  --el-box-shadow-light: 0 6px 20px rgba(20, 24, 31, .05);
+}
+
+/* ---- 表单类：贴合原型里的 input / select 高度与观感 ---- */
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  box-shadow: 0 0 0 1px var(--line) inset;
+  border-radius: 10px;
+  background: #fff;
+}
+.el-input__wrapper:hover,
+.el-select__wrapper:hover {
+  box-shadow: 0 0 0 1px var(--ink-300) inset;
+}
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px var(--brand) inset !important;
+}
+.el-input__inner { font-size: 13px; }
+
+/* ---- 按钮 ---- */
+.el-button { font-weight: 500; border-radius: 10px; }
+.el-button--primary {
+  --el-button-bg-color: linear-gradient(135deg, #F7AE4C, #EE7A2F);
+  background: linear-gradient(135deg, #F7AE4C, #EE7A2F);
+  border-color: transparent;
+  --el-button-hover-bg-color: #EE7A2F;
+  --el-button-hover-border-color: transparent;
+}
+.el-button--small { height: 30px; font-size: 12px; }
+
+/* ---- 表格：去掉 EP 默认边框感，贴近 dtable ---- */
+.el-table { font-size: 12.5px; --el-table-border-color: var(--line); }
+.el-table th.el-table__cell {
+  background: #FAFBFC;
+  font-weight: 600;
+  color: var(--ink-500);
+  font-size: 11.5px;
+}
+.el-table td.el-table__cell { padding: 9px 0; }
+
+/* ---- 标签 ---- */
+.el-tag { border-radius: 6px; font-size: 10.5px; height: 20px; padding: 0 7px; }
+
+/* ---- 开关：数值尺寸与原型一致 ---- */
+.el-switch { --el-switch-on-color: #EE7A2F; }
+
+/* ---- 弹层圆角与阴影 ---- */
+.el-dialog { border-radius: 20px; }
+.el-drawer { border-radius: 24px 0 0 24px; }
+.el-message { border-radius: 12px; }
+.el-popper { border-radius: 12px; }
+
+/* ---- 分页 ---- */
+.el-pagination { --el-pagination-font-size: 11.5px; justify-content: flex-end; }
+.el-pagination button,
+.el-pager li { border-radius: 6px; min-width: 24px; height: 24px; }
+
+/* ---- 进度条 ---- */
+.el-progress-bar__outer { border-radius: 99px; background: #F2F4F7; }
+.el-progress-bar__inner { border-radius: 99px; }
+
+/* ---- Tabs（分段控件）---- */
+.el-tabs__item { font-size: 12.5px; height: 34px; }
+.el-tabs__header { margin-bottom: 12px; }

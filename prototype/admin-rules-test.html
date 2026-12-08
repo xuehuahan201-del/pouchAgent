@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分类测试 · 管理端</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="screen-page">
+<div class="stage">
+  <div class="stage-head" style="max-width:1280px">
+    <div>
+      <p class="kicker">管理端 · 09</p>
+      <h1>分类测试台</h1>
+      <p>输入一笔模拟流水，查看 L1 / L2 / L3 每层判定与最终来源 —— 三层兜底的可解释性视图。</p>
+    </div>
+    <a class="back" href="index.html" aria-label="返回总览"><i data-icon="arrowLeft" data-size="18"></i></a>
+  </div>
+
+  <div class="admin-frame">
+    <aside class="admin-side" id="side"></aside>
+    <div class="admin-main">
+      <header class="admin-top" id="top"></header>
+      <div class="admin-body">
+
+        <div style="display:grid;grid-template-columns:1fr 1.35fr;gap:14px">
+          <!-- 输入 -->
+          <div class="dcard">
+            <div class="dcard-hd"><h3>模拟输入</h3><span class="more">或粘贴一句话</span></div>
+            <div class="field" style="margin-bottom:12px">
+              <label>一句话描述（可选，会用 LLM 提取后测试）</label>
+              <div class="input" style="background:#F7F8FA;height:60px;align-items:flex-start;padding-top:11px">
+                <span style="font-size:12.5px;line-height:1.6">美团外卖点了份黄焖鸡 38 块，用红包减了 5 元</span>
+              </div>
+            </div>
+            <div class="hstack" style="gap:8px;margin-bottom:14px">
+              <span class="dbtn" style="height:28px;font-size:11px">用 LLM 填充</span>
+              <span class="tiny">↓ 下面字段被自动填充</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div><div class="tiny" style="margin-bottom:6px">金额（元）</div><div class="dinput mono" style="width:100%;color:var(--ink-900)">33.00</div></div>
+              <div><div class="tiny" style="margin-bottom:6px">方向</div><div class="dinput" style="width:100%;color:var(--ink-900)">支出</div></div>
+              <div style="grid-column:1/-1"><div class="tiny" style="margin-bottom:6px">商户</div><div class="dinput" style="width:100%;color:var(--ink-900)">美团外卖-朝阳店</div></div>
+              <div style="grid-column:1/-1"><div class="tiny" style="margin-bottom:6px">备注</div><div class="dinput" style="width:100%;color:var(--ink-900)">黄焖鸡 红包抵扣</div></div>
+              <div><div class="tiny" style="margin-bottom:6px">时间</div><div class="dinput mono" style="width:100%;color:var(--ink-900)">10-24 12:40</div></div>
+              <div><div class="tiny" style="margin-bottom:6px">账本</div><div class="dinput" style="width:100%;color:var(--ink-900)">日常</div></div>
+            </div>
+
+            <div class="hstack" style="gap:8px;margin-top:16px">
+              <span class="dbtn acc" style="flex:1;justify-content:center"><i data-icon="play" data-size="13"></i>运行分类</span>
+              <span class="dbtn" style="justify-content:center">重置</span>
+            </div>
+            <div class="tiny" style="margin-top:10px;line-height:1.6">
+              测试不写入数据库；结果包含每层入参、命中规则与耗时。
+            </div>
+          </div>
+
+          <!-- 结果 -->
+          <div>
+            <div class="dcard" style="border:1px solid #F5DDB4;background:#FFFDF9">
+              <div class="hstack" style="gap:10px">
+                <span style="width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--income-soft);color:var(--income)">
+                  <i data-icon="checkCircle" data-size="18"></i>
+                </span>
+                <div class="grow">
+                  <div style="font-size:13px;font-weight:650">最终分类：餐饮 / 外卖</div>
+                  <div class="tiny" style="margin-top:2px">来源 <b style="color:var(--income)">L1 规则</b> · 总耗时 1.8ms</div>
+                </div>
+                <span class="dtag ok">置信 1.00</span>
+              </div>
+            </div>
+
+            <div class="dcard" style="margin-top:12px">
+              <div class="dcard-hd"><h3>逐层判定</h3><span class="more">短路：L1 命中后不再下探</span></div>
+              <div class="timeline">
+                <div class="tl-item">
+                  <span class="tl-dot ok"><i data-icon="check" data-size="13"></i></span>
+                  <div class="tl-body">
+                    <div class="t">L1 规则引擎 · 命中</div>
+                    <div class="s">
+                      规则 <b>「外卖平台归外卖」</b>（priority 10）<br>
+                      merchant <span class="mono">contains 美团|饿了么</span> → 真<br>
+                      amount <span class="mono">between 5~500</span> → 真（33.00）
+                    </div>
+                    <div class="hstack" style="gap:5px;margin-top:6px">
+                      <span class="dtag" style="background:var(--brand-soft);color:var(--brand-ink)">→ 餐饮 / 外卖</span>
+                      <span class="dtag mute">stop_processing=true</span>
+                    </div>
+                  </div>
+                  <span class="tl-meta">0.4ms</span>
+                </div>
+                <div class="tl-item">
+                  <span class="tl-dot"><i data-icon="minus" data-size="13"></i></span>
+                  <div class="tl-body">
+                    <div class="t">L2 统计预测 · 跳过</div>
+                    <div class="s">因 L1 已短路未执行；若执行将参考该商户近 90 天分类分布</div>
+                  </div>
+                  <span class="tl-meta">—</span>
+                </div>
+                <div class="tl-item">
+                  <span class="tl-dot"><i data-icon="minus" data-size="13"></i></span>
+                  <div class="tl-body">
+                    <div class="t">L3 LLM · 跳过</div>
+                    <div class="s">省一次调用（约 ¥0.0008 / 1.3s）</div>
+                  </div>
+                  <span class="tl-meta">—</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+              <div class="dcard">
+                <div class="dcard-hd" style="margin-bottom:8px"><h3>若无 L1 会怎样</h3></div>
+                <div class="tiny" style="line-height:1.7">
+                  L2 会从历史取「美团外卖-朝阳店」最近 6 笔中 5 笔为外卖 → 置信 0.83，仍指向同一分类。
+                </div>
+                <div class="dtag ok" style="margin-top:8px">结论稳健</div>
+              </div>
+              <div class="dcard">
+                <div class="dcard-hd" style="margin-bottom:8px"><h3>可能的问题</h3></div>
+                <div class="tiny" style="line-height:1.7">
+                  商户名带门店后缀「朝阳店」未被别名覆盖，是靠 <span class="mono">contains</span> 兜住的。
+                  建议在商户库补为别名。
+                </div>
+                <a class="dbtn" href="admin-merchants.html" style="margin-top:8px;height:26px;font-size:11px">去商户库处理</a>
+              </div>
+            </div>
+
+            <div class="dcard" style="margin-top:12px">
+              <div class="dcard-hd"><h3>批量回归</h3><span class="more">最近 200 笔真实流水</span></div>
+              <table class="dtable">
+                <thead><tr><th>层</th><th>命中</th><th>与人工标注一致</th><th>错判样例</th></tr></thead>
+                <tbody>
+                  <tr><td>L1</td><td class="num">122</td><td><span class="dtag ok">98.4%</span></td><td class="tiny">2 笔（便利店被归日用）</td></tr>
+                  <tr><td>L2</td><td class="num">52</td><td><span class="dtag warn">88.5%</span></td><td class="tiny">6 笔（新商户无历史）</td></tr>
+                  <tr><td>L3</td><td class="num">19</td><td><span class="dtag ok">94.7%</span></td><td class="tiny">1 笔（跨类混淆）</td></tr>
+                  <tr><td>转人工</td><td class="num">7</td><td class="tiny">—</td><td class="tiny">待确认列表</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/ui.js"></script>
+<script>UI.admin({ active: 'clstest', title: '分类测试', sub: '三层兜底可解释性' });</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excel 导入 · 钱袋子 Agent</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="screen-page">
+<div class="stage">
+  <div class="stage-head">
+    <div>
+      <p class="kicker">用户端 · 04</p>
+      <h1>Excel 批量导入</h1>
+      <p>模板校验 → 去重 → 预览 → 落库，异常行可逐条修正。</p>
+    </div>
+    <a class="back" href="index.html" aria-label="返回总览"><i data-icon="arrowLeft" data-size="18"></i></a>
+  </div>
+
+  <div class="frame">
+    <div class="frame-scroll">
+      <div class="appbar">
+        <a class="icon-btn" href="home.html"><i data-icon="close" data-size="17"></i></a>
+        <div class="title">批量导入<small>Excel / CSV · openpyxl + xlrd</small></div>
+      </div>
+
+      <div class="page">
+        <div class="steps" style="margin-bottom:18px">
+          <span class="s done"></span>
+          <span class="s done"></span>
+          <span class="s now"></span>
+          <span class="s"></span>
+        </div>
+        <div class="hstack" style="justify-content:space-between;margin-bottom:16px">
+          <span class="tiny" style="color:var(--brand-ink);font-weight:600">3 / 4 · 校验结果</span>
+          <span class="tiny">已解析 128 行</span>
+        </div>
+
+        <div class="card" style="padding:16px">
+          <div class="hstack" style="gap:12px">
+            <span class="icon-bubble" style="background:var(--income-soft);color:var(--income);width:44px;height:44px">
+              <i data-icon="fileText" data-size="20"></i>
+            </span>
+            <div class="grow">
+              <div style="font-size:13px;font-weight:600">微信账单_2026Q3.xlsx</div>
+              <div class="tiny" style="margin-top:3px">312 KB · 上传于 10-24 15:02</div>
+            </div>
+            <span class="chip income"><i data-icon="check" data-size="11"></i>校验通过</span>
+          </div>
+          <div class="divider"></div>
+          <div class="stat3">
+            <div><div class="k">可导入</div><div class="v num" style="color:var(--income)">121</div></div>
+            <div><div class="k">重复跳过</div><div class="v num">5</div></div>
+            <div><div class="k">需修正</div><div class="v num" style="color:var(--expense)">2</div></div>
+          </div>
+        </div>
+
+        <div class="notice" style="margin-top:12px">
+          <i data-icon="info" data-size="16"></i>
+          <div style="line-height:1.55">去重依据：时间 + 金额 + 商户三字段组合，命中历史流水自动跳过。</div>
+        </div>
+
+        <div class="section-title">
+          <h2>异常行 · 2</h2>
+          <span class="more">逐条修正后可继续</span>
+        </div>
+
+        <div class="card" style="padding:4px 16px">
+          <div class="budget-row">
+            <div class="hstack" style="gap:8px">
+              <span class="chip expense">第 47 行</span>
+              <span class="tiny">金额无法解析</span>
+              <span class="grow"></span>
+              <span class="chip outline">改</span>
+            </div>
+            <div class="mini-table" style="margin-top:8px">
+              <tr><td style="color:var(--ink-400)">原始值</td><td>「-1,2O8.00」（字母 O 误写）</td></tr>
+              <tr><td style="color:var(--ink-400)">建议</td><td>¥-1,208.00 · 餐饮/正餐</td></tr>
+            </table>
+          </div>
+          <div class="budget-row">
+            <div class="hstack" style="gap:8px">
+              <span class="chip expense">第 103 行</span>
+              <span class="tiny">分类未命中</span>
+              <span class="grow"></span>
+              <span class="chip outline">改</span>
+            </div>
+            <div class="mini-table" style="margin-top:8px">
+              <tr><td style="color:var(--ink-400)">商户</td><td>￥%#杂货铺</td></tr>
+              <tr><td style="color:var(--ink-400)">建议</td><td>归入「日用 / 其他」</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <h2>导入预览</h2>
+          <span class="more">前 6 条</span>
+        </div>
+        <div class="card" style="padding:6px 16px;overflow:hidden">
+          <table class="mini-table">
+            <thead><tr><th>日期</th><th>商户</th><th>分类</th><th style="text-align:right">金额</th></tr></thead>
+            <tbody>
+              <tr><td class="num">10-01</td><td>永辉超市</td><td>日用</td><td class="n num">-184.30</td></tr>
+              <tr><td class="num">10-02</td><td>滴滴出行</td><td>交通</td><td class="n num">-26.00</td></tr>
+              <tr><td class="num">10-03</td><td>星巴克</td><td>餐饮</td><td class="n num">-35.00</td></tr>
+              <tr><td class="num">10-05</td><td>工资代发</td><td>工资</td><td class="n num" style="color:var(--income)">+8,200.00</td></tr>
+              <tr><td class="num">10-06</td><td>美团外卖</td><td>餐饮</td><td class="n num">-42.80</td></tr>
+              <tr><td class="num">10-08</td><td>国网电力</td><td>居住</td><td class="n num">-213.60</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="hstack" style="gap:10px;margin-top:18px">
+          <a class="btn grow" href="entry-import.html"><i data-icon="download" data-size="16"></i>下载模板</a>
+          <a class="btn btn-primary grow" href="bills.html" style="flex:2">
+            <i data-icon="upload" data-size="16"></i>导入 121 条
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/ui.js"></script>
+<script>UI.chrome({});</script>
+</body>
+</html>

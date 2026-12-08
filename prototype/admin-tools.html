@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工具中心 · 管理端</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="screen-page">
+<div class="stage">
+  <div class="stage-head" style="max-width:1280px">
+    <div>
+      <p class="kicker">管理端 · 10</p>
+      <h1>工具中心</h1>
+      <p>诊断 Agent 的工具注册表：读 7 / 写 2，读写分离、写操作需确认。</p>
+    </div>
+    <a class="back" href="index.html" aria-label="返回总览"><i data-icon="arrowLeft" data-size="18"></i></a>
+  </div>
+
+  <div class="admin-frame">
+    <aside class="admin-side" id="side"></aside>
+    <div class="admin-main">
+      <header class="admin-top" id="top"></header>
+      <div class="admin-body">
+
+        <div class="metric-grid">
+          <div class="metric">
+            <div class="k">注册工具</div>
+            <div class="v num">9</div>
+            <div class="d">读 7 · 写 2</div>
+          </div>
+          <div class="metric">
+            <div class="k">今日调用</div>
+            <div class="v num">2,104</div>
+            <div class="d">成功率 99.6%</div>
+          </div>
+          <div class="metric">
+            <div class="k">平均耗时</div>
+            <div class="v num">42ms</div>
+            <div class="d">纯 SQL 工具 &lt; 20ms</div>
+          </div>
+          <div class="metric">
+            <div class="k">写操作确认率</div>
+            <div class="v num">78%</div>
+            <div class="d">22% 用户取消</div>
+          </div>
+        </div>
+
+        <div class="dcard" style="margin-top:14px">
+          <div class="dtoolbar" style="margin-bottom:0">
+            <span class="dinput"><i data-icon="search" data-size="14"></i>工具名 / 描述</span>
+            <span class="dinput">类型：全部 <i data-icon="chevronRight" data-size="12" style="transform:rotate(90deg)"></i></span>
+            <span class="dinput">状态：启用 <i data-icon="chevronRight" data-size="12" style="transform:rotate(90deg)"></i></span>
+            <span class="grow"></span>
+            <span class="dbtn"><i data-icon="refresh" data-size="13"></i>校验注册表</span>
+            <span class="dbtn acc"><i data-icon="plus" data-size="13"></i>注册工具</span>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px">
+          <!-- 读工具 -->
+          <div class="dcard">
+            <div class="hstack" style="gap:8px;margin-bottom:10px">
+              <span class="dtag ok">读</span>
+              <span class="mono" style="font-size:12px;font-weight:600">query_transactions</span>
+              <span class="grow"></span>
+              <span class="switch on" style="width:34px;height:20px"></span>
+            </div>
+            <p class="tiny" style="margin:0;line-height:1.65;color:var(--ink-500)">
+              按时间 / 分类 / 商户 / 金额区间分页查询流水，含 AI 溯源标记。
+            </p>
+            <div class="divider"></div>
+            <div class="hstack" style="gap:6px">
+              <span class="dtag mute">今日 842</span>
+              <span class="dtag mute">28ms</span>
+              <span class="grow"></span>
+              <span class="tiny">成功率 99.9%</span>
+            </div>
+          </div>
+
+          <div class="dcard">
+            <div class="hstack" style="gap:8px;margin-bottom:10px">
+              <span class="dtag ok">读</span>
+              <span class="mono" style="font-size:12px;font-weight:600">query_budget_status</span>
+              <span class="grow"></span>
+              <span class="switch on" style="width:34px;height:20px"></span>
+            </div>
+            <p class="tiny" style="margin:0;line-height:1.65;color:var(--ink-500)">
+              返回月 × 分类的 budgeted / activity / leftover 三元组与预警。
+            </p>
+            <div class="divider"></div>
+            <div class="hstack" style="gap:6px">
+              <span class="dtag mute">今日 316</span>
+              <span class="dtag mute">16ms</span>
+              <span class="grow"></span>
+              <span class="tiny">成功率 100%</span>
+            </div>
+          </div>
+
+          <div class="dcard">
+            <div class="hstack" style="gap:8px;margin-bottom:10px">
+              <span class="dtag ok">读</span>
+              <span class="mono" style="font-size:12px;font-weight:600">aggregate_by_merchant</span>
+              <span class="grow"></span>
+              <span class="switch on" style="width:34px;height:20px"></span>
+            </div>
+            <p class="tiny" style="margin:0;line-height:1.65;color:var(--ink-500)">
+              按商户聚合金额与笔数，支持时间窗与分类过滤。
+            </p>
+            <div class="divider"></div>
+            <div class="hstack" style="gap:6px">
+              <span class="dtag mute">今日 214</span>
+              <span class="dtag mute">62ms</span>
+              <span class="grow"></span>
+              <span class="tiny">成功率 99.1%</span>
+            </div>
+          </div>
+
+          <div class="dcard">
+            <div class="hstack" style="gap:8px;margin-bottom:10px">
+              <span class="dtag ok">读</span>
+              <span class="mono" style="font-size:12px;font-weight:600">search_memory</span>
+              <span class="grow"></span>
+              <span class="switch on" style="width:34px;height:20px"></span>
+            </div>
+            <p class="tiny" style="margin:0;line-height:1.65;color:var(--ink-500)">
+              个人偏好向量召回 Top-K，返回内容与相似度。
+            </p>
+            <div class="divider"></div>
+            <div class="hstack" style="gap:6px">
+              <span class="dtag mute">今日 408</span>
+              <span class="dtag mute">88ms</span>
+              <span class="grow"></span>
+              <span class="tiny">成功率 99.8%</span>
+            </div>
+          </div>
+
+          <div class="dcard">
+            <div class="hstack" style="gap:8px;margin-bottom:10px">
+              <span class="dtag ok">读</span>
+              <span class="mono" style="font-size:12px;font-weight:600">get_category_tree</span>
+              <span class="grow"></span>
+              <span class="switch on" style="width:34px;height:20px"></span>
+            </div>
+            <p class="tiny" style="margin:0;line-height:1.65;color:var(--ink-500)">
+              返回两级分类树与预算归属，供归类与统计口径使用。
+            </p>
+            <div class="divider"></div>
+            <div class="hstack" style="gap:6px">
+              <span class="dtag mute">今日 118</span>
+              <span class="dtag mute">9ms</span>
+              <span class="grow"></span>
+              <span class="tiny">成功率 100%</span>
+            </div>
+          </div>
+
+          <div class="dcard">
+            <div class="hstack" style="gap:8px;margin-bottom:10px">
+              <span class="dtag warn">读</span>
+              <span class="mono" style="font-size:12px;font-weight:600">get_spending_trend</span>
+              <span class="grow"></span>
+              <span class="switch" style="width:34px;height:20px"></span>
+            </div>
+            <p class="tiny" style="margin:0;line-height:1.65;color:var(--ink-500)">
+              近 N 周 / 月的支出趋势序列（日 / 周粒度）。
+            </p>
+            <div class="divider"></div>
+            <div class="hstack" style="gap:6px">
+              <span class="dtag warn">已停用</span>
+              <span class="grow"></span>
+              <span class="tiny">被 aggregate 替代</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+          <!-- 写工具 -->
+          <div class="dcard" style="border:1px solid #F7DDB4;background:#FFFDF9">
+            <div class="hstack" style="gap:8px;margin-bottom:10px">
+              <span class="dtag err">写</span>
+              <span class="mono" style="font-size:12px;font-weight:600">adopt_suggestion</span>
+              <span class="grow"></span>
+              <span class="dtag warn">需用户确认</span>
+            </div>
+            <p class="tiny" style="margin:0;line-height:1.65;color:var(--ink-500)">
+              采纳诊断建议：调整预算额度或写入偏好记忆；调用前弹出确认。
+            </p>
+            <div class="divider"></div>
+            <div class="hstack" style="gap:6px">
+              <span class="dtag mute">今日 42</span>
+              <span class="dtag ok">确认 33</span>
+              <span class="dtag mute">取消 9</span>
+              <span class="grow"></span>
+              <span class="tiny">打 #AI 溯源</span>
+            </div>
+          </div>
+
+          <div class="dcard" style="border:1px solid #F7DDB4;background:#FFFDF9">
+            <div class="hstack" style="gap:8px;margin-bottom:10px">
+              <span class="dtag err">写</span>
+              <span class="mono" style="font-size:12px;font-weight:600">save_feedback</span>
+              <span class="grow"></span>
+              <span class="dtag warn">需用户确认</span>
+            </div>
+            <p class="tiny" style="margin:0;line-height:1.65;color:var(--ink-500)">
+              保存用户对诊断结论的反馈（有用 / 无用 + 文字），入库供后续评估。
+            </p>
+            <div class="divider"></div>
+            <div class="hstack" style="gap:6px">
+              <span class="dtag mute">今日 18</span>
+              <span class="dtag ok">确认 16</span>
+              <span class="grow"></span>
+              <span class="tiny">成功率 100%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dcard" style="margin-top:14px">
+          <div class="dcard-hd"><h3>工具注册规范</h3><span class="more">实现约定</span></div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+            <div>
+              <div class="dtag info">命名</div>
+              <p class="tiny" style="margin:6px 0 0;line-height:1.65">snake_case 动词_对象；读以 query / get / aggregate / search 开头，写以动词本身开头。</p>
+            </div>
+            <div>
+              <div class="dtag info">入参</div>
+              <p class="tiny" style="margin:6px 0 0;line-height:1.65">Pydantic 模型声明，禁止裸 dict；分页强制 size ≤ 50。</p>
+            </div>
+            <div>
+              <div class="dtag info">出参</div>
+              <p class="tiny" style="margin:6px 0 0;line-height:1.65">只返回结构化 JSON，不回原始行集；金额统一以分返回，前端再格式化。</p>
+            </div>
+            <div>
+              <div class="dtag info">埋点</div>
+              <p class="tiny" style="margin:6px 0 0;line-height:1.65">每次调用必落 tool_call_log：run_id / 入参 / 出参 / 耗时 / 成败。</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/ui.js"></script>
+<script>UI.admin({ active: 'tools', title: '工具中心', sub: '9 个工具 · 读 7 写 2' });</script>
+</body>
+</html>

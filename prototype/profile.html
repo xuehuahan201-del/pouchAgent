@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的 · 钱袋子 Agent</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="screen-page">
+<div class="stage">
+  <div class="stage-head">
+    <div>
+      <p class="kicker">用户端 · 10</p>
+      <h1>我的 / 个人偏好</h1>
+      <p>资料、偏好记忆（向量化）、AI 配置与通知设置入口。</p>
+    </div>
+    <a class="back" href="index.html" aria-label="返回总览"><i data-icon="arrowLeft" data-size="18"></i></a>
+  </div>
+
+  <div class="frame">
+    <div class="frame-scroll">
+      <div class="appbar">
+        <div class="title">我的</div>
+        <a class="icon-btn" href="profile.html"><i data-icon="settings" data-size="17"></i></a>
+      </div>
+
+      <div class="page">
+        <!-- 资料卡 -->
+        <div class="card" style="padding:18px">
+          <div class="hstack" style="gap:13px">
+            <div class="avatar" style="width:54px;height:54px;border-radius:18px;font-size:19px">晓</div>
+            <div class="grow">
+              <div style="font-size:16px;font-weight:700;letter-spacing:-.01em">晓雨</div>
+              <div class="tiny" style="margin-top:3px">xuehua_97 · 注册 128 天</div>
+            </div>
+            <i data-icon="chevronRight" data-size="16" style="color:var(--ink-300)"></i>
+          </div>
+          <div class="divider"></div>
+          <div class="stat3">
+            <div><div class="k">累计记账</div><div class="v num">1,284</div></div>
+            <div><div class="k">连续天数</div><div class="v num">23</div></div>
+            <div><div class="k">AI 记账占比</div><div class="v num">62%</div></div>
+          </div>
+        </div>
+
+        <!-- 偏好记忆 -->
+        <div class="section-title">
+          <h2>个人偏好（AI 记忆）</h2>
+          <a class="more" href="#add">管理 <i data-icon="chevronRight" data-size="12"></i></a>
+        </div>
+        <div class="card" style="padding:16px">
+          <div class="tiny" style="line-height:1.6;color:var(--ink-400);margin-bottom:12px">
+            5 条已启用 · text-embedding-v4 · 1024 维 · 问答与诊断时按余弦相似度召回 Top-5
+          </div>
+          <div class="stack" style="gap:8px">
+            <div class="hstack" style="gap:8px;padding:11px 13px;border-radius:13px;background:var(--surface-2)">
+              <i data-icon="sparkles" data-size="14" style="color:var(--purple)"></i>
+              <div class="grow" style="font-size:12px;line-height:1.55">周末不太想做饭，外卖可以适当放宽</div>
+              <span class="switch on" style="width:36px;height:22px"></span>
+            </div>
+            <div class="hstack" style="gap:8px;padding:11px 13px;border-radius:13px;background:var(--surface-2)">
+              <i data-icon="sparkles" data-size="14" style="color:var(--purple)"></i>
+              <div class="grow" style="font-size:12px;line-height:1.55">咖啡每月控制在 ¥150 以内</div>
+              <span class="switch on" style="width:36px;height:22px"></span>
+            </div>
+            <div class="hstack" style="gap:8px;padding:11px 13px;border-radius:13px;background:var(--surface-2)">
+              <i data-icon="sparkles" data-size="14" style="color:var(--purple)"></i>
+              <div class="grow" style="font-size:12px;line-height:1.55">记账时餐饮要拆到二级分类</div>
+              <span class="switch on" style="width:36px;height:22px"></span>
+            </div>
+            <div class="hstack" style="gap:8px;padding:11px 13px;border-radius:13px;background:var(--surface-2)">
+              <i data-icon="sparkles" data-size="14" style="color:var(--purple)"></i>
+              <div class="grow" style="font-size:12px;line-height:1.55">出差期间交通可以超预算</div>
+              <span class="switch" style="width:36px;height:22px"></span>
+            </div>
+          </div>
+          <a class="btn btn-sm btn-ghost" style="margin-top:12px;width:100%" href="#add">
+            <i data-icon="plus" data-size="14"></i>新增偏好
+          </a>
+        </div>
+
+        <!-- 存钱目标 -->
+        <div class="section-title">
+          <h2>目标与预算</h2>
+          <span class="more">1 个进行中</span>
+        </div>
+        <div class="card" style="padding:16px">
+          <div class="hstack" style="gap:10px;margin-bottom:10px">
+            <span class="icon-bubble" style="background:var(--brand-soft);color:var(--brand-ink);width:36px;height:36px;border-radius:12px">
+              <i data-icon="target" data-size="17"></i>
+            </span>
+            <div class="grow">
+              <div style="font-size:13px;font-weight:600">旅行基金 · 年底 ¥6,000</div>
+              <div class="tiny" style="margin-top:2px">已存 ¥3,820 · 还差 ¥2,180</div>
+            </div>
+            <span class="chip brand">64%</span>
+          </div>
+          <div class="bar"><i style="width:64%"></i></div>
+        </div>
+
+        <!-- 设置 -->
+        <div class="section-title">
+          <h2>设置</h2>
+        </div>
+        <div class="card" style="padding:6px 16px">
+          <a class="set-row" href="budget.html">
+            <i data-icon="target" data-size="17" style="color:var(--ink-400)"></i>
+            <div class="grow"><div class="t">预算与预警</div><div class="s">额度、结转、提醒阈值</div></div>
+            <span class="r">已开 <i data-icon="chevronRight" data-size="14"></i></span>
+          </a>
+          <div class="set-row">
+            <i data-icon="cpu" data-size="17" style="color:var(--ink-400)"></i>
+            <div class="grow"><div class="t">AI 服务</div><div class="s">由管理员统一配置 · qwen-plus / qwen-vl-max</div></div>
+            <span class="r">正常 <i data-icon="checkCircle" data-size="14" style="color:var(--income)"></i></span>
+          </div>
+          <a class="set-row" href="login.html">
+            <i data-icon="bell" data-size="17" style="color:var(--ink-400)"></i>
+            <div class="grow"><div class="t">通知</div><div class="s">超支、周报、诊断完成</div></div>
+            <i data-icon="chevronRight" data-size="14" style="color:var(--ink-300)"></i>
+          </a>
+          <a class="set-row" href="login.html">
+            <i data-icon="shield" data-size="17" style="color:var(--ink-400)"></i>
+            <div class="grow"><div class="t">账号安全</div><div class="s">密码、头像、设备</div></div>
+            <i data-icon="chevronRight" data-size="14" style="color:var(--ink-300)"></i>
+          </a>
+          <a class="set-row" href="login.html">
+            <i data-icon="info" data-size="17" style="color:var(--ink-400)"></i>
+            <div class="grow"><div class="t">关于</div><div class="s">v0.1.0 原型</div></div>
+            <i data-icon="chevronRight" data-size="14" style="color:var(--ink-300)"></i>
+          </a>
+        </div>
+
+        <a class="btn btn-block" style="margin-top:14px;background:#fff;color:var(--expense);border:1px solid #F6D5CE" href="login.html">
+          <i data-icon="logout" data-size="16"></i>退出登录
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/ui.js"></script>
+<script>UI.chrome({ tab: 'profile' });</script>
+</body>
+</html>

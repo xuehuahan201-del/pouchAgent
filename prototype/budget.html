@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>预算与超支预警 · 钱袋子 Agent</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="screen-page">
+<div class="stage">
+  <div class="stage-head">
+    <div>
+      <p class="kicker">用户端 · 06</p>
+      <h1>月度预算 & 超支预警</h1>
+      <p>总额 + 分类额度双层模型；leftover 为负即生成预警记录。</p>
+    </div>
+    <a class="back" href="index.html" aria-label="返回总览"><i data-icon="arrowLeft" data-size="18"></i></a>
+  </div>
+
+  <div class="frame">
+    <div class="frame-scroll">
+      <div class="appbar">
+        <a class="icon-btn" href="home.html"><i data-icon="chevronLeft" data-size="17"></i></a>
+        <div class="title">预算<small>2026 年 10 月 · 日常账本</small></div>
+        <a class="icon-btn" href="#edit"><i data-icon="edit" data-size="16"></i></a>
+      </div>
+
+      <div class="page">
+        <!-- 总预算环 -->
+        <div class="card" style="padding:20px">
+          <div class="hstack" style="gap:6px;align-items:flex-start">
+            <div>
+              <div class="tiny">本月总预算</div>
+              <div class="num" style="font-size:28px;font-weight:700;margin-top:4px;letter-spacing:-.025em">¥6,000</div>
+              <div class="tiny" style="margin-top:6px">
+                已用 <b style="color:var(--ink-900)">¥5,430</b> · 剩余 <b style="color:var(--expense)">¥570</b>
+              </div>
+            </div>
+            <span class="grow"></span>
+            <div class="donut-box" style="width:86px;height:86px">
+              <div class="donut" style="background:conic-gradient(#F29A38 0 90.5%, #EDEFF3 90.5% 100%);-webkit-mask:radial-gradient(circle,transparent 32px,#000 32.5px);mask:radial-gradient(circle,transparent 32px,#000 32.5px)"></div>
+              <div class="donut-center"><span><b style="font-size:14px">90.5%</b>已用</span></div>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="hstack" style="font-size:11px;color:var(--ink-400);gap:6px">
+            <i data-icon="trendUp" data-size="13"></i>
+            按当前速度，本月将超支 <b style="color:var(--expense);margin:0 2px">¥486</b> · 预计 10-29 用完
+          </div>
+        </div>
+
+        <!-- 预警 -->
+        <div class="section-title">
+          <h2>超支预警</h2>
+          <span class="more">2 条未读</span>
+        </div>
+
+        <a class="notice alert" href="#">
+          <i data-icon="alert" data-size="16"></i>
+          <div class="grow">
+            <b>餐饮已超支 ¥86</b>
+            <div style="opacity:.8;margin-top:2px">额度 ¥1,500 · 实际 ¥1,586 · 10-21 触发</div>
+          </div>
+          <span class="go"><i data-icon="chevronRight" data-size="14"></i></span>
+        </a>
+        <a class="notice" href="#" style="margin-top:8px">
+          <i data-icon="alert" data-size="16"></i>
+          <div class="grow">
+            <b>娱乐使用 92%</b>
+            <div style="opacity:.8;margin-top:2px">额度 ¥500 · 实际 ¥462 · 剩余 ¥38</div>
+          </div>
+          <span class="go"><i data-icon="chevronRight" data-size="14"></i></span>
+        </a>
+
+        <!-- 分类额度 -->
+        <div class="section-title">
+          <h2>分类额度</h2>
+          <span class="more">按大类 · 6 项</span>
+        </div>
+        <div class="card" style="padding:4px 18px">
+          <div class="budget-row">
+            <div class="budget-top">
+              <span class="icon-bubble food" style="width:28px;height:28px;border-radius:9px"><i data-icon="food" data-size="15"></i></span>
+              <span class="name">餐饮</span>
+              <span class="chip expense" style="font-size:9.5px">超支</span>
+              <span class="nums"><b class="num">1,586</b> / 1,500</span>
+            </div>
+            <div class="bar warn"><i style="width:100%"></i></div>
+            <div class="tiny" style="margin-top:6px;color:var(--expense)">超出 ¥86</div>
+          </div>
+
+          <div class="budget-row">
+            <div class="budget-top">
+              <span class="icon-bubble fun" style="width:28px;height:28px;border-radius:9px"><i data-icon="gamepad" data-size="15"></i></span>
+              <span class="name">娱乐</span>
+              <span class="chip brand" style="font-size:9.5px">接近上限</span>
+              <span class="nums"><b class="num">462</b> / 500</span>
+            </div>
+            <div class="bar"><i style="width:92%"></i></div>
+            <div class="tiny" style="margin-top:6px">剩余 ¥38 · 日均可用 ¥5</div>
+          </div>
+
+          <div class="budget-row">
+            <div class="budget-top">
+              <span class="icon-bubble move" style="width:28px;height:28px;border-radius:9px"><i data-icon="car" data-size="15"></i></span>
+              <span class="name">交通</span>
+              <span class="nums"><b class="num">680</b> / 1,000</span>
+            </div>
+            <div class="bar"><i style="width:68%"></i></div>
+            <div class="tiny" style="margin-top:6px">剩余 ¥320 · 节奏健康</div>
+          </div>
+
+          <div class="budget-row">
+            <div class="budget-top">
+              <span class="icon-bubble" style="width:28px;height:28px;border-radius:9px"><i data-icon="house" data-size="15"></i></span>
+              <span class="name">居住</span>
+              <span class="nums"><b class="num">1,320</b> / 1,400</span>
+            </div>
+            <div class="bar"><i style="width:88%"></i></div>
+            <div class="tiny" style="margin-top:6px">剩余 ¥80 · 房租固定支出</div>
+          </div>
+
+          <div class="budget-row">
+            <div class="budget-top">
+              <span class="icon-bubble daily" style="width:28px;height:28px;border-radius:9px"><i data-icon="bag" data-size="15"></i></span>
+              <span class="name">日用</span>
+              <span class="nums"><b class="num">690</b> / 800</span>
+            </div>
+            <div class="bar"><i style="width:72%"></i></div>
+            <div class="tiny" style="margin-top:6px">剩余 ¥110</div>
+          </div>
+
+          <div class="budget-row">
+            <div class="budget-top">
+              <span class="icon-bubble" style="width:28px;height:28px;border-radius:9px;background:var(--blue-soft);color:var(--blue)">
+                <i data-icon="study" data-size="15"></i>
+              </span>
+              <span class="name">学习</span>
+              <span class="nums"><b class="num">0</b> / 400</span>
+            </div>
+            <div class="bar"><i style="width:0%"></i></div>
+            <div class="tiny" style="margin-top:6px">本月未支出</div>
+          </div>
+        </div>
+
+        <!-- 结转说明 -->
+        <div class="card" style="margin-top:14px;padding:14px 16px">
+          <div class="hstack" style="gap:10px">
+            <i data-icon="info" data-size="15" style="color:var(--brand-ink)"></i>
+            <div class="grow">
+              <div style="font-size:12.5px;font-weight:600">结余结转已开启</div>
+              <div class="tiny" style="margin-top:2px;line-height:1.6">上月餐饮结余 ¥124 已结转至本月额度；居住类不参与结转。</div>
+            </div>
+            <span class="switch on"></span>
+          </div>
+        </div>
+
+        <a class="btn btn-primary btn-block" style="margin-top:18px" href="#edit">
+          <i data-icon="sliders" data-size="16"></i>调整下月预算
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/ui.js"></script>
+<script>UI.chrome({ tab: 'bills' });</script>
+</body>
+</html>

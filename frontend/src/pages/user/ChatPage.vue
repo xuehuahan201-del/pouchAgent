@@ -1,0 +1,148 @@
+<script setup lang="ts">
+import { nextTick, ref } from 'vue'
+import UiIcon from '../../components/ui/UiIcon'
+import { chatThread } from '../../mock'
+
+interface Msg {
+  role: 'me' | 'ai'
+  text: string
+  kpi?: { k: string; v: string }[]
+  bullets?: string[]
+  cites?: string[]
+  streaming?: boolean
+}
+
+const messages = ref<Msg[]>(
+  chatThread.map((m) => ({
+    role: m.role,
+    text: m.text,
+    kpi: 'kpi' in m ? m.kpi : undefined,
+    bullets: 'bullets' in m ? m.bullets : undefined,
+    cites: 'cites' in m ? m.cites : undefined
+  }))
+)
+
+messages.value.push({ role: 'me', text: '那我下个月预算该怎么调？' })
+messages.value.push({ role: 'ai', text: '', streaming: true })
+
+const input = ref('')
+const scrollEl = ref<HTMLElement | null>(null)
+
+const SUGG = ['本月哪类花得最多？', '我离存钱目标还差多少', '周末支出为什么高']
+
+const REPLY: Msg = {
+  role: 'ai',
+  text: '建议把餐饮额度从 ¥1,500 上调到 ¥1,600，同时把学习类从 ¥300 降到 ¥200。',
+  kpi: [
+    { k: '调整后总预算', v: '¥6,000' },
+    { k: '餐饮额度', v: '¥1,600' },
+    { k: '学习额度', v: '¥200' }
+  ],
+  bullets: [
+    '近 3 个月餐饮均值 ¥1,590，1,500 的额度会稳定触发预警。',
+    '学习类连续 2 月零支出，下调后仍有 ¥100 缓冲。',
+    '总预算不变，只是结构重排，月末结余更可预期。'
+  ],
+  cites: ['分类额度 6 条', '近 90 天流水', '偏好记忆 2 条']
+}
+
+let timer: number | undefined
+
+function send(preset?: string) {
+  const text = (preset ?? input.value).trim()
+  if (!text) return
+  messages.value.push({ role: 'me', text })
+  input.value = ''
+  const pending: Msg = { role: 'ai', text: '', streaming: true }
+  messages.value.push(pending)
+  scrollToBottom()
+  clearTimeout(timer)
+  timer = window.setTimeout(() => {
+    Object.assign(pending, { ...REPLY, streaming: false })
+    scrollToBottom()
+  }, 900)
+}
+
+function scrollToBottom() {
+  nextTick(() => {
+    if (scrollEl.value) scrollEl.value.scrollTop = scrollEl.value.scrollHeight
+  })
+}
+</script>
+
+<template>
+  <div style="display: flex; flex-direction: column; min-height: 100%">
+    <div class="appbar">
+      <router-link class="icon-btn" to="/home" aria-label="返回"><UiIcon name="chevronLeft" :size="17" /></router-link>
+      <div class="title">财务问答<small>已读取本月 63 笔 + 5 条记忆</small></div>
+      <div class="icon-btn" aria-label="历史"><UiIcon name="history" :size="16" /></div>
+    </div>
+
+    <div class="page" ref="scrollEl" style="padding-bottom: 8px; flex: 1">
+      <div class="chat-list">
+        <template v-for="(m, i) in messages" :key="i">
+          <div v-if="m.role === 'me'" class="msg me">
+            <div class="bub">{{ m.text }}</div>
+          </div>
+          <div v-else class="msg ai">
+            <span class="ai-av"><UiIcon name="sparkles" :size="16" /></span>
+            <div class="bub">
+              <div v-if="m.streaming" class="typing"><i /><i /><i /></div>
+              <template v-else>
+                <p style="margin: 0 0 8px">{{ m.text }}</p>
+                <div v-if="m.kpi" class="kpi-line">
+                  <div v-for="k in m.kpi" :key="k.k">
+                    <div class="k">{{ k.k }}</div>
+                    <div
+                      class="v num"
+                      :style="{ color: k.v.startsWith('¥86') ? 'var(--expense)' : '' }"
+                    >{{ k.v }}</div>
+                  </div>
+                </div>
+                <div v-if="m.bullets?.length" class="divider" style="margin: 8px 0" />
+                <ul v-if="m.bullets?.length" style="margin: 0; padding-left: 16px; line-height: 1.8">
+                  <li v-for="b in m.bullets" :key="b">{{ b }}</li>
+                </ul>
+                <template v-if="m.cites?.length">
+                  <div class="divider" />
+                  <div class="tiny" style="display: flex; gap: 6px; align-items: center">
+                    <UiIcon name="info" :size="12" />引用：{{ m.cites.join(' · ') }}
+                  </div>
+                </template>
+              </template>
+              <div v-if="m.streaming" class="tiny" style="margin-top: 6px; color: var(--ink-400)">
+                正在生成…（SSE 流式输出中）
+              </div>
+            </div>
+          </div>
+        </template>
+      </div>
+
+      <div class="hstack" style="justify-content: center; margin: 14px 0 0">
+        <span class="tiny" style="display: flex; align-items: center; gap: 5px">
+          <UiIcon name="shield" :size="11" />回答基于你的账本数据，不构成投资建议
+        </span>
+      </div>
+    </div>
+
+    <div class="composer sticky">
+      <div style="flex: 1; min-width: 0">
+        <div class="sugg">
+          <span v-for="s in SUGG" :key="s" class="s" style="cursor: pointer" @click="send(s)">{{ s }}</span>
+        </div>
+        <div class="hstack" style="gap: 8px">
+          <div class="box">
+            <UiIcon name="sparkles" :size="17" style="color: var(--brand)" />
+            <input
+              v-model="input"
+              placeholder="问问你的账本…"
+              style="border: 0; background: transparent; outline: none; font-size: 12.5px; flex: 1; min-width: 0"
+              @keyup.enter="send()"
+            />
+          </div>
+          <div class="send" style="cursor: pointer" @click="send()"><UiIcon name="arrowUp" :size="19" /></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>

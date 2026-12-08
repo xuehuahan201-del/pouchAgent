@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分类规则 · 管理端</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="screen-page">
+<div class="stage">
+  <div class="stage-head" style="max-width:1280px">
+    <div>
+      <p class="kicker">管理端 · 08</p>
+      <h1>分类规则（L1 引擎）</h1>
+      <p>trigger（字段 / 操作符 / 值）+ action（目标分类）；优先级 + 短路。</p>
+    </div>
+    <a class="back" href="index.html" aria-label="返回总览"><i data-icon="arrowLeft" data-size="18"></i></a>
+  </div>
+
+  <div class="admin-frame">
+    <aside class="admin-side" id="side"></aside>
+    <div class="admin-main">
+      <header class="admin-top" id="top"></header>
+      <div class="admin-body">
+
+        <div class="dtoolbar">
+          <span class="dinput"><i data-icon="search" data-size="14"></i>规则名 / 关键词</span>
+          <span class="dinput">目标分类：全部 <i data-icon="chevronRight" data-size="12" style="transform:rotate(90deg)"></i></span>
+          <span class="dinput">状态：启用 <i data-icon="chevronRight" data-size="12" style="transform:rotate(90deg)"></i></span>
+          <span class="grow"></span>
+          <span class="dbtn"><i data-icon="refresh" data-size="13"></i>重跑历史</span>
+          <span class="dbtn acc"><i data-icon="plus" data-size="13"></i>新建规则</span>
+        </div>
+
+        <div class="dcard" style="padding:0;overflow:hidden">
+          <table class="dtable">
+            <thead>
+              <tr>
+                <th style="width:56px">优先级</th>
+                <th style="width:190px">规则名</th>
+                <th>条件（全部满足）</th>
+                <th style="width:150px">动作</th>
+                <th style="width:80px">命中</th>
+                <th style="width:90px">状态</th>
+                <th style="width:80px">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="dtag info mono">10</span></td>
+                <td style="font-weight:600">外卖平台归外卖</td>
+                <td>
+                  <span class="dtag mute mono">merchant</span> contains
+                  <span class="dtag mute mono">美团|饿了么</span>
+                  <span class="tiny" style="margin-left:6px">且</span>
+                  <span class="dtag mute mono">amount</span> between
+                  <span class="dtag mute mono">5 ~ 500</span>
+                </td>
+                <td><span class="dtag" style="background:var(--brand-soft);color:var(--brand-ink)">餐饮 / 外卖</span></td>
+                <td class="num">1,208</td>
+                <td><span class="dtag ok">启用</span></td>
+                <td style="color:var(--blue);font-size:11.5px">编辑</td>
+              </tr>
+              <tr>
+                <td><span class="dtag info mono">20</span></td>
+                <td style="font-weight:600">打车平台归打车</td>
+                <td>
+                  <span class="dtag mute mono">merchant</span> in
+                  <span class="dtag mute mono">滴滴|高德|T3</span>
+                </td>
+                <td><span class="dtag" style="background:var(--blue-soft);color:#2B53C6">交通 / 打车</span></td>
+                <td class="num">642</td>
+                <td><span class="dtag ok">启用</span></td>
+                <td style="color:var(--blue);font-size:11.5px">编辑</td>
+              </tr>
+              <tr>
+                <td><span class="dtag info mono">30</span></td>
+                <td style="font-weight:600">工资入账</td>
+                <td>
+                  <span class="dtag mute mono">note</span> contains
+                  <span class="dtag mute mono">工资|薪资|代发</span>
+                  <span class="tiny" style="margin-left:6px">且</span>
+                  <span class="dtag mute mono">amount</span> above
+                  <span class="dtag mute mono">1000</span>
+                </td>
+                <td><span class="dtag" style="background:var(--income-soft);color:#07745A">收入 / 工资</span></td>
+                <td class="num">86</td>
+                <td><span class="dtag ok">启用</span></td>
+                <td style="color:var(--blue);font-size:11.5px">编辑</td>
+              </tr>
+              <tr>
+                <td><span class="dtag info mono">40</span></td>
+                <td style="font-weight:600">便利店小额归日用</td>
+                <td>
+                  <span class="dtag mute mono">merchant</span> contains
+                  <span class="dtag mute mono">全家|7-11|罗森</span>
+                  <span class="tiny" style="margin-left:6px">且</span>
+                  <span class="dtag mute mono">amount</span> below
+                  <span class="dtag mute mono">50</span>
+                </td>
+                <td><span class="dtag" style="background:var(--income-soft);color:#07745A">日用 / 采购</span></td>
+                <td class="num">318</td>
+                <td><span class="dtag ok">启用</span></td>
+                <td style="color:var(--blue);font-size:11.5px">编辑</td>
+              </tr>
+              <tr>
+                <td><span class="dtag mute mono">50</span></td>
+                <td style="font-weight:600">房租固定支出</td>
+                <td>
+                  <span class="dtag mute mono">note</span> equals
+                  <span class="dtag mute mono">房租</span>
+                  <span class="tiny" style="margin-left:6px">且</span>
+                  <span class="dtag mute mono">amount</span> above
+                  <span class="dtag mute mono">500</span>
+                </td>
+                <td><span class="dtag" style="background:#F2F4F7;color:#6B7280">居住 / 房租</span></td>
+                <td class="num">42</td>
+                <td><span class="dtag mute">停用</span></td>
+                <td style="color:var(--blue);font-size:11.5px">编辑</td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="padding:12px 16px">
+            <div class="dpager">共 24 条规则 · 命中覆盖 61% 流水 <span><i data-icon="chevronLeft" data-size="11"></i></span><b>1</b><span>2</span><span><i data-icon="chevronRight" data-size="11"></i></span></div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:14px">
+          <!-- 规则编辑器 -->
+          <div class="dcard">
+            <div class="dcard-hd">
+              <h3>编辑规则 · 外卖平台归外卖</h3>
+              <span class="grow"></span>
+              <span class="dtag warn">strict：需全部条件满足</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+              <div><div class="tiny" style="margin-bottom:6px">字段</div><div class="dinput" style="width:100%;color:var(--ink-900)">merchant</div></div>
+              <div><div class="tiny" style="margin-bottom:6px">操作符</div><div class="dinput" style="width:100%;color:var(--ink-900)">contains</div></div>
+              <div><div class="tiny" style="margin-bottom:6px">值</div><div class="dinput mono" style="width:100%;color:var(--ink-900)">美团|饿了么</div></div>
+            </div>
+
+            <div class="hstack" style="gap:8px;margin:10px 0">
+              <span class="dtag mute">AND</span>
+              <span class="grow"></span>
+              <span class="dbtn" style="height:26px;font-size:11px"><i data-icon="plus" data-size="12"></i>新增条件</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+              <div><div class="tiny" style="margin-bottom:6px">字段</div><div class="dinput" style="width:100%;color:var(--ink-900)">amount</div></div>
+              <div><div class="tiny" style="margin-bottom:6px">操作符</div><div class="dinput" style="width:100%;color:var(--ink-900)">between</div></div>
+              <div><div class="tiny" style="margin-bottom:6px">值</div><div class="dinput mono" style="width:100%;color:var(--ink-900)">5 ~ 500</div></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+              <div><div class="tiny" style="margin-bottom:6px">目标分类</div><div class="dinput" style="width:100%;color:var(--ink-900)">餐饮 / 外卖</div></div>
+              <div><div class="tiny" style="margin-bottom:6px">优先级</div><div class="dinput" style="width:100%;color:var(--ink-900)">10</div></div>
+              <div>
+                <div class="tiny" style="margin-bottom:6px">命中后短路</div>
+                <div class="dinput" style="width:100%;color:var(--ink-700)">是<span class="grow"></span><i data-icon="chevronRight" data-size="12" style="transform:rotate(90deg)"></i></div>
+              </div>
+            </div>
+
+            <div class="hstack" style="gap:8px;margin-top:14px">
+              <span class="dbtn acc"><i data-icon="check" data-size="13"></i>保存规则</span>
+              <span class="dbtn"><i data-icon="flask" data-size="13"></i>用 20 笔历史流水试跑</span>
+              <span class="grow"></span>
+              <span class="tiny">保存后仅影响新流水</span>
+            </div>
+          </div>
+
+          <!-- 引擎顺序说明 -->
+          <div class="dcard">
+            <div class="dcard-hd"><h3>引擎执行顺序</h3></div>
+            <div class="timeline">
+              <div class="tl-item">
+                <span class="tl-dot ok"><i data-icon="route" data-size="13"></i></span>
+                <div class="tl-body">
+                  <div class="t">L1 规则引擎</div>
+                  <div class="s">按 priority 升序；strict=AND 全满足；命中即短路</div>
+                </div>
+                <span class="tl-meta">61%</span>
+              </div>
+              <div class="tl-item">
+                <span class="tl-dot"><i data-icon="chart" data-size="13"></i></span>
+                <div class="tl-body">
+                  <div class="t">L2 统计预测</div>
+                  <div class="s">时间衰减频次，取该商户历史最高分类</div>
+                </div>
+                <span class="tl-meta">26%</span>
+              </div>
+              <div class="tl-item">
+                <span class="tl-dot"><i data-icon="sparkles" data-size="13"></i></span>
+                <div class="tl-body">
+                  <div class="t">L3 LLM 兜底</div>
+                  <div class="s">返回分类名，白名单校验后落库</div>
+                </div>
+                <span class="tl-meta">9%</span>
+              </div>
+              <div class="tl-item">
+                <span class="tl-dot err"><i data-icon="alert" data-size="13"></i></span>
+                <div class="tl-body">
+                  <div class="t">转人工待确认</div>
+                  <div class="s">进入待确认列表，不计入预算</div>
+                </div>
+                <span class="tl-meta">4%</span>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <a class="dbtn" href="admin-rules-test.html" style="width:100%;justify-content:center">
+              <i data-icon="flask" data-size="14"></i>打开分类测试台
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/ui.js"></script>
+<script>UI.admin({ active: 'rules', title: '分类规则', sub: '24 条 · L1 引擎' });</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 记账 · 钱袋子 Agent</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="screen-page">
+<div class="stage">
+  <div class="stage-head">
+    <div>
+      <p class="kicker">用户端 · 03</p>
+      <h1>AI 记账 · 一句话 / 截图</h1>
+      <p>LLM 只做提取，分类走三层兜底，前端现场核对后才入账。</p>
+    </div>
+    <a class="back" href="index.html" aria-label="返回总览"><i data-icon="arrowLeft" data-size="18"></i></a>
+  </div>
+
+  <div class="frame">
+    <div class="frame-scroll">
+      <div class="appbar">
+        <a class="icon-btn" href="home.html"><i data-icon="close" data-size="17"></i></a>
+        <div class="title">AI 记账<small>自然语言 · 票据截图</small></div>
+      </div>
+
+      <div class="page">
+        <div class="seg" style="margin-bottom:16px">
+          <button class="on">一句话</button>
+          <button>截图</button>
+        </div>
+
+        <div class="field">
+          <label>说说这笔记了啥</label>
+          <div class="input" style="height:96px;align-items:flex-start;padding-top:13px;line-height:1.65;background:#fff">
+            <span style="font-size:13px">昨天中午跟同事吃海底捞花了 328，AA 之后我付了 109.5</span>
+          </div>
+          <div class="hstack" style="gap:6px;margin-top:8px">
+            <span class="src-tag ai">qwen-plus</span>
+            <span class="tiny">按回车发送 · 支持一天内多笔</span>
+          </div>
+        </div>
+
+        <div class="hstack" style="gap:8px">
+          <a class="btn grow" href="#shot"><i data-icon="camera" data-size="17"></i>改用截图</a>
+          <a class="btn btn-primary grow" href="#result"><i data-icon="sparkles" data-size="17"></i>帮我还原</a>
+        </div>
+
+        <!-- 核对卡片 -->
+        <div id="result">
+          <div class="section-title">
+            <h2>识别结果 · 待核对</h2>
+            <span class="chrome-outline chip brand"><i data-icon="checkCircle" data-size="11"></i>1 笔</span>
+          </div>
+
+          <div class="card review-card">
+            <div class="hstack" style="gap:8px;margin-bottom:4px">
+              <span class="icon-bubble food" style="width:34px;height:34px;border-radius:11px"><i data-icon="food" data-size="17"></i></span>
+              <div class="grow">
+                <div style="font-size:13px;font-weight:650">餐饮 · 正餐</div>
+                <div class="tiny" style="margin-top:2px">LLM 提取 → 白名单匹配成功</div>
+              </div>
+              <span class="chip income">置信 0.94</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field-row">
+              <span class="k">金额</span>
+              <span class="v amount num">¥109.50</span>
+              <span class="edit"><i data-icon="edit" data-size="11"></i>改</span>
+            </div>
+            <div class="field-row">
+              <span class="k">时间</span>
+              <span class="v num">2026-10-23 12:30</span>
+              <span class="edit"><i data-icon="edit" data-size="11"></i>改</span>
+            </div>
+            <div class="field-row">
+              <span class="k">商户</span>
+              <span class="v">海底捞 <span class="conf-low">从备注推断</span></span>
+              <span class="edit"><i data-icon="edit" data-size="11"></i>改</span>
+            </div>
+            <div class="field-row">
+              <span class="k">备注</span>
+              <span class="v" style="font-weight:400;color:var(--ink-500)">与同事拼单，AA 后个人支付</span>
+              <span class="edit"><i data-icon="edit" data-size="11"></i>改</span>
+            </div>
+            <div class="field-row">
+              <span class="k">分类来源</span>
+              <span class="v" style="font-weight:400">
+                <span class="chip blue">L1 规则 · 商户命中</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:12px;padding:14px 16px">
+            <div class="hstack" style="gap:8px">
+              <i data-icon="info" data-size="14" style="color:var(--brand-ink)"></i>
+              <div class="tiny" style="line-height:1.6">
+                识别到「328」为拼单总额，已按「AA 后我付了 109.5」取个人实际支出。若不符请直接改金额。
+              </div>
+            </div>
+          </div>
+
+          <div class="hstack" style="gap:10px;margin-top:18px">
+            <a class="btn grow" href="home.html">放弃</a>
+            <a class="btn btn-primary grow" href="bills.html" style="flex:2">
+              <i data-icon="check" data-size="17"></i>确认入账
+            </a>
+          </div>
+          <div class="tiny" style="text-align:center;margin-top:10px">
+            入账后打 <span class="src-tag ai">AI</span> 溯源标记
+          </div>
+        </div>
+
+        <!-- 截图区 -->
+        <div id="shot">
+          <div class="section-title">
+            <h2>截图记账</h2>
+            <span class="more">qwen-vl-max · 长边压至 1536px</span>
+          </div>
+          <div class="dropzone">
+            <div class="ic"><i data-icon="image" data-size="22"></i></div>
+            <h4>上传小票 / 账单截图</h4>
+            <p>支持 JPG / PNG · 单张 ≤ 8MB · 非票据返回空结果</p>
+            <a class="btn btn-sm btn-ghost" style="margin-top:12px"><i data-icon="upload" data-size="14"></i>选择图片</a>
+          </div>
+          <div class="tiny" style="margin-top:10px;line-height:1.7">
+            多模态请求会自动降级为 json_object 输出，解析层用 Pydantic 二次校验，失败自动重试一次。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/ui.js"></script>
+<script>UI.chrome({});</script>
+</body>
+</html>

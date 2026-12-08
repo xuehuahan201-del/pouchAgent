@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分类体系 · 管理端</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="screen-page">
+<div class="stage">
+  <div class="stage-head" style="max-width:1280px">
+    <div>
+      <p class="kicker">管理端 · 03</p>
+      <h1>分类体系</h1>
+      <p>两级自引用分类、图标与颜色、预算归属、启停与排序。</p>
+    </div>
+    <a class="back" href="index.html" aria-label="返回总览"><i data-icon="arrowLeft" data-size="18"></i></a>
+  </div>
+
+  <div class="admin-frame">
+    <aside class="admin-side" id="side"></aside>
+    <div class="admin-main">
+      <header class="admin-top" id="top"></header>
+      <div class="admin-body">
+
+        <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:14px">
+          <!-- 左：大类树 -->
+          <div class="dcard" style="padding:0;overflow:hidden">
+            <div style="padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px">
+              <h3 style="margin:0;font-size:13px;font-weight:650">大类</h3>
+              <span class="dtag mute">8 个</span>
+              <span class="grow"></span>
+              <span class="dbtn" style="height:26px;padding:0 9px;font-size:11px"><i data-icon="plus" data-size="12"></i>新增</span>
+            </div>
+            <div style="padding:6px">
+              <div class="side-item">
+                <a class="dside on" href="#"><span class="ic" style="background:var(--brand-soft);color:var(--brand-ink)"><i data-icon="food" data-size="15"></i></span>餐饮<span class="cnt">6</span></a>
+                <a class="dside" href="#"><span class="ic" style="background:var(--blue-soft);color:var(--blue)"><i data-icon="car" data-size="15"></i></span>交通<span class="cnt">4</span></a>
+                <a class="dside" href="#"><span class="ic" style="background:var(--income-soft);color:var(--income)"><i data-icon="bag" data-size="15"></i></span>日用<span class="cnt">5</span></a>
+                <a class="dside" href="#"><span class="ic" style="background:var(--purple-soft);color:var(--purple)"><i data-icon="gamepad" data-size="15"></i></span>娱乐<span class="cnt">3</span></a>
+                <a class="dside" href="#"><span class="ic" style="background:var(--rose-soft);color:var(--rose)"><i data-icon="heart" data-size="15"></i></span>医疗<span class="cnt">2</span></a>
+                <a class="dside" href="#"><span class="ic" style="background:#F2F4F7;color:#6B7280"><i data-icon="house" data-size="15"></i></span>居住<span class="cnt">4</span></a>
+                <a class="dside" href="#"><span class="ic" style="background:#F2F4F7;color:#6B7280"><i data-icon="study" data-size="15"></i></span>学习<span class="cnt">3</span></a>
+                <a class="dside" href="#"><span class="ic" style="background:#F2F4F7;color:#6B7280"><i data-icon="more" data-size="15"></i></span>其他<span class="cnt">2</span></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右：子类 + 编辑 -->
+          <div>
+            <div class="dcard">
+              <div class="dcard-hd">
+                <span class="ic" style="width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand-ink)">
+                  <i data-icon="food" data-size="14"></i>
+                </span>
+                <h3>餐饮 · 二级分类</h3>
+                <span class="more">共 6 个 · 3 个计入预算</span>
+              </div>
+              <table class="dtable">
+                <thead><tr><th style="width:40px">排序</th><th>名称</th><th>图标</th><th>颜色</th><th>计入预算</th><th>状态</th><th>操作</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><span class="mono tiny">01</span></td>
+                    <td style="font-weight:600">正餐</td>
+                    <td><span class="dtag mute">food</span></td>
+                    <td><span style="display:inline-flex;align-items:center;gap:5px"><i style="width:12px;height:12px;border-radius:4px;background:#F29A38;display:block"></i><span class="mono tiny">#F29A38</span></span></td>
+                    <td><span class="dtag ok">是</span></td>
+                    <td><span class="dtag ok">启用</span></td>
+                    <td><span style="color:var(--blue);font-size:11.5px">编辑</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="mono tiny">02</span></td>
+                    <td style="font-weight:600">外卖</td>
+                    <td><span class="dtag mute">bag</span></td>
+                    <td><span style="display:inline-flex;align-items:center;gap:5px"><i style="width:12px;height:12px;border-radius:4px;background:#F7AE4C;display:block"></i><span class="mono tiny">#F7AE4C</span></span></td>
+                    <td><span class="dtag ok">是</span></td>
+                    <td><span class="dtag ok">启用</span></td>
+                    <td><span style="color:var(--blue);font-size:11.5px">编辑</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="mono tiny">03</span></td>
+                    <td style="font-weight:600">咖啡奶茶</td>
+                    <td><span class="dtag mute">food</span></td>
+                    <td><span style="display:inline-flex;align-items:center;gap:5px"><i style="width:12px;height:12px;border-radius:4px;background:#C7893E;display:block"></i><span class="mono tiny">#C7893E</span></span></td>
+                    <td><span class="dtag ok">是</span></td>
+                    <td><span class="dtag ok">启用</span></td>
+                    <td><span style="color:var(--blue);font-size:11.5px">编辑</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="mono tiny">04</span></td>
+                    <td style="font-weight:600">聚餐</td>
+                    <td><span class="dtag mute">users</span></td>
+                    <td><span style="display:inline-flex;align-items:center;gap:5px"><i style="width:12px;height:12px;border-radius:4px;background:#EE7A2F;display:block"></i><span class="mono tiny">#EE7A2F</span></span></td>
+                    <td><span class="dtag mute">否</span></td>
+                    <td><span class="dtag ok">启用</span></td>
+                    <td><span style="color:var(--blue);font-size:11.5px">编辑</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="mono tiny">05</span></td>
+                    <td style="font-weight:600">零食</td>
+                    <td><span class="dtag mute">gift</span></td>
+                    <td><span style="display:inline-flex;align-items:center;gap:5px"><i style="width:12px;height:12px;border-radius:4px;background:#E8506E;display:block"></i><span class="mono tiny">#E8506E</span></span></td>
+                    <td><span class="dtag mute">否</span></td>
+                    <td><span class="dtag mute">停用</span></td>
+                    <td><span style="color:var(--blue);font-size:11.5px">编辑</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="mono tiny">06</span></td>
+                    <td style="font-weight:600">早餐</td>
+                    <td><span class="dtag mute">food</span></td>
+                    <td><span style="display:inline-flex;align-items:center;gap:5px"><i style="width:12px;height:12px;border-radius:4px;background:#FFB870;display:block"></i><span class="mono tiny">#FFB870</span></span></td>
+                    <td><span class="dtag mute">否</span></td>
+                    <td><span class="dtag ok">启用</span></td>
+                    <td><span style="color:var(--blue);font-size:11.5px">编辑</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dcard" style="margin-top:14px">
+              <div class="dcard-hd"><h3>新建 / 编辑分类</h3><span class="more">二级分类，父级「餐饮」</span></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                <div>
+                  <div class="tiny" style="margin-bottom:6px">名称</div>
+                  <div class="dinput" style="width:100%;color:var(--ink-900)">聚餐</div>
+                </div>
+                <div>
+                  <div class="tiny" style="margin-bottom:6px">图标</div>
+                  <div class="dinput" style="width:100%;color:var(--ink-700)"><i data-icon="users" data-size="14"></i>users</div>
+                </div>
+                <div>
+                  <div class="tiny" style="margin-bottom:6px">颜色</div>
+                  <div class="dinput" style="width:100%;color:var(--ink-700)"><i style="width:14px;height:14px;border-radius:4px;background:#EE7A2F;display:block"></i>#EE7A2F</div>
+                </div>
+                <div>
+                  <div class="tiny" style="margin-bottom:6px">计入预算</div>
+                  <div class="dinput" style="width:100%;color:var(--ink-700)">否<span class="grow"></span><i data-icon="chevronRight" data-size="12" style="transform:rotate(90deg)"></i></div>
+                </div>
+              </div>
+              <div class="hstack" style="gap:8px;margin-top:14px">
+                <span class="dbtn pri">保存</span>
+                <span class="dbtn">取消</span>
+                <span class="grow"></span>
+                <span class="tiny">分类可停用不可物理删除，历史流水保留引用</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.side-item { display: flex; flex-direction: column; gap: 2px; }
+.dside {
+  display: flex; align-items: center; gap: 9px;
+  padding: 9px 10px; border-radius: 9px; font-size: 12.5px; color: var(--ink-700);
+}
+.dside:hover { background: #F7F8FA; }
+.dside.on { background: #FFF6E9; color: #8A5210; font-weight: 600; }
+.dside .ic { width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; }
+.dside .cnt { margin-left: auto; font-size: 10.5px; color: var(--ink-400); }
+.dside.on .cnt { color: #B0762A; }
+</style>
+
+<script src="assets/ui.js"></script>
+<script>UI.admin({ active: 'categories', title: '分类体系', sub: '8 大类 · 29 子类' });</script>
+</body>
+</html>

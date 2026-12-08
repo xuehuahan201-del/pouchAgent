@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>商户库 · 管理端</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="screen-page">
+<div class="stage">
+  <div class="stage-head" style="max-width:1280px">
+    <div>
+      <p class="kicker">管理端 · 04</p>
+      <h1>商户库</h1>
+      <p>商户别名归一、默认分类、使用频次；是 L1 规则引擎的关键输入。</p>
+    </div>
+    <a class="back" href="index.html" aria-label="返回总览"><i data-icon="arrowLeft" data-size="18"></i></a>
+  </div>
+
+  <div class="admin-frame">
+    <aside class="admin-side" id="side"></aside>
+    <div class="admin-main">
+      <header class="admin-top" id="top"></header>
+      <div class="admin-body">
+
+        <div class="metric-grid">
+          <div class="metric">
+            <div class="k">商户总数</div>
+            <div class="v num">386</div>
+            <div class="d">自动累积 + 手工补充</div>
+          </div>
+          <div class="metric">
+            <div class="k">已有别名</div>
+            <div class="v num">214</div>
+            <div class="d">覆盖 55.4%</div>
+          </div>
+          <div class="metric">
+            <div class="k">本月命中流水</div>
+            <div class="v num">2,918</div>
+            <div class="d">占全部流水的 91%</div>
+          </div>
+          <div class="metric">
+            <div class="k">待归并候选</div>
+            <div class="v num" style="color:var(--expense)">12</div>
+            <div class="d">疑似重复商户名</div>
+          </div>
+        </div>
+
+        <div class="dcard" style="margin-top:14px">
+          <div class="dtoolbar" style="margin-bottom:0">
+            <span class="dinput"><i data-icon="search" data-size="14"></i>商户名 / 别名</span>
+            <span class="dinput">默认分类：全部 <i data-icon="chevronRight" data-size="12" style="transform:rotate(90deg)"></i></span>
+            <span class="dinput">来源：全部 <i data-icon="chevronRight" data-size="12" style="transform:rotate(90deg)"></i></span>
+            <span class="grow"></span>
+            <span class="dbtn"><i data-icon="download" data-size="14"></i>导出</span>
+            <span class="dbtn acc"><i data-icon="plus" data-size="14"></i>新增商户</span>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1.7fr 1fr;gap:14px;margin-top:14px">
+          <div class="dcard" style="padding:0;overflow:hidden">
+            <table class="dtable">
+              <thead><tr><th>商户</th><th>别名</th><th>默认分类</th><th>本月笔数</th><th>来源</th><th>操作</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight:600">美团外卖</td>
+                  <td class="tiny">美团 / mt-waimai / 美团外卖平台</td>
+                  <td><span class="dtag" style="background:var(--brand-soft);color:var(--brand-ink)">餐饮 / 外卖</span></td>
+                  <td class="num">38</td>
+                  <td><span class="dtag mute">自动累积</span></td>
+                  <td><span style="color:var(--blue);font-size:11.5px">编辑</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600">滴滴出行</td>
+                  <td class="tiny">滴滴 / 滴滴打车</td>
+                  <td><span class="dtag" style="background:var(--blue-soft);color:#2B53C6">交通 / 打车</span></td>
+                  <td class="num">22</td>
+                  <td><span class="dtag mute">自动累积</span></td>
+                  <td><span style="color:var(--blue);font-size:11.5px">编辑</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600">永辉超市</td>
+                  <td class="tiny">永辉 / YH Supermarket</td>
+                  <td><span class="dtag" style="background:var(--income-soft);color:#07745A">日用 / 采购</span></td>
+                  <td class="num">9</td>
+                  <td><span class="dtag mute">自动累积</span></td>
+                  <td><span style="color:var(--blue);font-size:11.5px">编辑</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600">海底捞</td>
+                  <td class="tiny">海底捞火锅 / HDL</td>
+                  <td><span class="dtag" style="background:var(--brand-soft);color:var(--brand-ink)">餐饮 / 正餐</span></td>
+                  <td class="num">4</td>
+                  <td><span class="dtag info">手工录入</span></td>
+                  <td><span style="color:var(--blue);font-size:11.5px">编辑</span></td>
+                </tr>
+                <tr style="background:#FFFBF5">
+                  <td style="font-weight:600">星巴克</td>
+                  <td class="tiny">Starbucks / 星巴克咖啡</td>
+                  <td><span class="dtag" style="background:var(--brand-soft);color:var(--brand-ink)">餐饮 / 咖啡奶茶</span></td>
+                  <td class="num">7</td>
+                  <td><span class="dtag mute">自动累积</span></td>
+                  <td><span style="color:var(--blue);font-size:11.5px">编辑</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600">国网电力</td>
+                  <td class="tiny">国家电网 / SGCC</td>
+                  <td><span class="dtag" style="background:#F2F4F7;color:#6B7280">居住 / 水电</span></td>
+                  <td class="num">1</td>
+                  <td><span class="dtag mute">自动累积</span></td>
+                  <td><span style="color:var(--blue);font-size:11.5px">编辑</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div style="padding:12px 16px">
+              <div class="dpager">共 386 条 <span><i data-icon="chevronLeft" data-size="11"></i></span><b>1</b><span>2</span><span>…</span><span>20</span><span><i data-icon="chevronRight" data-size="11"></i></span></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="dcard">
+              <div class="dcard-hd"><h3>待归并候选</h3><span class="more">12 组</span></div>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <div style="border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#FFFBF5">
+                  <div class="hstack" style="gap:6px;margin-bottom:6px">
+                    <span class="dtag warn">相似度 0.96</span><span class="grow"></span>
+                    <span class="tiny">本月 6 + 3 笔</span>
+                  </div>
+                  <div style="font-size:12px;font-weight:600">「美团外卖-朝阳店」 ↔ 「美团外卖」</div>
+                  <div class="hstack" style="gap:6px;margin-top:9px">
+                    <span class="dbtn pri" style="height:26px;font-size:11px">合并</span>
+                    <span class="dbtn" style="height:26px;font-size:11px">设为别名</span>
+                    <span class="dbtn" style="height:26px;font-size:11px">忽略</span>
+                  </div>
+                </div>
+                <div style="border:1px solid var(--line);border-radius:10px;padding:11px 12px">
+                  <div class="hstack" style="gap:6px;margin-bottom:6px">
+                    <span class="dtag warn">相似度 0.91</span><span class="grow"></span>
+                    <span class="tiny">本月 2 + 1 笔</span>
+                  </div>
+                  <div style="font-size:12px;font-weight:600">「星巴克(国贸店)」 ↔ 「星巴克」</div>
+                  <div class="hstack" style="gap:6px;margin-top:9px">
+                    <span class="dbtn pri" style="height:26px;font-size:11px">合并</span>
+                    <span class="dbtn" style="height:26px;font-size:11px">设为别名</span>
+                  </div>
+                </div>
+                <div style="border:1px solid var(--line);border-radius:10px;padding:11px 12px">
+                  <div class="hstack" style="gap:6px;margin-bottom:6px">
+                    <span class="dtag info">相似度 0.88</span><span class="grow"></span>
+                    <span class="tiny">本月 1 + 1 笔</span>
+                  </div>
+                  <div style="font-size:12px;font-weight:600">「叮咚买菜」 ↔ 「叮咚」</div>
+                  <div class="hstack" style="gap:6px;margin-top:9px">
+                    <span class="dbtn pri" style="height:26px;font-size:11px">合并</span>
+                    <span class="dbtn" style="height:26px;font-size:11px">设为别名</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dcard" style="margin-top:14px">
+              <div class="dcard-hd"><h3>规则联动</h3></div>
+              <div class="tiny" style="line-height:1.7">
+                商户默认分类会成为 L1 规则的自动兜底；改这里会立即影响新流水的分类判定，
+                历史流水不回填（除非在分类规则页手动执行「重跑」）。
+              </div>
+              <div class="hstack" style="gap:8px;margin-top:12px">
+                <a class="dbtn" href="admin-rules.html"><i data-icon="route" data-size="14"></i>查看分类规则</a>
+                <a class="dbtn" href="admin-rules-test.html"><i data-icon="flask" data-size="14"></i>分类测试</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/ui.js"></script>
+<script>UI.admin({ active: 'merchants', title: '商户库', sub: '386 个商户' });</script>
+</body>
+</html>

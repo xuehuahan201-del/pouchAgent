@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模型配置 · 管理端</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="screen-page">
+<div class="stage">
+  <div class="stage-head" style="max-width:1280px">
+    <div>
+      <p class="kicker">管理端 · 06</p>
+      <h1>AI 模型配置</h1>
+      <p>对话 / 视觉 / 向量三类模型 + 降级链；DashScope OpenAI 兼容端点，Key 使用者自填。</p>
+    </div>
+    <a class="back" href="index.html" aria-label="返回总览"><i data-icon="arrowLeft" data-size="18"></i></a>
+  </div>
+
+  <div class="admin-frame">
+    <aside class="admin-side" id="side"></aside>
+    <div class="admin-main">
+      <header class="admin-top" id="top"></header>
+      <div class="admin-body">
+
+        <div class="dcard" style="display:flex;align-items:center;gap:14px">
+          <span style="width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#EEF2FF;color:var(--blue)">
+            <i data-icon="code" data-size="17"></i>
+          </span>
+          <div class="grow">
+            <div style="font-size:12.5px;font-weight:600">接入端点</div>
+            <div class="mono tiny" style="margin-top:2px">https://dashscope.aliyuncs.com/compatible-mode/v1</div>
+          </div>
+          <span class="dtag ok">OpenAI 兼容 · LangChain ChatOpenAI</span>
+          <span class="dbtn"><i data-icon="edit" data-size="13"></i>修改</span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px">
+          <!-- 对话模型 -->
+          <div class="dcard">
+            <div class="dcard-hd">
+              <span class="dtag info">对话</span>
+              <h3>主链路模型</h3>
+              <span class="grow"></span>
+              <span class="dtag ok">连通 5 分钟前</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div>
+                <div class="tiny" style="margin-bottom:6px">模型名</div>
+                <div class="dinput mono" style="width:100%;color:var(--ink-900)">qwen-plus</div>
+              </div>
+              <div>
+                <div class="tiny" style="margin-bottom:6px">temperature</div>
+                <div class="dinput" style="width:100%;color:var(--ink-900)">0.3</div>
+              </div>
+              <div>
+                <div class="tiny" style="margin-bottom:6px">max_tokens</div>
+                <div class="dinput" style="width:100%;color:var(--ink-900)">2048</div>
+              </div>
+              <div>
+                <div class="tiny" style="margin-bottom:6px">超时</div>
+                <div class="dinput" style="width:100%;color:var(--ink-900)">30s</div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="tiny" style="margin-bottom:6px">适用场景</div>
+            <div class="hstack" style="gap:6px;flex-wrap:wrap">
+              <span class="dtag info">一句话记账</span>
+              <span class="dtag info">财务问答</span>
+              <span class="dtag info">消费诊断</span>
+              <span class="dtag info">分类 L3</span>
+              <span class="dtag mute">周报摘要</span>
+            </div>
+            <div class="hstack" style="gap:8px;margin-top:14px">
+              <span class="dbtn acc"><i data-icon="play" data-size="13"></i>连通性测试</span>
+              <span class="dbtn">保存</span>
+              <span class="grow"></span>
+              <span class="tiny">上次测试 1.2s · 200 OK</span>
+            </div>
+          </div>
+
+          <!-- 视觉模型 -->
+          <div class="dcard">
+            <div class="dcard-hd">
+              <span class="dtag" style="background:var(--purple-soft);color:var(--purple)">视觉</span>
+              <h3>截图识别</h3>
+              <span class="grow"></span>
+              <span class="dtag ok">连通 5 分钟前</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div>
+                <div class="tiny" style="margin-bottom:6px">模型名</div>
+                <div class="dinput mono" style="width:100%;color:var(--ink-900)">qwen-vl-max</div>
+              </div>
+              <div>
+                <div class="tiny" style="margin-bottom:6px">图片长边上限</div>
+                <div class="dinput" style="width:100%;color:var(--ink-900)">1536 px</div>
+              </div>
+              <div>
+                <div class="tiny" style="margin-bottom:6px">输出模式</div>
+                <div class="dinput" style="width:100%;color:var(--ink-700)">json_object<span class="grow"></span><i data-icon="chevronRight" data-size="12" style="transform:rotate(90deg)"></i></div>
+              </div>
+              <div>
+                <div class="tiny" style="margin-bottom:6px">失败重试</div>
+                <div class="dinput" style="width:100%;color:var(--ink-900)">1 次</div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="notice" style="padding:10px 12px;font-size:11.5px">
+              <i data-icon="info" data-size="14"></i>
+              <div style="line-height:1.5">多模态请求下 json_schema 会自动降级为 json_object，解析层已统一处理两种模式。</div>
+            </div>
+            <div class="hstack" style="gap:8px;margin-top:12px">
+              <span class="dbtn acc"><i data-icon="play" data-size="13"></i>连通性测试</span>
+              <span class="dbtn">保存</span>
+              <span class="grow"></span>
+              <span class="tiny">上次测试 2.9s</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:14px;margin-top:14px">
+          <!-- 向量模型 -->
+          <div class="dcard">
+            <div class="dcard-hd">
+              <span class="dtag" style="background:var(--income-soft);color:#07745A">向量</span>
+              <h3>记忆检索</h3>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div>
+                <div class="tiny" style="margin-bottom:6px">模型名</div>
+                <div class="dinput mono" style="width:100%;color:var(--ink-900)">text-embedding-v4</div>
+              </div>
+              <div>
+                <div class="tiny" style="margin-bottom:6px">维度</div>
+                <div class="dinput" style="width:100%;color:var(--ink-900)">1024</div>
+              </div>
+              <div>
+                <div class="tiny" style="margin-bottom:6px">单批上限</div>
+                <div class="dinput" style="width:100%;color:var(--ink-900)">10 条</div>
+              </div>
+              <div>
+                <div class="tiny" style="margin-bottom:6px">相似度度量</div>
+                <div class="dinput" style="width:100%;color:var(--ink-900)">余弦</div>
+              </div>
+            </div>
+            <div class="hstack" style="gap:8px;margin-top:14px">
+              <span class="dbtn acc"><i data-icon="play" data-size="13"></i>连通性测试</span>
+              <span class="dbtn">保存</span>
+            </div>
+          </div>
+
+          <!-- 降级链 -->
+          <div class="dcard">
+            <div class="dcard-hd"><h3>降级链</h3><span class="more">主模型失败时依次尝试</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div class="hstack" style="gap:10px;padding:10px 12px;border-radius:10px;background:#F7F8FA">
+                <span class="mono tiny" style="color:var(--ink-400)">1</span>
+                <span class="mono" style="font-size:12px;font-weight:600">qwen-plus</span>
+                <span class="dtag ok">主</span>
+                <span class="grow"></span>
+                <span class="tiny">1.2s</span>
+              </div>
+              <div class="hstack" style="gap:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line)">
+                <span class="mono tiny" style="color:var(--ink-400)">2</span>
+                <span class="mono" style="font-size:12px">qwen-turbo</span>
+                <span class="dtag info">备</span>
+                <span class="grow"></span>
+                <span class="tiny">未实测</span>
+                <span class="dbtn" style="height:24px;font-size:10.5px;padding:0 8px">测试</span>
+              </div>
+              <div class="hstack" style="gap:10px;padding:10px 12px;border-radius:10px;border:1px dashed var(--line)">
+                <span class="mono tiny" style="color:var(--ink-400)">3</span>
+                <span class="mono" style="font-size:12px;color:var(--ink-400)">qwen-flash</span>
+                <span class="dtag warn">待实测</span>
+                <span class="grow"></span>
+                <span class="tiny">—</span>
+                <span class="dbtn" style="height:24px;font-size:10.5px;padding:0 8px">测试</span>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="hstack" style="gap:8px">
+              <span class="switch on"></span>
+              <span class="tiny">主模型超时/限流时自动降级（最多 2 次）</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dcard" style="margin-top:14px">
+          <div class="dcard-hd"><h3>API Key 管理</h3><span class="more">Key 不入库明文；仅存加密值，前端不回显</span></div>
+          <table class="dtable">
+            <thead><tr><th>用户</th><th>Key 状态</th><th>配额用量</th><th>最近调用</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>晓雨</td>
+                <td><span class="mono tiny">sk-••••••••3f9a</span></td>
+                <td>
+                  <div class="bar thin" style="width:120px;display:inline-block;vertical-align:middle"><i style="width:68%"></i></div>
+                  <span class="tiny" style="margin-left:6px">68%</span>
+                </td>
+                <td class="num">2 分钟前</td>
+                <td style="color:var(--ink-400);font-size:11.5px">重置 · 停用</td>
+              </tr>
+              <tr>
+                <td>阿哲</td>
+                <td><span class="mono tiny">sk-••••••••b12c</span></td>
+                <td>
+                  <div class="bar thin" style="width:120px;display:inline-block;vertical-align:middle"><i style="width:24%"></i></div>
+                  <span class="tiny" style="margin-left:6px">24%</span>
+                </td>
+                <td class="num">12 分钟前</td>
+                <td style="color:var(--ink-400);font-size:11.5px">重置 · 停用</td>
+              </tr>
+              <tr>
+                <td>林深</td>
+                <td><span class="mono tiny" style="color:var(--expense)">未配置</span></td>
+                <td class="tiny">—</td>
+                <td class="tiny">—</td>
+                <td style="color:var(--ink-400);font-size:11.5px">代填 Key</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/ui.js"></script>
+<script>UI.admin({ active: 'models', title: 'AI 模型配置', sub: 'DashScope 兼容端点' });</script>
+</body>
+</html>
