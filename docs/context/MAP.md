@@ -5,7 +5,7 @@
 ## 现有结构（实际，2026-12-06 核验）
 
 ```
-项目根\                     ← 项目根（git 仓库尚未初始化，见待核实 V-git）
+项目根\                     ← 项目根（git 仓库已初始化，远程见 V-git）
 ├── AGENTS.md                 ← AI 协作规则
 ├── PROJECT_INDEX.md          ← 任务路由
 ├── README.md                 ← 项目说明与文档入口
@@ -62,13 +62,14 @@
 
 > **两端布局口径（D11，2026-12-06 实测）**：管理端已无 `.admin-scaler` 固定缩放，改 `.admin-frame` 流体（`max-width:1440px`）+ `.dgrid*` 栅格；用户端 `.frame` 为 100%（手机）/ 430px（≥640）/ 520px（≥1024），假 `.statusbar` 已隐藏。原型 `prototype/` 仍保留评审用 390×844 / 1280×800 展示框，两者刻意不一致，以 `frontend/` 为运行态口径。
 
-## 规划结构（**规划态，尚未创建**——W1 后端脚手架落地后以实际为准修订本节）
+## 规划结构（**规划态，后端尚未创建**——W1 后端脚手架落地后以实际为准修订本节）
 
 ```
 backend\    FastAPI 应用（api / service / dao / ai_core / agent / rag / observability 分层）
 docker-compose.yml（W6，规划）
 ```
 
+> 现状：仓库里**没有 backend 目录**，全部是前端产物（`frontend/`、`prototype/`）与文档。后端骨架属 W1 首项，见 [NOW.md](NOW.md) 下一步第 3 条。
 > 规划细节的权威出处：[../可行性分析报告.md](../可行性分析报告.md) 4.1 总体架构。未创建前，任何文档不得把规划结构写成既成事实。
 
 ## 环境与版本
@@ -85,6 +86,6 @@ docker-compose.yml（W6，规划）
 
 ## 待核实补充
 
-- V-git：项目尚未 `git init`。初始化时点与远程仓库归属由用户决定（RISKS 中不单列，W1 启动前确认即可）。**注意 `frontend/.gitignore` 已就位**（忽略 `node_modules`、`dist`）。
+- V-git：项目已于 2026-12-08 `git init`（分支 `main`）并推送至 GitHub `xuehuahan201-del/pouchAgent`（仓库名为 pouchAgent，与项目名不同）。远程使用 **SSH** 形式 `git@github.com:...`——HTTPS 在本机被连接重置，SSH 22 端口可用（本机 `~/.ssh/id_ed25519` 已授权）。根 `.gitignore` 忽略 `frontend/node_modules`、`frontend/dist`、`.zcode/`、`.env*`。
 - V-py：本机 Python 为 **3.14.2**，与项目需求指定的 3.12 不一致；是否新建 3.12 虚拟环境（或放宽到 3.14）需在 W1 建后端前确认——部分异步库/ORM 对 3.14 支持情况未验证。
 - 原型与 Vue 版的自检都只做了 DOM 度量（尺寸/溢出/图标水合/路由可达）与构建/类型检查，**未做像素级视觉比对**；视觉评审以用户浏览器实际观看为准。
