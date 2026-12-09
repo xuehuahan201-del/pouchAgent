@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import UiIcon from '../../components/ui/UiIcon'
 import { yuan, percent, amount } from '../../utils/format'
 import { budgets, budgetSummary } from '../../mock'
+
+const carryoverEnabled = ref(true)
 
 interface Meta {
   bubble: string
@@ -68,19 +70,21 @@ const usedRatio = computed(() => budgetSummary.usedRatio)
             </div>
           </div>
           <span class="grow" />
-          <div class="donut-box" style="width: 86px; height: 86px">
-            <div
-              class="donut"
-              :style="{
-                background: `conic-gradient(#F29A38 0 ${usedRatio * 100}%, #EDEFF3 ${usedRatio * 100}% 100%)`,
-                WebkitMask: 'radial-gradient(circle, transparent 32px, #000 32.5px)',
-                mask: 'radial-gradient(circle, transparent 32px, #000 32.5px)'
-              }"
-            />
-            <div class="donut-center">
-              <span><b style="font-size: 14px">{{ percent(usedRatio) }}</b>已用</span>
-            </div>
-          </div>
+          <el-progress
+            type="circle"
+            :percentage="Math.min(100, Math.round(usedRatio * 100))"
+            :width="86"
+            :stroke-width="8"
+            :color="usedRatio >= 1 ? '#F2634A' : '#F29A38'"
+            class="budget-ring"
+          >
+            <template #default>
+              <div class="budget-ring-center">
+                <b class="num">{{ percent(usedRatio) }}</b>
+                <span>已用</span>
+              </div>
+            </template>
+          </el-progress>
         </div>
         <div class="divider" />
         <div class="hstack" style="font-size: 11px; color: var(--ink-400); gap: 6px">
@@ -108,7 +112,7 @@ const usedRatio = computed(() => budgetSummary.usedRatio)
         <UiIcon name="alert" :size="16" />
         <div class="grow">
           <b>娱乐使用 92%</b>
-          <div style="opacity: 0.8; margin-top: 2px">额度 ¥500 · 实际 ¥462 · 剩余 ¥38</div>
+          <div style="opacity: 0.8; margin-top: 2px">额度 ¥500 · 实际 ¥460 · 剩余 ¥40</div>
         </div>
         <span class="go"><UiIcon name="chevronRight" :size="14" /></span>
       </div>
@@ -131,9 +135,12 @@ const usedRatio = computed(() => budgetSummary.usedRatio)
               {{ amount(r.budgeted).replace('.00', '') }}
             </span>
           </div>
-          <div class="bar" :class="{ warn: r.over }">
-            <i :style="{ width: `${Math.min(100, r.ratio * 100)}%` }" />
-          </div>
+          <el-progress
+            :percentage="Math.min(100, Math.round(r.ratio * 100))"
+            :show-text="false"
+            :stroke-width="7"
+            :color="r.over ? '#F2634A' : r.near ? '#E8A020' : '#F29A38'"
+          />
           <div
             class="tiny"
             style="margin-top: 6px"
@@ -146,18 +153,44 @@ const usedRatio = computed(() => budgetSummary.usedRatio)
         <div class="hstack" style="gap: 10px">
           <UiIcon name="info" :size="15" style="color: var(--brand-ink)" />
           <div class="grow">
-            <div style="font-size: 12.5px; font-weight: 600">结余结转已开启</div>
+            <div style="font-size: 12.5px; font-weight: 600">
+              {{ carryoverEnabled ? '结余结转已开启' : '结余结转已关闭' }}
+            </div>
             <div class="tiny" style="margin-top: 2px; line-height: 1.6">
               上月餐饮结余 ¥124 已结转至本月额度；居住类不参与结转。
             </div>
           </div>
-          <span class="switch on" />
+          <el-switch v-model="carryoverEnabled" size="small" aria-label="结余结转开关" />
         </div>
       </div>
 
-      <div class="btn btn-primary btn-block" style="margin-top: 18px">
-        <UiIcon name="sliders" :size="16" />调整下月预算
-      </div>
+      <el-button type="primary" size="large" class="w-full" style="margin-top: 18px">
+        <UiIcon name="sliders" :size="16" />
+        <span>调整下月预算</span>
+      </el-button>
     </div>
   </div>
 </template>
+
+<style scoped>
+.budget-ring {
+  flex: none;
+}
+.budget-ring-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.25;
+}
+.budget-ring-center b {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+.budget-ring-center span {
+  font-size: 10.5px;
+  color: var(--ink-400);
+  margin-top: 2px;
+}
+</style>

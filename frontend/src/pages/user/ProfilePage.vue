@@ -11,9 +11,21 @@ const items = ref(preferences.map((p) => ({ ...p })))
 const enabledCount = computed(() => items.value.filter((i) => i.enabled).length)
 const goalRatio = computed(() => savingsGoal.current / savingsGoal.target)
 
-function toggle(id: number) {
-  const it = items.value.find((i) => i.id === id)
-  if (it) it.enabled = !it.enabled
+const addDialogVisible = ref(false)
+const newPrefText = ref('')
+
+function addPreference() {
+  const text = newPrefText.value.trim()
+  if (!text) return
+  items.value.push({
+    id: Date.now(),
+    text,
+    similarity: 1,
+    enabled: true,
+    updatedAt: '刚刚'
+  })
+  newPrefText.value = ''
+  addDialogVisible.value = false
 }
 </script>
 
@@ -43,12 +55,12 @@ function toggle(id: number) {
       </div>
 
       <div class="section-title">
-        <h2>个人偏好（AI 记忆）</h2>
-        <span class="more">管理 <UiIcon name="chevronRight" :size="12" /></span>
+        <h2>个人偏好</h2>
+        <span class="more">用于智能提醒</span>
       </div>
       <div class="card" style="padding: 16px">
         <div class="tiny" style="line-height: 1.6; color: var(--ink-400); margin-bottom: 12px">
-          {{ enabledCount }} 条已启用 · text-embedding-v4 · 1024 维 · 问答与诊断时按余弦相似度召回 Top-5
+          已启用 {{ enabledCount }} 条偏好 · 财务问答与消费诊断时会自动参考
         </div>
         <div class="stack" style="gap: 8px">
           <div
@@ -59,18 +71,28 @@ function toggle(id: number) {
           >
             <UiIcon name="sparkles" :size="14" style="color: var(--purple)" />
             <div class="grow" style="font-size: 12px; line-height: 1.55">{{ p.text }}</div>
-            <span
-              class="switch"
-              :class="{ on: p.enabled }"
-              style="width: 36px; height: 22px"
-              @click="toggle(p.id)"
-            />
+            <el-switch v-model="p.enabled" size="small" :aria-label="`切换偏好：${p.text}`" />
           </div>
         </div>
-        <div class="btn btn-sm btn-ghost" style="margin-top: 12px; width: 100%">
-          <UiIcon name="plus" :size="14" />新增偏好
-        </div>
+        <el-button class="w-full" style="margin-top: 12px" @click="addDialogVisible = true">
+          <UiIcon name="plus" :size="14" />
+          <span>新增偏好</span>
+        </el-button>
       </div>
+
+      <el-dialog v-model="addDialogVisible" title="新增个人偏好" width="340px" align-center append-to-body>
+        <el-input
+          v-model="newPrefText"
+          type="textarea"
+          :rows="3"
+          placeholder="例如：工作日尽量不点 40 元以上外卖"
+          resize="none"
+        />
+        <template #footer>
+          <el-button @click="addDialogVisible = false">取消</el-button>
+          <el-button type="primary" :disabled="!newPrefText.trim()" @click="addPreference">添加</el-button>
+        </template>
+      </el-dialog>
 
       <div class="section-title">
         <h2>目标与预算</h2>
@@ -93,7 +115,7 @@ function toggle(id: number) {
           </div>
           <span class="chip brand">{{ Math.round(goalRatio * 100) }}%</span>
         </div>
-        <div class="bar"><i :style="{ width: `${goalRatio * 100}%` }" /></div>
+        <el-progress :percentage="Math.round(goalRatio * 100)" :show-text="false" :stroke-width="7" />
       </div>
 
       <div class="section-title">
@@ -106,8 +128,8 @@ function toggle(id: number) {
           <span class="r">已开 <UiIcon name="chevronRight" :size="14" /></span>
         </router-link>
         <div class="set-row">
-          <UiIcon name="cpu" :size="17" style="color: var(--ink-400)" />
-          <div class="grow"><div class="t">AI 服务</div><div class="s">由管理员统一配置 · qwen-plus / qwen-vl-max</div></div>
+          <UiIcon name="sparkles" :size="17" style="color: var(--ink-400)" />
+          <div class="grow"><div class="t">智能助手服务</div><div class="s">运行正常 · 记账、问答与消费诊断均可用</div></div>
           <span class="r">正常 <UiIcon name="checkCircle" :size="14" style="color: var(--income)" /></span>
         </div>
         <div class="set-row">
@@ -122,18 +144,22 @@ function toggle(id: number) {
         </div>
         <div class="set-row">
           <UiIcon name="info" :size="17" style="color: var(--ink-400)" />
-          <div class="grow"><div class="t">关于</div><div class="s">v0.1.0 · Vue3 + Element-Plus</div></div>
+          <div class="grow"><div class="t">关于</div><div class="s">v0.1.0 · 智能记账与个人财务管家</div></div>
           <UiIcon name="chevronRight" :size="14" style="color: var(--ink-300)" />
         </div>
       </div>
 
-      <div
-        class="btn btn-block"
-        style="margin-top: 14px; background: #fff; color: var(--expense); border: 1px solid #F6D5CE"
+      <el-button
+        type="danger"
+        plain
+        size="large"
+        class="w-full"
+        style="margin-top: 14px"
         @click="router.push('/login')"
       >
-        <UiIcon name="logout" :size="16" />退出登录
-      </div>
+        <UiIcon name="logout" :size="16" />
+        <span>退出登录</span>
+      </el-button>
     </div>
   </div>
 </template>

@@ -22,9 +22,6 @@ const messages = ref<Msg[]>(
   }))
 )
 
-messages.value.push({ role: 'me', text: '那我下个月预算该怎么调？' })
-messages.value.push({ role: 'ai', text: '', streaming: true })
-
 const input = ref('')
 const scrollEl = ref<HTMLElement | null>(null)
 
@@ -43,7 +40,7 @@ const REPLY: Msg = {
     '学习类连续 2 月零支出，下调后仍有 ¥100 缓冲。',
     '总预算不变，只是结构重排，月末结余更可预期。'
   ],
-  cites: ['分类额度 6 条', '近 90 天流水', '偏好记忆 2 条']
+  cites: ['分类额度 6 条', '近 90 天账单', '个人偏好 2 条']
 }
 
 const timers = new Set<number>()
@@ -66,8 +63,10 @@ function send(preset?: string) {
 
 function scrollToBottom() {
   nextTick(() => {
-    const container = (scrollEl.value?.closest('.frame-scroll') as HTMLElement | null) ?? scrollEl.value
-    if (container) container.scrollTop = container.scrollHeight
+    window.requestAnimationFrame(() => {
+      const container = (scrollEl.value?.closest('.frame-scroll') as HTMLElement | null) ?? scrollEl.value
+      if (container) container.scrollTop = container.scrollHeight
+    })
   })
 }
 
@@ -79,9 +78,9 @@ onBeforeUnmount(() => {
 
 <template>
   <div style="display: flex; flex-direction: column; min-height: 100%">
-    <div class="appbar">
+    <div class="appbar chat-appbar">
       <router-link class="icon-btn" to="/home" aria-label="返回"><UiIcon name="chevronLeft" :size="17" /></router-link>
-      <div class="title">财务问答<small>已读取本月 63 笔 + 5 条记忆</small></div>
+      <div class="title">财务问答<small>已结合本月 63 笔账单与个人偏好</small></div>
       <div class="icon-btn" aria-label="历史"><UiIcon name="history" :size="16" /></div>
     </div>
 
@@ -102,7 +101,7 @@ onBeforeUnmount(() => {
                     <div class="k">{{ k.k }}</div>
                     <div
                       class="v num"
-                      :style="{ color: k.v.startsWith('¥86') ? 'var(--expense)' : '' }"
+                      :style="{ color: k.k === '超支' ? 'var(--expense)' : '' }"
                     >{{ k.v }}</div>
                   </div>
                 </div>
@@ -118,7 +117,7 @@ onBeforeUnmount(() => {
                 </template>
               </template>
               <div v-if="m.streaming" class="tiny" style="margin-top: 6px; color: var(--ink-400)">
-                正在生成…（SSE 流式输出中）
+                正在思考中…
               </div>
             </div>
           </div>
@@ -138,20 +137,56 @@ onBeforeUnmount(() => {
           <button v-for="s in SUGG" :key="s" type="button" class="s" @click="send(s)">{{ s }}</button>
         </div>
         <div class="hstack" style="gap: 8px">
-          <div class="box">
-            <UiIcon name="sparkles" :size="17" style="color: var(--brand)" />
-            <input
-              v-model="input"
-              placeholder="问问你的账本…"
-              style="border: 0; background: transparent; outline: none; font-size: 12.5px; flex: 1; min-width: 0"
-              @keyup.enter="send()"
-            />
-          </div>
-          <button type="button" class="send" :disabled="!input.trim()" aria-label="发送" @click="send()">
+          <el-input
+            v-model="input"
+            size="large"
+            placeholder="问问你的账本…"
+            clearable
+            class="chat-input"
+            @keyup.enter="send()"
+          >
+            <template #prefix>
+              <UiIcon name="sparkles" :size="17" style="color: var(--brand)" />
+            </template>
+          </el-input>
+          <el-button
+            type="primary"
+            class="chat-send-btn"
+            :disabled="!input.trim()"
+            aria-label="发送"
+            @click="send()"
+          >
             <UiIcon name="arrowUp" :size="19" />
-          </button>
+          </el-button>
         </div>
       </div>
     </div>
   </div>
 </template>
+
+<style scoped>
+.chat-appbar {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  background: rgba(245, 246, 248, .94);
+  backdrop-filter: blur(12px);
+}
+.chat-input {
+  flex: 1;
+  min-width: 0;
+}
+.chat-input :deep(.el-input__wrapper) {
+  min-height: 42px;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  border-radius: 15px;
+}
+.chat-send-btn {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 13px;
+  flex: none;
+}
+</style>

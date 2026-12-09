@@ -49,30 +49,32 @@ const writeStats: Record<string, { confirm: string; cancel?: string; note: strin
 
     <div class="dcard" style="margin-top: 14px">
       <div class="dtoolbar" style="margin-bottom: 0">
-        <div class="dinput" style="width: 180px">
-          <UiIcon name="search" :size="14" />
-          <input v-model="keyword" placeholder="工具名 / 描述" style="border: 0; outline: none; background: transparent; font-size: 12px; width: 100%" />
-        </div>
-        <span class="dinput" style="cursor: pointer" @click="kind = kind === 'all' ? 'read' : kind === 'read' ? 'write' : 'all'">
-          类型：{{ kind === 'all' ? '全部' : kind === 'read' ? '读' : '写' }}
-          <UiIcon name="chevronRight" :size="12" style="transform: rotate(90deg)" />
-        </span>
+        <el-input v-model="keyword" placeholder="工具名 / 描述" clearable style="width: 200px">
+          <template #prefix>
+            <UiIcon name="search" :size="14" />
+          </template>
+        </el-input>
+        <el-select v-model="kind" style="width: 132px">
+          <el-option label="类型：全部" value="all" />
+          <el-option label="类型：读" value="read" />
+          <el-option label="类型：写" value="write" />
+        </el-select>
         <span class="dinput">状态：启用 <UiIcon name="chevronRight" :size="12" style="transform: rotate(90deg)" /></span>
         <span class="grow" />
-        <span class="dbtn"><UiIcon name="refresh" :size="13" />校验注册表</span>
-        <span class="dbtn acc"><UiIcon name="plus" :size="13" />注册工具</span>
+        <el-button size="small"><UiIcon name="refresh" :size="13" /><span>校验注册表</span></el-button>
+        <el-button type="primary" size="small" style="margin-left: 0"><UiIcon name="plus" :size="13" /><span>注册工具</span></el-button>
       </div>
     </div>
 
     <div v-if="kind !== 'write'" class="dgrid dgrid-12 dgrid-3" style="margin-top: 14px">
-      <div v-for="t in filteredRead" :key="t.name" class="dcard">
+      <div v-for="t in filteredRead" :key="t.name" class="dcard" style="display: flex; flex-direction: column">
         <div class="hstack" style="margin-bottom: 10px">
           <span class="dtag" :class="t.enabled ? 'ok' : 'warn'">读</span>
           <span class="mono" style="font-size: 12px; font-weight: 600">{{ t.name }}</span>
           <span class="grow" />
-          <span class="switch" :class="{ on: enabled[t.name] }" style="width: 34px; height: 20px" @click="enabled[t.name] = !enabled[t.name]" />
+          <el-switch v-model="enabled[t.name]" size="small" :aria-label="`切换工具 ${t.name}`" />
         </div>
-        <p class="tiny" style="margin: 0; line-height: 1.65; color: var(--ink-500)">{{ t.desc }}</p>
+        <p class="tiny" style="margin: 0; line-height: 1.65; color: var(--ink-500); flex: 1">{{ t.desc }}</p>
         <div class="divider" />
         <div class="hstack">
           <template v-if="t.enabled">

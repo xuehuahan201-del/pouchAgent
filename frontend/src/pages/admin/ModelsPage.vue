@@ -61,7 +61,7 @@ const keyRows = [
         <div class="mono tiny" style="margin-top: 2px">{{ endpoint }}</div>
       </div>
       <span class="dtag ok">OpenAI 兼容 · LangChain ChatOpenAI</span>
-      <button type="button" class="dbtn"><UiIcon name="edit" :size="13" />修改</button>
+      <el-button size="small"><UiIcon name="edit" :size="13" /><span>修改</span></el-button>
     </div>
 
     <div class="dgrid dgrid-2" style="margin-top: 14px">
@@ -100,10 +100,11 @@ const keyRows = [
           <span class="dtag mute">周报摘要</span>
         </div>
         <div class="hstack" style="margin-top: 14px">
-          <button type="button" class="dbtn acc" :disabled="testing.chat" @click="testModel('chat', '1.2s')">
-            <UiIcon name="play" :size="13" />连通性测试
-          </button>
-          <button type="button" class="dbtn">保存</button>
+          <el-button type="primary" size="small" :loading="testing.chat" @click="testModel('chat', '1.2s')">
+            <UiIcon v-if="!testing.chat" name="play" :size="13" />
+            <span>连通性测试</span>
+          </el-button>
+          <el-button size="small" style="margin-left: 0">保存</el-button>
           <span class="grow" />
           <span class="tiny">{{ testResult.chat ?? '上次测试 1.2s · 200 OK' }}</span>
         </div>
@@ -143,10 +144,11 @@ const keyRows = [
           <div style="line-height: 1.5">多模态请求下 json_schema 会自动降级为 json_object，解析层已统一处理两种模式。</div>
         </div>
         <div class="hstack" style="margin-top: 12px">
-          <button type="button" class="dbtn acc" :disabled="testing.vision" @click="testModel('vision', '2.9s')">
-            <UiIcon name="play" :size="13" />连通性测试
-          </button>
-          <button type="button" class="dbtn">保存</button>
+          <el-button type="primary" size="small" :loading="testing.vision" @click="testModel('vision', '2.9s')">
+            <UiIcon v-if="!testing.vision" name="play" :size="13" />
+            <span>连通性测试</span>
+          </el-button>
+          <el-button size="small" style="margin-left: 0">保存</el-button>
           <span class="grow" />
           <span class="tiny">{{ testResult.vision ?? '上次测试 2.9s' }}</span>
         </div>
@@ -178,10 +180,11 @@ const keyRows = [
           </div>
         </div>
         <div class="hstack" style="margin-top: 14px">
-          <button type="button" class="dbtn acc" :disabled="testing.embed" @click="testModel('embed', '0.3s')">
-            <UiIcon name="play" :size="13" />连通性测试
-          </button>
-          <button type="button" class="dbtn">保存</button>
+          <el-button type="primary" size="small" :loading="testing.embed" @click="testModel('embed', '0.3s')">
+            <UiIcon v-if="!testing.embed" name="play" :size="13" />
+            <span>连通性测试</span>
+          </el-button>
+          <el-button size="small" style="margin-left: 0">保存</el-button>
           <span class="grow" />
           <span class="tiny">{{ testResult.embed ?? '' }}</span>
         </div>
@@ -206,27 +209,18 @@ const keyRows = [
             </span>
             <span class="grow" />
             <span class="tiny">{{ i === 0 ? '1.2s' : i === 1 ? '未实测' : '—' }}</span>
-            <button
+            <el-button
               v-if="i > 0"
-              type="button"
-              class="dbtn"
-              style="height: 24px; font-size: 10.5px; padding: 0 8px"
-              :disabled="testing[name]"
+              size="small"
+              style="height: 24px; font-size: 11px; padding: 0 8px"
+              :loading="testing[name]"
               @click="testModel(name, i === 1 ? '1.6s' : '2.2s')"
-            >测试</button>
+            >测试</el-button>
           </div>
         </div>
         <div class="divider" />
         <div class="hstack">
-          <button
-            type="button"
-            role="switch"
-            :aria-checked="fallbackOn"
-            aria-label="主模型超时或限流时自动降级"
-            class="switch"
-            :class="{ on: fallbackOn }"
-            @click="fallbackOn = !fallbackOn"
-          />
+          <el-switch v-model="fallbackOn" size="small" aria-label="主模型超时或限流时自动降级" />
           <span class="tiny">主模型超时/限流时自动降级（最多 2 次）</span>
         </div>
 <div v-if="testResult['qwen-turbo']" class="tiny" style="margin-top: 8px; color: var(--income)">

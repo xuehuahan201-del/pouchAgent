@@ -71,6 +71,7 @@ body {
   height: calc(78px + env(safe-area-inset-bottom, 0px));
 }
 .page { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
+.frame.no-tabbar .page { padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
 
 /* 管理端：桌面优先自适应。舞台铺满视口，不再做 1280×800 固定缩放 */
 .admin-stage {
@@ -129,11 +130,18 @@ body {
   right: auto;
   bottom: 0;
   margin: 0;
-  padding-bottom: 14px;
+  padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
 }
 
 /* 管理端里 el-drawer / el-dialog 需要覆盖整个 admin-frame */
 .admin-frame .el-overlay { position: absolute; }
+
+/* 用户端底部抽屉在桌面端居中对齐手机列宽 */
+.report-drawer.el-drawer.btt {
+  border-radius: 24px 24px 0 0;
+  max-width: 520px;
+  margin: 0 auto;
+}
 
 /* ---- 语义化按钮重置、键盘焦点与禁用态 ---- */
 button.btn,

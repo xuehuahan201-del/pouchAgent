@@ -82,9 +82,8 @@ const groups: { title: string; more: string; rows: Row[] }[] = [
   }
 ]
 
-function toggle(k: keyof typeof state) {
-  const v = state[k]
-  if (typeof v === 'boolean') (state[k] as boolean) = !v
+function setBool(k: keyof typeof state, val: boolean) {
+  if (typeof state[k] === 'boolean') (state[k] as boolean) = val
 }
 </script>
 
@@ -95,7 +94,13 @@ function toggle(k: keyof typeof state) {
         <div class="dcard-hd"><h3>{{ g.title }}</h3><span class="more">{{ g.more }}</span></div>
         <div v-for="r in g.rows" :key="r.key" class="set-row">
           <div class="grow"><div class="t">{{ r.t }}</div><div class="s">{{ r.s }}</div></div>
-          <span v-if="r.type === 'switch'" class="switch" :class="{ on: state[r.key] }" @click="toggle(r.key)" />
+          <el-switch
+            v-if="r.type === 'switch'"
+            :model-value="Boolean(state[r.key])"
+            size="small"
+            :aria-label="r.t"
+            @update:model-value="setBool(r.key, Boolean($event))"
+          />
           <div v-else class="dinput" style="width: 74px; justify-content: center; color: var(--ink-900)">
             {{ state[r.key] }}{{ r.unit ? ` ${r.unit}` : '' }}
           </div>
@@ -108,7 +113,13 @@ function toggle(k: keyof typeof state) {
         <div class="dcard-hd"><h3>{{ g.title }}</h3></div>
         <div v-for="r in g.rows" :key="r.key" class="set-row">
           <div class="grow"><div class="t">{{ r.t }}</div><div class="s">{{ r.s }}</div></div>
-          <span v-if="r.type === 'switch'" class="switch" :class="{ on: state[r.key] }" @click="toggle(r.key)" />
+          <el-switch
+            v-if="r.type === 'switch'"
+            :model-value="Boolean(state[r.key])"
+            size="small"
+            :aria-label="r.t"
+            @update:model-value="setBool(r.key, Boolean($event))"
+          />
           <div v-else class="dinput" style="width: 74px; justify-content: center; color: var(--ink-900)">
             {{ state[r.key] }}{{ r.unit ? ` ${r.unit}` : '' }}
           </div>
@@ -120,8 +131,11 @@ function toggle(k: keyof typeof state) {
       <span class="tiny grow">
         参数变更会记为审计日志；最近一次变更：晓雨 · 10-22 16:20 · 记忆召回 Top-K 3 → 5
       </span>
-      <span class="dbtn">重置默认</span>
-      <span class="dbtn acc"><UiIcon name="check" :size="14" />保存变更</span>
+      <el-button size="small">重置默认</el-button>
+      <el-button type="primary" size="small" style="margin-left: 0">
+        <UiIcon name="check" :size="14" />
+        <span>保存变更</span>
+      </el-button>
     </div>
   </div>
 </template>

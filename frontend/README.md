@@ -51,8 +51,9 @@ src/
 
 ## 约定
 
-- **视觉改动先改 `../prototype/`，再同步到这里**，避免两套视觉漂移（见 `docs/context/DECISIONS.md` D8 改版口径）。
-- **展示区块用设计系统 class**（`.page` `.card` `.dcard` `.metric-grid` `.dtable` …）；**交互控件才用 Element-Plus**（`el-select` `el-input-number` `el-table` 等）。EP 默认 `small` 尺寸会让控件偏矮，需要 32px 高时不要传 `size="small"`。
+- **组件库优先（D12）**：输入框、开关、按钮、下拉、弹窗、抽屉、线性/环形进度条等通用控件一律直接调用 **Element-Plus**（图表用 ECharts），统一在 `src/styles/element-theme.css` 维护主题，不再手写自定义交互控件。布局与展示卡片沿用 `design-system.css`。
+- **用户端去技术化（D13）**：`src/pages/user/` 全部使用面向普通用户的自然语言，不暴露模型名、框架名、向量维度、后端库名、工具调用入参或管理端跳转；技术观测仅保留在 `src/pages/admin/`。
+- **二级页无底栏**：`UserShell.vue` 仅在路由声明了 `meta.tab`（且非 `bare`）时渲染底部 `.tabbar`，`chat` / `entry` / `entry-ai` / `entry-import` 等沉浸式二级页不显示底栏，避免与底部操作区重叠。
 - 金额一律以 **分** 存储、展示时用 `utils/format.ts` 转元。
 - 分类的图标/气泡/来源标签统一走 `utils/cat.ts`，不要在各页面重写映射。
 - 新增依赖前先确认是否只在单点使用：ECharts 目前只服务 AI 观测页的双轴图，其余图表仍是 CSS 实现。
@@ -60,6 +61,6 @@ src/
 
 ## 已知状态
 
-- 登录页是演示表单（提交即跳 `/home`），**无 token、无路由守卫**。
-- `vite build` 会提示 vendor chunk 约 1.04MB（Element-Plus 全量注册 + ECharts），属体积告警非错误。
-- 自检级别：`vue-tsc -b` 通过（0 错误） / `vite build` 通过（924ms，`UserShell` 与 `AdminShell` 已独立拆包） / 此前 23 路由逐页 DOM 度量通过。**未做像素级视觉比对，待用户验收。**
+- 登录页为演示表单（`demo / demo1234` 进 `/home`，`admin / admin1234` 进 `/admin/dashboard`），**尚无真实 JWT token 与路由守卫**（`/admin` 已预留 `meta.requiresAdmin`，待 W1 接入）。
+- `vite build` 会提示 vendor chunk 约 1.03MB（Element-Plus 全量注册造成），属体积告警非错误。
+- 自检级别：`vue-tsc -b` 通过（0 错误） / `vite build` 通过（827ms，`UserShell` 与 `AdminShell` 独立拆包） / 真实浏览器（390×844 & 1280×800）多页视觉与交互自检通过（0 控制台报错、0 横向溢出、0 重叠）。**待用户最终验收。**

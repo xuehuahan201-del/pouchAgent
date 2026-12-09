@@ -7,13 +7,23 @@ const router = useRouter()
 const mode = ref<'login' | 'register'>('login')
 const form = reactive({ account: 'xuehua_97', password: 'demo1234' })
 const remember = ref(true)
-const showPassword = ref(false)
 const submitted = ref(false)
 
 function submit() {
   submitted.value = true
-  if (!form.account || !form.password) return
-  router.push('/home')
+  const account = form.account.trim()
+  if (!account || !form.password) return
+  if (account.toLowerCase() === 'admin') {
+    router.push('/admin/dashboard')
+  } else {
+    router.push('/home')
+  }
+}
+
+function quickDemo() {
+  form.account = 'demo'
+  form.password = 'demo1234'
+  submit()
 }
 </script>
 
@@ -31,61 +41,51 @@ function submit() {
         <button type="button" :class="{ on: mode === 'register' }" :aria-pressed="mode === 'register'" @click="mode = 'register'">注册</button>
       </div>
 
-      <form @submit.prevent="submit">
-        <div class="field">
-          <label>账号</label>
-          <div class="input">
-            <UiIcon name="user" :size="18" style="color: var(--ink-400)" />
-            <input v-model="form.account" placeholder="手机号或账号" autocomplete="username" />
-            <span v-if="form.account" class="trail">
-              <UiIcon name="check" :size="14" style="color: var(--income)" />
-            </span>
-          </div>
-        </div>
+      <el-form label-position="top" @submit.prevent="submit">
+        <el-form-item label="账号" class="login-form-item">
+          <el-input
+            v-model="form.account"
+            size="large"
+            placeholder="手机号或账号"
+            autocomplete="username"
+            clearable
+          >
+            <template #prefix>
+              <UiIcon name="user" :size="17" />
+            </template>
+          </el-input>
+        </el-form-item>
 
-        <div class="field">
-          <label>密码</label>
-          <div class="input">
-            <UiIcon name="key" :size="18" style="color: var(--ink-400)" />
-            <input
-              v-model="form.password"
-              :type="showPassword ? 'text' : 'password'"
-              placeholder="至少 8 位"
-              autocomplete="current-password"
-            />
-            <button
-              type="button"
-              class="trail trail-btn"
-              :aria-label="showPassword ? '隐藏密码' : '显示密码'"
-              :aria-pressed="showPassword"
-              @click="showPassword = !showPassword"
-            >
-              <UiIcon name="eye" :size="15" />
-            </button>
-          </div>
-        </div>
+        <el-form-item label="密码" class="login-form-item">
+          <el-input
+            v-model="form.password"
+            size="large"
+            type="password"
+            placeholder="至少 8 位"
+            autocomplete="current-password"
+            show-password
+          >
+            <template #prefix>
+              <UiIcon name="key" :size="17" />
+            </template>
+          </el-input>
+        </el-form-item>
 
         <div class="hstack" style="margin: 4px 0 20px">
-          <div class="hstack" style="gap: 6px; font-size: 11.5px; color: var(--ink-500)">
-            <button
-              type="button"
-              role="switch"
-              :aria-checked="remember"
-              aria-label="记住我 7 天"
-              class="switch"
-              :class="{ on: remember }"
-              @click="remember = !remember"
-            />记住我 7 天
+          <div class="hstack" style="gap: 8px; font-size: 12px; color: var(--ink-500)">
+            <el-switch v-model="remember" size="small" aria-label="记住我 7 天" />
+            <span>记住我 7 天</span>
           </div>
           <span class="grow" />
-          <span style="font-size: 11.5px; color: var(--brand-ink)">忘记密码？</span>
+          <el-button link type="primary" style="font-size: 12px; padding: 0">忘记密码？</el-button>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-block">
-          {{ mode === 'login' ? '登录' : '注册并登录' }} <UiIcon name="arrowRight" :size="17" />
-        </button>
-      </form>
-      <p v-if="submitted && (!form.account || !form.password)" class="tiny" style="color: var(--expense); margin: 8px 0 0">
+        <el-button type="primary" native-type="submit" size="large" class="w-full">
+          <span>{{ mode === 'login' ? '登录' : '注册并登录' }}</span>
+          <UiIcon name="arrowRight" :size="17" />
+        </el-button>
+      </el-form>
+      <p v-if="submitted && (!form.account.trim() || !form.password)" class="tiny" style="color: var(--expense); margin: 8px 0 0">
         请填写账号与密码（演示可用 demo / demo1234）。
       </p>
 
@@ -95,17 +95,16 @@ function submit() {
         <span class="divider grow" style="margin: 0" />
       </div>
 
-      <div class="oauth">
-        <button type="button" class="o" @click="form.account = 'demo'; form.password = 'demo1234'; submit()">
-          <UiIcon name="shield" :size="16" />演示账号快速进入
-        </button>
-      </div>
+      <el-button size="large" class="w-full" @click="quickDemo">
+        <UiIcon name="shield" :size="16" />
+        <span>演示账号快速进入</span>
+      </el-button>
 
       <div class="card" style="margin-top: 24px; padding: 14px 16px; background: #FFFBF5; border: 1px solid #F8ECD8">
         <div class="hstack" style="gap: 8px">
           <UiIcon name="info" :size="15" style="color: var(--brand-ink)" />
           <div class="tiny" style="color: #8A5210; line-height: 1.6">
-            演示环境可用 <b>demo / demo1234</b> 直接登录，内置 3 个月演示流水与预算数据。
+            用户端可用 <b>demo / demo1234</b> 登录（内置 3 个月演示账单）；管理后台可用 <b>admin / admin1234</b> 登录。
           </div>
         </div>
       </div>
@@ -117,3 +116,16 @@ function submit() {
     </div>
   </div>
 </template>
+
+<style scoped>
+.login-form-item {
+  margin-bottom: 16px;
+}
+.login-form-item :deep(.el-form-item__label) {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-500);
+  line-height: 1.4;
+  padding-bottom: 6px;
+}
+</style>

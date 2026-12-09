@@ -16,7 +16,7 @@ const TABS = [
 ]
 
 const activeTab = computed(() => (route.meta.tab as string) || '')
-const bare = computed(() => Boolean(route.meta.bare))
+const showTabbar = computed(() => Boolean(activeTab.value) && !route.meta.bare)
 
 // 路由切换后回到顶部（原型为每页独立文件，天然置顶）
 watch(
@@ -29,7 +29,7 @@ watch(
 
 <template>
   <div class="stage">
-    <div class="frame">
+    <div class="frame" :class="{ 'no-tabbar': !showTabbar }">
       <div ref="scrollEl" class="frame-scroll">
         <router-view v-slot="{ Component }">
           <transition name="fade-slide" mode="out-in">
@@ -38,8 +38,8 @@ watch(
         </router-view>
       </div>
 
-      <!-- 底部 Tab + FAB -->
-      <nav v-if="!bare" class="tabbar">
+      <!-- 底部 Tab + FAB（仅主 Tab 页展示） -->
+      <nav v-if="showTabbar" class="tabbar">
         <template v-for="t in TABS" :key="t.key">
           <div v-if="t.key === 'fab'" class="fab-slot">
             <router-link class="fab" to="/entry" aria-label="记一笔">

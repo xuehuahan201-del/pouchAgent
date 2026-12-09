@@ -84,13 +84,18 @@ const highlights = computed(() => [
               <span v-if="c.over" class="chip expense" style="font-size: 9.5px">超支</span>
               <span class="nums"><b class="num">{{ c.text }}</b> · {{ c.pct }}</span>
             </div>
-            <div class="bar" :class="{ warn: c.over }"><i :style="{ width: `${c.ratio * 100}%` }" /></div>
+            <el-progress
+              :percentage="Math.round(c.ratio * 100)"
+              :show-text="false"
+              :stroke-width="7"
+              :color="c.over ? '#F2634A' : '#F29A38'"
+            />
           </div>
         </div>
 
         <div class="section-title">
           <h2>AI 一句话总结</h2>
-          <span class="more"><UiIcon name="sparkles" :size="11" /> qwen-plus</span>
+          <span class="more"><UiIcon name="sparkles" :size="11" /> 智能总结</span>
         </div>
         <div class="card" style="padding: 16px">
           <p style="margin: 0; font-size: 12.5px; line-height: 1.78; color: var(--ink-500)">
@@ -140,9 +145,10 @@ const highlights = computed(() => [
         </div>
       </div>
 
-      <div class="btn btn-primary btn-block" style="margin-top: 18px">
-        <UiIcon name="download" :size="16" />导出图片分享
-      </div>
+      <el-button type="primary" size="large" class="w-full" style="margin-top: 18px">
+        <UiIcon name="download" :size="16" />
+        <span>导出图片分享</span>
+      </el-button>
       <p class="tiny" style="text-align: center; margin-top: 10px">月报于每月 1 日 08:00 自动生成</p>
     </div>
   </div>
