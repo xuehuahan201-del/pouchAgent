@@ -20,21 +20,21 @@ npm run preview        # 预览构建产物
 
 | 分组 | 路径 |
 |---|---|
-| 用户端（手机框 390×844） | `/login` `/home` `/entry` `/entry-ai` `/entry-import` `/bills` `/budget` `/diagnosis` `/chat` `/report` `/profile` |
-| 管理端（桌面框 1280×800） | `/admin/dashboard` `/admin/users` `/admin/categories` `/admin/merchants` `/admin/params` `/admin/models` `/admin/prompts` `/admin/rules` `/admin/rules-test` `/admin/tools` `/admin/tool-logs` `/admin/ai-logs` |
+| 用户端（移动优先响应式） | `/login` `/home` `/entry` `/entry-ai` `/entry-import` `/bills` `/budget` `/diagnosis` `/chat` `/report` `/profile` |
+| 管理端（桌面流体自适应） | `/admin/dashboard` `/admin/users` `/admin/categories` `/admin/merchants` `/admin/params` `/admin/models` `/admin/prompts` `/admin/rules` `/admin/rules-test` `/admin/tools` `/admin/tool-logs` `/admin/ai-logs` |
 
-路由与页面标题集中在 [src/router/index.ts](src/router/index.ts)；`App.vue` 按 `/admin` 前缀切换管理端 / 用户端布局壳。
+路由与页面标题集中在 [src/router/index.ts](src/router/index.ts)；采用 `/` 与 `/admin` 嵌套路由分别懒加载 `UserShell` / `AdminShell`（`/admin` 预留 `meta.requiresAdmin`），`App.vue` 仅保留 `<router-view />`。
 
 ## 目录
 
 ```
 src/
 ├── main.ts                  createApp + ElementPlus(zh-cn) + router
-├── App.vue                  布局壳切换
-├── router/index.ts          全部路由（hash 模式）+ 文档标题
+├── App.vue                  根路由出口（<router-view />）
+├── router/index.ts          嵌套路由（hash 模式、懒加载双壳）+ 文档标题
 ├── layouts/
-│   ├── UserShell.vue        状态栏 / 滚动区 / Tab 栏 / 记账 FAB
-│   └── AdminShell.vue       侧栏 / 顶栏 / 内容滚动区
+│   ├── UserShell.vue        滚动区（含切页回顶）/ Tab 栏 / 记账 FAB
+│   └── AdminShell.vue       侧栏 / 顶栏 / 内容滚动区（含切页回顶）
 ├── pages/user/              11 个用户端页面
 ├── pages/admin/             12 个管理端页面
 ├── components/
@@ -43,7 +43,7 @@ src/
 ├── styles/
 │   ├── design-system.css    设计 token + 组件 + 手机/管理壳（与原型同源）
 │   ├── element-theme.css    Element-Plus 变量 → 设计 token
-│   └── app.css              舞台居中 / 窄屏缩放 / 路由过渡 / EP 定位修正
+│   └── app.css              响应式舞台 / 路由过渡 / 语义化按钮焦点与禁用态 / EP 定位修正
 ├── mock/index.ts            演示数据（虚构，非真实业务数据）
 ├── types/index.ts           领域类型
 └── utils/                   cat.ts（分类→气泡/图标/来源标签）、format.ts（金额分→元）
@@ -62,4 +62,4 @@ src/
 
 - 登录页是演示表单（提交即跳 `/home`），**无 token、无路由守卫**。
 - `vite build` 会提示 vendor chunk 约 1.04MB（Element-Plus 全量注册 + ECharts），属体积告警非错误。
-- 自检级别：`vue-tsc` 通过 / `vite build` 通过 / dev server 23 路由逐页 DOM 度量通过（无横向溢出、无运行时报错）。**未做像素级视觉比对，待用户验收。**
+- 自检级别：`vue-tsc -b` 通过（0 错误） / `vite build` 通过（924ms，`UserShell` 与 `AdminShell` 已独立拆包） / 此前 23 路由逐页 DOM 度量通过。**未做像素级视觉比对，待用户验收。**

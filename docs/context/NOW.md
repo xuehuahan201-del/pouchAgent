@@ -1,6 +1,6 @@
 # NOW — 当前状态与接续入口
 
-> 更新：2026-12-06 ｜ 权威状态来源（其他文件只放摘要+链接，按 [AGENTS.md](../../AGENTS.md) 写入规则）
+> 更新：2026-12-09 ｜ 权威状态来源（其他文件只放摘要+链接，按 [AGENTS.md](../../AGENTS.md) 写入规则）
 
 ## 当前目标
 
@@ -28,6 +28,12 @@
     - 用户端 11 路由 × 390/430/768/1280：文档溢出与滚动容器溢出均为 **0**；框宽 390/430/430/520px；圆角 0；假状态栏高度 0
     - AI 观测页 ECharts 双轴图在 1440 下渲染 652×178，栅格列 688/430
     - 校验级别：构建通过（`npx vue-tsc -b` 0 错误；`npm run build` 通过，仅既有 1.04MB vendor chunk 告警）；**未经用户视觉验收**
+- [x] **前端路由拆壳与交互缺陷优化**（2026-12-08，`feat/frontend-routing-a11y-fixes` 分支）
+  - 路由与双壳拆包：`App.vue` 简化为 `<router-view />`，`router/index.ts` 改为 `/`（懒加载 `UserShell`）与 `/admin`（懒加载 `AdminShell`，预留 `meta.requiresAdmin`）嵌套路由；构建产物实测 `UserShell` 1.47 kB、`AdminShell` 3.22 kB 独立拆包
+  - 状态与定时器修复：`ModelsPage` 改 `reactive` 浅拷贝 mock、`chatTimeout` 补 `v-model`、连通性测试按 key 隔离定时器并在卸载清理；`ChatPage` 修复 `.frame-scroll` 滚动目标、并发 `Set` 定时器与卸载清理、`pending` 消息改 `reactive`
+  - 布局壳清理：`AdminShell` 补齐 `.admin-body` 路由切换自动回顶；`UserShell` 移除已隐藏的假手机状态栏 SVG 死 DOM
+  - 核心交互语义化：`LoginPage` 补 `<form>` 回车提交，`EntryPage` / `ChatPage` / `ModelsPage` 核心开关与操作按钮改语义化 `<button>` 并补 `:disabled` / `role="switch"`；`app.css` 统一补 button 重置、`:focus-visible` 与 `:disabled` 样式
+  - 校验级别：**构建通过**（`npm run build`：`vue-tsc -b` 0 错误，`vite build` 924ms 通过，仅既有 1.03MB vendor chunk 告警）；本地 dev server（5174）启动通过；**未经用户视觉验收**
 
 ## 进行中
 
