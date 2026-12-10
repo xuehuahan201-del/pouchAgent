@@ -1,108 +1,201 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { onBeforeUnmount, ref } from 'vue'
 import UiIcon from '../../components/ui/UiIcon'
 import { yuan } from '../../utils/format'
-import { agentRuns, diagnosisReport } from '../../mock'
-import type { AgentRun } from '../../types'
-
-const router = useRouter()
-
-const tab = ref<'report' | 'history'>('report')
-const adopted = ref<number[]>([])
-const drawerRun = ref<AgentRun | null>(agentRuns[0] ?? null)
-const drawerOpen = ref(false)
-
-const run = computed(() => agentRuns[0])
+import { diagnosisReport } from '../../mock'
 
 interface Advice {
   id: number
   title: string
   detail: string
-  tool?: string
 }
+
+interface HistoryReport {
+  id: string
+  title: string
+  date: string
+  scope: string
+  summary: string
+  conclusion: string
+  status: 'ok' | 'failed'
+  saving: number
+  metrics: { label: string; value: string }[]
+  advices: string[]
+}
+
+const tab = ref<'report' | 'history'>('report')
+const selectedScope = ref('2026 年 10 月')
+const scopes = ['2026 年 10 月', '近 30 天消费', '外卖支出专项']
+const diagnosing = ref(false)
+const lastUpdated = ref('2026-10-24 15:41')
+const adopted = ref<number[]>([])
 
 const ADVICE: Advice[] = [
   {
     id: 1,
     title: '下调学习额度至 ¥200',
-    detail: '连续 2 月未使用，释放 ¥200 可覆盖餐饮超支。工具调用：query_budget_status',
-    tool: 'query_budget_status'
+    detail: '学习类已连续 2 个月未支出，调出 ¥200 可补足餐饮预算，总预算保持不变。'
   },
-  { id: 2, title: '设周末外卖周额度 ¥120', detail: '按近 8 周周末外卖均值 ¥118 设定，可把单月外卖压到 ¥480 以内。' },
+  {
+    id: 2,
+    title: '设周末外卖周额度 ¥120',
+    detail: '按近 8 周周末外卖均值 ¥118 设定，可把单月外卖控制在 ¥480 以内。'
+  },
   {
     id: 3,
-    title: '记住：记账时餐饮优先拆到二级分类',
-    detail: '将写入个人偏好并向量化，后续 AI 记账与问答会召回该条记忆。'
+    title: '餐饮记账时优先区分正餐与外卖',
+    detail: '采纳后会记入你的个人偏好，后续 AI 记账与消费分析将按此习惯提醒你。'
   }
 ]
 
-const historyStatus: Record<string, { cls: string; text: string; icon: string; bubble: string }> = {
-  ok: { cls: 'income', text: '已完成', icon: 'checkCircle', bubble: 'var(--income-soft); color: var(--income)' },
-  failed: { cls: 'expense', text: '失败', icon: 'alert', bubble: 'var(--expense-soft); color: var(--expense)' },
-  running: { cls: 'brand', text: '运行中', icon: 'clock', bubble: 'var(--brand-soft); color: var(--brand-ink)' }
+const historyReports = ref<HistoryReport[]>([
+  {
+    id: 'rep-10',
+    title: '2026 年 10 月消费诊断',
+    date: '10-24 15:41',
+    scope: '2026 年 10 月',
+    summary: '餐饮超支 ¥86，建议将未用学习额度调入餐饮 · 3 条建议',
+    conclusion:
+      '本月总支出 ¥5,430，占预算 90.5%，整体可控但餐饮单类超支 ¥86，主要来自周末外卖（8 笔，占餐饮 34%）。交通与日用执行平稳，学习类全月未动用，建议做预算结构微调。',
+    status: 'ok',
+    saving: diagnosisReport.saving,
+    metrics: [
+      { label: '本月总支出', value: '¥5,430' },
+      { label: '预算执行率', value: '90.5%' },
+      { label: '预计月省', value: '¥420' }
+    ],
+    advices: [
+      '下调学习额度至 ¥200，补足餐饮超支缺口',
+      '设周末外卖周额度 ¥120，控制高频外食',
+      '餐饮记账优先区分正餐与外卖，方便复盘'
+    ]
+  },
+  {
+    id: 'rep-takeout',
+    title: '外卖支出专项分析',
+    date: '10-18 21:07',
+    scope: '外卖支出专项',
+    summary: '周末外卖客单价偏高，减少两餐可省约 ¥112/月 · 2 条建议',
+    conclusion:
+      '近 30 天共点外卖 14 笔，其中 8 笔集中在周六日，平均客单价 ¥46，高于工作日均值 ¥32。若周末改为自炊两餐，可明显降低饮食波动。',
+    status: 'ok',
+    saving: 11200,
+    metrics: [
+      { label: '近 30 天外卖', value: '¥528' },
+      { label: '周末占比', value: '59%' },
+      { label: '预计月省', value: '¥112' }
+    ],
+    advices: [
+      '周末提前规划 1~2 顿简单自炊替代高价外卖',
+      '为咖啡奶茶单独设定每周 ¥50 上限'
+    ]
+  },
+  {
+    id: 'rep-09',
+    title: '2026 年 9 月消费复盘',
+    date: '09-30 22:14',
+    scope: '2026 年 9 月',
+    summary: '账单数据同步超时，未生成完整报告，可重新诊断',
+    conclusion: '该次诊断因当时网络波动未完成，你可以点击上方「立即诊断」重新生成。',
+    status: 'failed',
+    saving: 0,
+    metrics: [
+      { label: '分析状态', value: '未完成' },
+      { label: '建议操作', value: '重新诊断' }
+    ],
+    advices: []
+  }
+])
+
+const drawerOpen = ref(false)
+const activeReport = ref<HistoryReport | null>(null)
+let diagTimer: number | undefined
+
+function runDiagnosis() {
+  if (diagnosing.value) return
+  diagnosing.value = true
+  diagTimer = window.setTimeout(() => {
+    const now = new Date()
+    const hh = String(now.getHours()).padStart(2, '0')
+    const mm = String(now.getMinutes()).padStart(2, '0')
+    const stamp = `刚刚 ${hh}:${mm}`
+    lastUpdated.value = stamp
+    historyReports.value.unshift({
+      id: `rep-${Date.now()}`,
+      title: `${selectedScope.value}消费诊断`,
+      date: stamp,
+      scope: selectedScope.value,
+      summary: '已完成最新账单分析 · 生成 3 条省钱建议',
+      conclusion:
+        '已基于你最新的账单与预算重新评估：餐饮支出仍是主要波动项，建议结合未使用的学习类预算做结构平衡，并控制周末外卖频次。',
+      status: 'ok',
+      saving: diagnosisReport.saving,
+      metrics: [
+        { label: '分析范围', value: selectedScope.value },
+        { label: '预算执行率', value: '90.5%' },
+        { label: '预计月省', value: '¥420' }
+      ],
+      advices: ADVICE.map((a) => a.title)
+    })
+    diagnosing.value = false
+  }, 700)
 }
-
-const history = [
-  { title: '2026 年 10 月消费诊断', sub: '10-24 15:41 · 8 步工具 · 8.2s', status: 'ok' },
-  { title: '外卖支出专项', sub: '10-18 21:07 · 5 步工具 · 6.1s', status: 'ok' },
-  { title: '9 月复盘', sub: '09-30 22:14 · 3 步后失败 · 12.4s', status: 'failed' },
-  { title: '预算执行异常排查', sub: '10-24 16:02 · 运行中 · 2 步', status: 'running' }
-]
-
-const totals = computed(() => {
-  const saved = diagnosisReport.saving
-  return { saved }
-})
 
 function adopt(id: number) {
   if (!adopted.value.includes(id)) adopted.value.push(id)
 }
 
-function openRun(r: AgentRun | null) {
-  if (!r) return
-  drawerRun.value = r
+function openReport(r: HistoryReport) {
+  activeReport.value = r
   drawerOpen.value = true
 }
+
+onBeforeUnmount(() => {
+  if (diagTimer !== undefined) window.clearTimeout(diagTimer)
+})
 </script>
 
 <template>
   <div style="position: relative; min-height: 100%">
     <div class="appbar">
-      <div class="title">消费诊断<small>本月已运行 6 次</small></div>
-      <div class="icon-btn" aria-label="刷新"><UiIcon name="refresh" :size="16" /></div>
+      <div class="title">消费诊断<small>已生成 {{ historyReports.length }} 份诊断报告</small></div>
+      <el-button link aria-label="重新诊断" :loading="diagnosing" @click="runDiagnosis">
+        <UiIcon v-if="!diagnosing" name="refresh" :size="16" />
+      </el-button>
     </div>
 
     <div class="page">
       <div class="seg">
-        <button :class="{ on: tab === 'report' }" @click="tab = 'report'">诊断报告</button>
-        <button :class="{ on: tab === 'history' }" @click="tab = 'history'">执行历史</button>
+        <button type="button" :class="{ on: tab === 'report' }" :aria-pressed="tab === 'report'" @click="tab = 'report'">最新诊断</button>
+        <button type="button" :class="{ on: tab === 'history' }" :aria-pressed="tab === 'history'" @click="tab = 'history'">历史报告</button>
       </div>
 
       <template v-if="tab === 'report'">
         <div class="card" style="margin-top: 14px; padding: 16px">
           <div class="hstack" style="gap: 12px">
             <span class="icon-bubble purple" style="width: 40px; height: 40px; border-radius: 13px">
-              <UiIcon name="robot" :size="20" />
+              <UiIcon name="sparkles" :size="20" />
             </span>
             <div class="grow">
-              <div style="font-size: 13px; font-weight: 650">诊断 2026 年 10 月消费</div>
-              <div class="tiny" style="margin-top: 3px">工具集 9 个 · 只读优先 · 写操作需确认</div>
+              <div style="font-size: 13.5px; font-weight: 650">智能消费诊断</div>
+              <div class="tiny" style="margin-top: 3px; line-height: 1.5">结合账单、预算与个人偏好，帮你找出可省空间</div>
             </div>
           </div>
           <div class="hstack" style="gap: 8px; margin-top: 14px">
-            <span class="chip purple">LangGraph</span>
-            <span class="chip">qwen-plus</span>
-            <span class="chip">记忆 RAG Top-5</span>
+            <el-select v-model="selectedScope" size="small" style="width: 146px" aria-label="选择诊断范围">
+              <el-option v-for="s in scopes" :key="s" :label="s" :value="s" />
+            </el-select>
             <span class="grow" />
-            <div class="btn btn-sm btn-primary" @click="openRun(run)">立即诊断</div>
+            <el-button type="primary" size="small" :loading="diagnosing" @click="runDiagnosis">
+              <span>{{ diagnosing ? '诊断中…' : '立即诊断' }}</span>
+            </el-button>
           </div>
         </div>
 
         <div class="card" style="margin-top: 14px; padding: 18px">
           <div class="hstack" style="gap: 8px; margin-bottom: 10px">
             <span class="chip purple"><UiIcon name="sparkles" :size="11" />诊断结论</span>
-            <span class="tiny">2026-10-24 15:41 · 8.2s</span>
+            <span class="tiny">更新于 {{ lastUpdated }}</span>
           </div>
           <h3 style="margin: 0 0 8px; font-size: 15px; letter-spacing: -0.01em">本月支出可控，但餐饮结构性超支</h3>
           <p style="margin: 0; font-size: 12.5px; line-height: 1.75; color: var(--ink-500)">
@@ -116,17 +209,17 @@ function openRun(r: AgentRun | null) {
           <div class="decomp">
             <div class="dc">
               <span class="nm">餐饮超支</span>
-              <span class="track"><i style="width: 100%; background: linear-gradient(90deg, #F2634A, #E8506E)" /></span>
+              <div class="grow"><el-progress :percentage="100" :show-text="false" :stroke-width="7" color="#F2634A" /></div>
               <span class="pv">¥86</span>
             </div>
             <div class="dc">
               <span class="nm">外卖占比</span>
-              <span class="track"><i style="width: 34%; background: linear-gradient(90deg, #F7AE4C, #EE7A2F)" /></span>
+              <div class="grow"><el-progress :percentage="34" :show-text="false" :stroke-width="7" color="#F29A38" /></div>
               <span class="pv">34%</span>
             </div>
             <div class="dc">
               <span class="nm">未用额度</span>
-              <span class="track"><i style="width: 74%; background: linear-gradient(90deg, #6EE7C0, #0EA37B)" /></span>
+              <div class="grow"><el-progress :percentage="74" :show-text="false" :stroke-width="7" color="#0EA37B" /></div>
               <span class="pv">¥710</span>
             </div>
           </div>
@@ -134,7 +227,7 @@ function openRun(r: AgentRun | null) {
 
         <div class="section-title">
           <h2>可执行建议 · {{ ADVICE.length }}</h2>
-          <span class="more">采纳后写入记忆</span>
+          <span class="more">采纳后记入个人偏好</span>
         </div>
 
         <div v-for="a in ADVICE" :key="a.id" class="card" style="padding: 16px">
@@ -142,18 +235,16 @@ function openRun(r: AgentRun | null) {
             <span class="chip brand">{{ String(a.id).padStart(2, '0') }}</span>
             <span style="font-size: 12.5px; font-weight: 600">{{ a.title }}</span>
             <span class="grow" />
-            <div
-              class="btn btn-sm"
-              :class="adopted.includes(a.id) ? 'btn-primary' : 'btn-ghost'"
+            <el-button
+              size="small"
+              :type="adopted.includes(a.id) ? 'primary' : 'default'"
               @click="adopt(a.id)"
-            >{{ adopted.includes(a.id) ? '已采纳' : '采纳' }}</div>
+            >
+              {{ adopted.includes(a.id) ? '已采纳' : '采纳' }}
+            </el-button>
           </div>
           <p class="tiny" style="margin: 8px 0 0; line-height: 1.65; color: var(--ink-500)">
-            <template v-if="a.tool">
-              连续 2 月未使用，释放 ¥200 可覆盖餐饮超支。工具调用：
-              <span class="mono" style="font-size: 10px">{{ a.tool }}</span>
-            </template>
-            <template v-else>{{ a.detail }}</template>
+            {{ a.detail }}
           </p>
         </div>
 
@@ -162,128 +253,93 @@ function openRun(r: AgentRun | null) {
             <UiIcon name="target" :size="16" style="color: var(--brand-ink)" />
             <div class="grow">
               <div style="font-size: 12.5px; font-weight: 600">
-                若完全采纳，预计每月可省 {{ yuan(totals.saved, false).replace('.00', '') }}
+                若完全采纳，预计每月可省 {{ yuan(diagnosisReport.saving, false).replace('.00', '') }}
               </div>
-              <div class="tiny" style="margin-top: 2px">口径：近 3 个月同结构支出回测 · 未计入一次性收入</div>
+              <div class="tiny" style="margin-top: 2px">按近 3 个月同类支出估算 · 不含偶然大额收支</div>
             </div>
           </div>
         </div>
       </template>
 
       <template v-else>
-        <div class="section-title" style="margin-top: 20px">
-          <h2>执行历史</h2>
-          <span class="more">近 4 次</span>
+        <div class="section-title" style="margin-top: 16px">
+          <h2>历史诊断报告</h2>
+          <span class="more">共 {{ historyReports.length }} 份 · 点击查看</span>
         </div>
         <div class="card" style="padding: 4px 16px">
           <div
-            v-for="h in history"
-            :key="h.title"
+            v-for="r in historyReports"
+            :key="r.id"
             class="row-item"
             style="cursor: pointer"
-            @click="openRun(agentRuns.find((r) => r.title === h.title) ?? agentRuns[0])"
+            @click="openReport(r)"
           >
-            <span class="icon-bubble" :style="historyStatus[h.status].bubble">
-              <UiIcon :name="historyStatus[h.status].icon" :size="19" />
+            <span
+              class="icon-bubble"
+              :style="r.status === 'ok' ? 'background: var(--income-soft); color: var(--income)' : 'background: var(--expense-soft); color: var(--expense)'"
+            >
+              <UiIcon :name="r.status === 'ok' ? 'checkCircle' : 'alert'" :size="19" />
             </span>
             <div class="row-main">
-              <div class="t">{{ h.title }}</div>
-              <div class="s">{{ h.sub }}</div>
+              <div class="t">{{ r.title }}</div>
+              <div class="s">{{ r.date }} · {{ r.summary }}</div>
             </div>
-            <span class="chip" :class="historyStatus[h.status].cls" style="font-size: 9.5px">
-              {{ historyStatus[h.status].text }}
-            </span>
+            <el-tag :type="r.status === 'ok' ? 'success' : 'danger'" size="small" effect="light">
+              {{ r.status === 'ok' ? '已完成' : '未完成' }}
+            </el-tag>
           </div>
         </div>
       </template>
-
-      <div class="section-title">
-        <h2>运行记录</h2>
-        <span class="more">点击查看执行步骤</span>
-      </div>
-      <div class="card" style="padding: 4px 16px">
-        <div
-          v-for="r in agentRuns"
-          :key="r.runId"
-          class="row-item"
-          style="cursor: pointer"
-          @click="openRun(r)"
-        >
-          <span class="icon-bubble" :style="historyStatus[r.status].bubble">
-            <UiIcon :name="historyStatus[r.status].icon" :size="19" />
-          </span>
-          <div class="row-main">
-            <div class="t">{{ r.title }}</div>
-            <div class="s">{{ r.runId }} · {{ r.steps }} 步 · {{ r.duration }}</div>
-          </div>
-          <span class="chip" :class="historyStatus[r.status].cls" style="font-size: 9.5px">
-            {{ historyStatus[r.status].text }}
-          </span>
-        </div>
-      </div>
     </div>
 
-    <!-- 执行详情抽屉 -->
-    <div v-if="drawerOpen && drawerRun" class="drawer-mask" @click.self="drawerOpen = false">
-      <div class="drawer">
-        <div class="hstack" style="margin-bottom: 6px">
-          <span class="chip purple"><UiIcon name="history" :size="11" />{{ drawerRun.runId }}</span>
-          <span class="grow" />
-          <UiIcon
-            name="close"
-            :size="16"
-            style="color: var(--ink-400); cursor: pointer"
-            @click="drawerOpen = false"
-          />
+    <el-drawer
+      v-model="drawerOpen"
+      :title="activeReport?.title || '诊断报告详情'"
+      direction="btt"
+      size="70%"
+      append-to-body
+      class="report-drawer"
+    >
+      <template v-if="activeReport">
+        <div class="hstack" style="gap: 8px; margin-bottom: 14px">
+          <el-tag :type="activeReport.status === 'ok' ? 'success' : 'danger'" size="small" effect="light">
+            {{ activeReport.status === 'ok' ? '已完成' : '未完成' }}
+          </el-tag>
+          <span class="tiny">{{ activeReport.scope }} · {{ activeReport.date }}</span>
         </div>
-        <h2>{{ drawerRun.title }}</h2>
-        <div class="sub">{{ drawerRun.startedAt }} · qwen-plus · {{ drawerRun.duration }} · 4,182 tokens</div>
 
-        <div class="kv">
-          <div class="pair"><span class="k">触发方式</span><span class="v">用户手动</span></div>
-          <div class="pair"><span class="k">工具调用</span><span class="v">{{ drawerRun.steps }} 次</span></div>
-          <div class="pair"><span class="k">记忆召回</span><span class="v">2 条（相似度 0.82 / 0.76）</span></div>
-          <div class="pair">
-            <span class="k">结论状态</span>
-            <span class="v" style="color: var(--income)">已生成 3 条建议</span>
+        <div class="stat3" style="padding: 12px; border-radius: 14px; background: var(--surface-2); margin-bottom: 14px">
+          <div v-for="m in activeReport.metrics" :key="m.label">
+            <div class="k">{{ m.label }}</div>
+            <div class="v num" style="font-size: 14px">{{ m.value }}</div>
           </div>
         </div>
 
-        <div class="divider" />
-        <div style="font-size: 12px; font-weight: 650; margin-bottom: 12px">执行步骤</div>
+        <div style="font-size: 13px; font-weight: 650; margin-bottom: 6px">诊断结论</div>
+        <p style="margin: 0 0 16px; font-size: 12.5px; line-height: 1.75; color: var(--ink-500)">
+          {{ activeReport.conclusion }}
+        </p>
 
-        <div class="timeline">
-          <template v-if="drawerRun.tools.length">
-            <div v-for="(s, i) in drawerRun.tools" :key="i" class="tl-item">
-              <span class="tl-dot" :class="s.name === 'Generate' ? 'run' : 'ok'">
-                <UiIcon :name="s.name === 'Generate' ? 'sparkles' : s.name === 'Plan' ? 'check' : 'wrench'" :size="13" />
-              </span>
-              <div class="tl-body">
-                <div class="t" :class="{ mono: s.name !== 'Plan' && s.name !== 'Generate' }" style="font-size: 11.5px">
-                  {{ s.name === 'Plan' ? '规划 Plan' : s.name === 'Generate' ? '生成诊断 Generate' : s.name }}
-                </div>
-                <div class="s">{{ s.result }}</div>
-              </div>
-              <span class="tl-meta">{{ s.cost }}</span>
-            </div>
-          </template>
-          <div v-else class="empty">该运行未记录工具明细（实例数据仅 run_8f3a21 完整）</div>
+        <template v-if="activeReport.advices.length">
+          <div style="font-size: 13px; font-weight: 650; margin-bottom: 8px">当时给出的建议</div>
+          <ul style="margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.85; color: var(--ink-700)">
+            <li v-for="item in activeReport.advices" :key="item">{{ item }}</li>
+          </ul>
+        </template>
+        <div v-else style="margin-top: 8px">
+          <el-button type="primary" class="w-full" @click="drawerOpen = false; tab = 'report'; runDiagnosis()">
+            重新发起本次诊断
+          </el-button>
         </div>
-
-        <div class="divider" />
-        <div style="font-size: 12px; font-weight: 650; margin-bottom: 8px">原始入参样本</div>
-        <div class="code-block">{
-  "tool": "query_transactions",
-  "args": { "month": "2026-10", "category_name": "餐饮",
-            "include_children": true, "page": 1, "size": 20 },
-  "trace_id": "8f3a21-05"
-}</div>
-
-        <div class="hstack" style="gap: 8px; margin-top: 16px">
-          <div class="btn btn-sm grow">只看失败步</div>
-          <div class="btn btn-sm grow btn-ghost" @click="router.push('/admin/tool-logs')">观测后台</div>
-        </div>
-      </div>
-    </div>
+      </template>
+    </el-drawer>
   </div>
 </template>
+
+<style scoped>
+:deep(.el-drawer__header) {
+  margin-bottom: 10px;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+</style>

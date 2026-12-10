@@ -78,3 +78,5 @@ Docker Compose 方案规划于 W6。部署目标环境待核实（RISKS V6）。
 | `cd frontend && npx vite --port 5174 --strictPort --host 127.0.0.1` | 2026-12-06 | AI | 成功；dev server 常驻 |
 | Vue 版 23 条路由逐页 DOM 自检 | 2026-12-06 | AI | 通过；用户端 `frame-scroll` / 管理端 `admin-body` / `documentElement` 横向溢出均为 0，运行期报错 0，标题与导航高亮随路由正确切换，单视图挂载 |
 | 关键交互抽查（分类树切换、规则测试运行、聊天建议发送+流式回复、建议采纳开关、参数开关、EP 下拉/数字框尺寸） | 2026-12-06 | AI | 通过；**未做像素级视觉比对，用户验收未进行** |
+| `npm --prefix frontend run build`（`vue-tsc -b && vite build`） | 2026-12-09 | AI | 通过；0 错误，827ms，`UserShell`（1.50 kB）与 `AdminShell`（3.22 kB）独立拆包，仅既有 1.03MB vendor chunk 告警 |
+| 真实浏览器视觉与交互自检（390×844 & 1280×800，覆盖 `chat`/`login`/`profile`/`budget`/`diagnosis`/`bills`/`home`/`entry`/`entry-ai`/`entry-import`/`report`/`admin/models`/`admin/params`/`admin/tools`） | 2026-12-09 | AI | 通过；0 控制台报错、0 横向溢出；验证 `chat` 无底栏重叠且自动滚底、`budget` 圆环居中偏差 `0px`、`diagnosis` 立即诊断与历史抽屉、`bills` 账本汇总联动、`login` `admin` 跳转后台；**待用户最终验收** |

@@ -32,42 +32,41 @@ const confidence = computed(() => 0.94)
       <template v-if="mode === 'text'">
         <div class="field">
           <label>说说这笔记了啥</label>
-          <div
-            class="input"
-            style="height: 96px; align-items: flex-start; padding-top: 13px; line-height: 1.65; background: #fff"
-          >
-            <textarea
-              v-model="text"
-              style="border: 0; background: transparent; font-size: 13px; line-height: 1.65; width: 100%; height: 100%; outline: none; resize: none"
-            />
-          </div>
+          <el-input v-model="text" type="textarea" :rows="3" placeholder="例如：午饭点外卖花了 35" resize="none" />
           <div class="hstack" style="gap: 6px; margin-top: 8px">
-            <span class="src-tag ai">qwen-plus</span>
-            <span class="tiny">按回车发送 · 支持一天内多笔</span>
+            <span class="src-tag ai">智能识别</span>
+            <span class="tiny">支持一句话记录多笔消费，入账前可修改</span>
           </div>
         </div>
 
         <div class="hstack" style="gap: 8px">
-          <div class="btn grow" @click="mode = 'shot'"><UiIcon name="camera" :size="17" />改用截图</div>
-          <div class="btn btn-primary grow" @click="recognized = true">
-            <UiIcon name="sparkles" :size="17" />帮我还原
-          </div>
+          <el-button size="large" class="grow" style="margin: 0" @click="mode = 'shot'">
+            <UiIcon name="camera" :size="17" />
+            <span>改用截图</span>
+          </el-button>
+          <el-button type="primary" size="large" class="grow" style="margin: 0" :disabled="!text.trim()" @click="recognized = true">
+            <UiIcon name="sparkles" :size="17" />
+            <span>帮我还原</span>
+          </el-button>
         </div>
       </template>
 
       <div v-if="mode === 'shot'">
         <div class="section-title" style="margin-top: 0">
           <h2>截图记账</h2>
-          <span class="more">qwen-vl-max · 长边压至 1536px</span>
+          <span class="more">自动识别小票与账单</span>
         </div>
         <div class="dropzone">
           <div class="ic"><UiIcon name="image" :size="22" /></div>
           <h4>上传小票 / 账单截图</h4>
-          <p>支持 JPG / PNG · 单张 ≤ 8MB · 非票据返回空结果</p>
-          <div class="btn btn-sm btn-ghost" style="margin-top: 12px"><UiIcon name="upload" :size="14" />选择图片</div>
+          <p>支持 JPG / PNG · 单张 ≤ 8MB · 自动识别金额与商户</p>
+          <el-button size="small" style="margin-top: 12px">
+            <UiIcon name="upload" :size="14" />
+            <span>选择图片</span>
+          </el-button>
         </div>
         <div class="tiny" style="margin-top: 10px; line-height: 1.7">
-          多模态请求会自动降级为 json_object 输出，解析层用 Pydantic 二次校验，失败自动重试一次。
+          上传后系统会自动提取金额、时间与商户，如上传非账单图片会给出提示，入账前可逐项核对修改。
         </div>
       </div>
 
@@ -84,9 +83,9 @@ const confidence = computed(() => 0.94)
             </span>
             <div class="grow">
               <div style="font-size: 13px; font-weight: 650">餐饮 · 正餐</div>
-              <div class="tiny" style="margin-top: 2px">LLM 提取 → 白名单匹配成功</div>
+              <div class="tiny" style="margin-top: 2px">已自动识别分类，可点击修改</div>
             </div>
-            <span class="chip income">置信 {{ confidence.toFixed(2) }}</span>
+            <span class="chip income">可信度 {{ Math.round(confidence * 100) }}%</span>
           </div>
 
           <div class="divider" />
@@ -112,9 +111,9 @@ const confidence = computed(() => 0.94)
             <span class="edit"><UiIcon name="edit" :size="11" />改</span>
           </div>
           <div class="field-row">
-            <span class="k">分类来源</span>
+            <span class="k">归类依据</span>
             <span class="v" style="font-weight: 400">
-              <span class="chip blue">L1 规则 · 商户命中</span>
+              <span class="chip blue">按常用商户自动归类</span>
             </span>
           </div>
         </div>
@@ -129,13 +128,14 @@ const confidence = computed(() => 0.94)
         </div>
 
         <div class="hstack" style="gap: 10px; margin-top: 18px">
-          <div class="btn grow" @click="router.push('/home')">放弃</div>
-          <div class="btn btn-primary grow" style="flex: 2" @click="router.push('/bills')">
-            <UiIcon name="check" :size="17" />确认入账
-          </div>
+          <el-button size="large" class="grow" style="margin: 0" @click="router.push('/home')">放弃</el-button>
+          <el-button type="primary" size="large" class="grow" style="flex: 2; margin: 0" @click="router.push('/bills')">
+            <UiIcon name="check" :size="17" />
+            <span>确认入账</span>
+          </el-button>
         </div>
         <div class="tiny" style="text-align: center; margin-top: 10px">
-          入账后打 <span class="src-tag ai">AI</span> 溯源标记
+          入账后将标记为 <span class="src-tag ai">AI</span> 记账，方便后续筛选
         </div>
       </div>
     </div>

@@ -44,7 +44,7 @@ function onDrop(e: DragEvent) {
   <div>
     <div class="appbar">
       <router-link class="icon-btn" to="/home" aria-label="关闭"><UiIcon name="close" :size="17" /></router-link>
-      <div class="title">批量导入<small>Excel / CSV · openpyxl + xlrd</small></div>
+      <div class="title">批量导入<small>支持 Excel / CSV 账单文件</small></div>
     </div>
 
     <div class="page">
@@ -129,10 +129,14 @@ function onDrop(e: DragEvent) {
       </div>
 
       <div class="hstack" style="gap: 10px; margin-top: 18px">
-        <div class="btn grow"><UiIcon name="download" :size="16" />下载模板</div>
-        <div class="btn btn-primary grow" style="flex: 2" @click="router.push('/bills')">
-          <UiIcon name="upload" :size="16" />导入 {{ stat.ok }} 条
-        </div>
+        <el-button size="large" class="grow" style="margin: 0">
+          <UiIcon name="download" :size="16" />
+          <span>下载模板</span>
+        </el-button>
+        <el-button type="primary" size="large" class="grow" style="flex: 2; margin: 0" @click="router.push('/bills')">
+          <UiIcon name="upload" :size="16" />
+          <span>导入 {{ stat.ok }} 条</span>
+        </el-button>
       </div>
     </div>
   </div>

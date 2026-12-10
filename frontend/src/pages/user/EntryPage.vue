@@ -49,8 +49,8 @@ function save() {
 
     <div class="page">
       <div class="type-toggle">
-        <button :class="{ on: direction === 'expense', exp: direction === 'expense' }" @click="direction = 'expense'">支出</button>
-        <button :class="{ on: direction === 'income', inc: direction === 'income' }" @click="direction = 'income'">收入</button>
+        <button type="button" :class="{ on: direction === 'expense', exp: direction === 'expense' }" :aria-pressed="direction === 'expense'" @click="direction = 'expense'">支出</button>
+        <button type="button" :class="{ on: direction === 'income', inc: direction === 'income' }" :aria-pressed="direction === 'income'" @click="direction = 'income'">收入</button>
       </div>
 
       <div class="input big-amount" style="background: #fff; margin-bottom: 18px">
@@ -70,12 +70,14 @@ function save() {
           <button
             v-for="c in topCategories"
             :key="c.id"
+            type="button"
             :class="{ on: categoryId === c.id }"
+            :aria-pressed="categoryId === c.id"
             @click="categoryId = c.id"
           >
             <span class="icon-bubble" :class="BUBBLE[c.name]"><UiIcon :name="c.icon" :size="19" /></span>{{ c.name }}
           </button>
-          <button>
+          <button type="button">
             <span class="icon-bubble"><UiIcon name="more" :size="19" /></span>更多
           </button>
         </div>
@@ -83,35 +85,30 @@ function save() {
 
       <div class="field" style="margin-top: 16px">
         <label>商户</label>
-        <div class="input">
-          <UiIcon name="store" :size="17" style="color: var(--ink-400)" />
-          <input v-model="merchant" style="border: 0; background: transparent; font-size: 14px; outline: none; width: 100%" />
-          <span class="trail"><UiIcon name="chevronRight" :size="14" /></span>
-        </div>
+        <el-input v-model="merchant" size="large" placeholder="输入或选择商户" clearable>
+          <template #prefix>
+            <UiIcon name="store" :size="17" />
+          </template>
+        </el-input>
         <div class="hstack" style="gap: 6px; margin-top: 8px">
           <span class="src-tag manual">最近使用</span>
-          <span class="chip outline">田老师红烧肉</span>
-          <span class="chip outline">星巴克</span>
+          <button type="button" class="chip outline" style="cursor: pointer" @click="merchant = '田老师红烧肉'">田老师红烧肉</button>
+          <button type="button" class="chip outline" style="cursor: pointer" @click="merchant = '星巴克'">星巴克</button>
         </div>
       </div>
 
       <div class="field">
         <label>时间</label>
-        <div class="input">
-          <UiIcon name="calendar" :size="17" style="color: var(--ink-400)" />
-          <input v-model="occurredAt" class="num" style="border: 0; background: transparent; font-size: 14px; outline: none; width: 100%" />
-          <span class="trail"><UiIcon name="chevronRight" :size="14" /></span>
-        </div>
+        <el-input v-model="occurredAt" size="large" class="num" placeholder="YYYY-MM-DD HH:mm">
+          <template #prefix>
+            <UiIcon name="calendar" :size="17" />
+          </template>
+        </el-input>
       </div>
 
       <div class="field">
         <label>备注</label>
-        <div class="input" style="height: 70px; align-items: flex-start; padding-top: 13px">
-          <textarea
-            v-model="note"
-            style="border: 0; background: transparent; font-size: 13px; line-height: 1.6; width: 100%; height: 100%; outline: none; resize: none"
-          />
-        </div>
+        <el-input v-model="note" type="textarea" :rows="3" placeholder="添加备注…" resize="none" />
       </div>
 
       <div class="field">
@@ -125,15 +122,23 @@ function save() {
             </div>
           </div>
           <span class="grow" />
-          <span class="switch" :class="{ on: inBudget }" @click="inBudget = !inBudget" />
+          <el-switch v-model="inBudget" aria-label="计入预算" />
         </div>
       </div>
 
       <div class="hstack" style="gap: 10px; margin-top: 22px">
-        <div class="btn grow">存草稿</div>
-        <div class="btn btn-primary grow" style="flex: 2" @click="save">
-          <UiIcon name="check" :size="17" />确认记账 {{ sign }}{{ yuan(amountCent) }}
-        </div>
+        <el-button size="large" class="grow" style="margin: 0">存草稿</el-button>
+        <el-button
+          type="primary"
+          size="large"
+          class="grow"
+          style="flex: 2; margin: 0"
+          :disabled="amountCent <= 0"
+          @click="save"
+        >
+          <UiIcon name="check" :size="17" />
+          <span>确认记账 {{ sign }}{{ yuan(amountCent) }}</span>
+        </el-button>
       </div>
 
       <div class="tiny" style="text-align: center; margin-top: 14px">

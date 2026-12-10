@@ -14,6 +14,26 @@ const filtered = computed(() =>
   activeBook.value === null ? transactions : transactions.filter((t) => t.bookId === activeBook.value)
 )
 
+const activeBookName = computed(() => {
+  if (activeBook.value === null) return '全部账本'
+  return books.find((b) => b.id === activeBook.value)?.name ?? '当前账本'
+})
+
+const summary = computed(() => {
+  if (activeBook.value === null) return monthSummary
+  const list = filtered.value
+  const income = list.filter((i) => i.direction === 'income').reduce((s, i) => s + i.amount, 0)
+  const expense = list.filter((i) => i.direction === 'expense').reduce((s, i) => s + i.amount, 0)
+  const days = new Set(list.map((i) => i.occurredAt.slice(0, 10))).size
+  return {
+    income,
+    expense,
+    balance: income - expense,
+    txCount: list.length,
+    dailyAvg: days > 0 ? Math.round(expense / days) : 0
+  }
+})
+
 const WEEK = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
 
 interface DayGroup {
@@ -66,8 +86,8 @@ const bookMeta: Record<number, { sub: string; chip?: { text: string; cls: string
   <div>
     <div class="appbar">
       <div class="title">账本<small>{{ books.length }} 个账本 · 共 1,284 笔</small></div>
+      <router-link class="icon-btn" to="/budget" aria-label="月度预算"><UiIcon name="target" :size="17" /></router-link>
       <router-link class="icon-btn" to="/entry-import" aria-label="导入"><UiIcon name="upload" :size="17" /></router-link>
-      <div class="icon-btn" aria-label="筛选"><UiIcon name="filter" :size="17" /></div>
     </div>
 
     <div class="page">
@@ -91,19 +111,21 @@ const bookMeta: Record<number, { sub: string; chip?: { text: string; cls: string
             <UiIcon name="calendar" :size="17" />
           </span>
           <div class="grow">
-            <div style="font-size: 13px; font-weight: 600">2026 年 10 月</div>
+            <div style="font-size: 13px; font-weight: 600">2026 年 10 月 · {{ activeBookName }}</div>
             <div class="tiny" style="margin-top: 2px">
-              {{ monthSummary.txCount }} 笔 · 日均 {{ yuan(monthSummary.dailyAvg, false).replace('.00', '') }}
+              {{ summary.txCount }} 笔 · 日均 {{ yuan(summary.dailyAvg, false).replace('.00', '') }}
             </div>
           </div>
-          <span class="chip">原路收支 {{ yuan(monthSummary.balance, false).replace('.00', '') }}</span>
+          <span class="chip">结余 {{ yuan(summary.balance, false).replace('.00', '') }}</span>
         </div>
         <div class="divider" />
-        <div class="hstack" style="gap: 20px; font-size: 11.5px; color: var(--ink-400)">
-          <span>收入 <b class="num" style="color: var(--income)">{{ yuan(monthSummary.income, false).replace('.00', '') }}</b></span>
-          <span>支出 <b class="num">{{ yuan(monthSummary.expense, false).replace('.00', '') }}</b></span>
+        <div class="hstack" style="gap: 16px; font-size: 11.5px; color: var(--ink-400)">
+          <span>收入 <b class="num" style="color: var(--income)">{{ yuan(summary.income, false).replace('.00', '') }}</b></span>
+          <span>支出 <b class="num">{{ yuan(summary.expense, false).replace('.00', '') }}</b></span>
           <span class="grow" />
-          <span class="chip outline" style="font-size: 10px">口径：不含转账</span>
+          <router-link class="chip brand" to="/budget" style="font-size: 10.5px">
+            月度预算 <UiIcon name="chevronRight" :size="11" />
+          </router-link>
         </div>
       </div>
 
@@ -167,7 +189,10 @@ const bookMeta: Record<number, { sub: string; chip?: { text: string; cls: string
         </div>
       </div>
 
-      <div class="btn btn-block btn-ghost" style="margin-top: 14px"><UiIcon name="plus" :size="16" />新建账本</div>
+      <el-button size="large" class="w-full" style="margin-top: 14px">
+        <UiIcon name="plus" :size="16" />
+        <span>新建账本</span>
+      </el-button>
     </div>
   </div>
 </template>

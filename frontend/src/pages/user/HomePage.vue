@@ -32,7 +32,7 @@ const donutStyle = computed(() => {
         <router-link class="dot-btn" to="/chat" aria-label="财务问答">
           <UiIcon name="sparkles" :size="17" />
         </router-link>
-        <router-link class="dot-btn" to="/profile" aria-label="消息">
+        <router-link class="dot-btn" to="/budget" aria-label="预算预警">
           <UiIcon name="bell" :size="17" /><b />
         </router-link>
       </div>
@@ -100,7 +100,7 @@ const donutStyle = computed(() => {
           </span>
           <div class="grow">
             <div style="font-size: 12.5px; font-weight: 600">周末外卖支出环比上升 34%</div>
-            <div class="tiny" style="margin-top: 2px">10 月 18 日 自动诊断 · 调用 4 个工具</div>
+            <div class="tiny" style="margin-top: 2px">10 月 18 日 消费洞察 · 基于近期账单分析</div>
           </div>
         </div>
         <p style="margin: 0; font-size: 12px; line-height: 1.7; color: var(--ink-500)">
@@ -108,8 +108,8 @@ const donutStyle = computed(() => {
           <b style="color: var(--ink-900)">¥112</b>。
         </p>
         <div class="hstack" style="margin-top: 12px; gap: 8px">
-          <span class="chip purple"><UiIcon name="robot" :size="11" /> ReAct · 4 步</span>
-          <span class="chip">记忆命中 2 条</span>
+          <span class="chip purple"><UiIcon name="sparkles" :size="11" /> 智能洞察</span>
+          <span class="chip">已参考个人偏好</span>
           <span class="grow" />
           <router-link class="btn btn-sm btn-ghost" to="/diagnosis">详情</router-link>
         </div>
