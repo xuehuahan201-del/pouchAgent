@@ -66,4 +66,4 @@ src/
 
 - 登录页为演示表单（`demo / demo1234` 进 `/home`，`admin / admin1234` 进 `/admin/dashboard`），**尚无真实 JWT token 与路由守卫**（`/admin` 已预留 `meta.requiresAdmin`，待 W1 接入）。
 - `vite build` 入口 JS 为 **113.10 kB**（gzip 43.74 kB），用户端 0 字节 `element-plus` / `echarts` 泄漏、管理端 0 字节 `vant` 泄漏；仅管理端 `AiLogsPage` 懒加载 ECharts 时产生单个 542 kB 体积告警（非错误）。
-- 自检级别：`vue-tsc -b` 通过（0 错误） / `vite build` 通过（1.37s） / 真实浏览器（390×844 & 1280×800）双壳交互与视觉自检通过（0 控制台报错、0 横向溢出、0 重叠）。**待用户最终验收。**
+- 自检级别：**用户验收通过**（`vue-tsc -b` 0 错误 / `vite build` 1.37s / 真实浏览器 390×844 & 1280×800 双壳自检 0 控制台报错、0 横向溢出、0 重叠，已于 2026-12-10 合入 `main`）。

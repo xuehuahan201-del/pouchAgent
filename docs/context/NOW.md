@@ -58,7 +58,7 @@
     - `npm run build`（`vue-tsc -b && vite build`）：0 错误，1.37s 通过；入口 JS 从 ~1.04 MB（gzip 338 kB）降至 **113.10 kB**（gzip **43.74 kB**），仅管理端 `AiLogsPage` 因 ECharts 懒加载占 542.04 kB（gzip 183.89 kB）
     - 产物依赖图实测：用户端全部 25 个 JS chunk 合计 301 kB，含 `element-plus` = **0**、含 `echarts` = **0**；管理端 25 个 JS chunk 含 `vant` = **0**
     - 真实浏览器（390×844 & 1280×800）全量核验：全检路由 0 控制台报错、0 横向溢出；验证数字键盘删除/输入/「完成」收起、滚轮时间选择器、左滑单元格、底部 ActionSheet、底部报告弹层、`van-circle` 居中偏差 `0px` 及管理端 Element-Plus 暖色主题与 ECharts 正常渲染
-    - 校验级别：**构建通过 + 浏览器交互与视觉自检通过**；位于 `feat/frontend-vant4-split-shell` 分支，待用户视觉验收与合入 `main`
+    - 校验级别：**用户验收通过**（构建通过 + 浏览器交互与视觉自检通过）；2026-12-10 已将 `feat/frontend-vant4-split-shell` 合入 `main`
 
 ## 进行中
 
@@ -70,10 +70,9 @@
 
 ## 下一步（按顺序）
 
-1. **前端 Vant 4 双壳验收与合入**：请用户在 http://127.0.0.1:5174/ 验收 2026-12-10 用户端 Vant 4 迁移与双壳拆包改动，确认后将 `feat/frontend-vant4-split-shell` 合入 `main`
-2. **W1 后端脚手架与契约冻结**：确认 Python 3.12（`uv` 独立虚拟环境）后，按 [MAP.md](MAP.md) 规划态搭建后端骨架并连接本机 MySQL 8.0（自动化测试走内存 SQLite）；先冻结前后端 OpenAPI 契约，再建 `frontend/src/api/` 与 `src/stores/`，把 mock 替换为真实 Axios 调用并补齐 JWT 路由守卫（消费 `/admin` 预留的 `meta.requiresAdmin`，对应 [RISKS.md](RISKS.md) R7/R8）
-3. **W2 首日 P1 实测**：DashScope 流式工具调用（[RISKS.md](RISKS.md) R1，当前为待核实项）
-4. 清理 [RISKS.md](RISKS.md) 中其余「待核实」条目（百炼可用型号清单等；本机 MySQL 8.0.18 已核验）
+1. **W1 后端脚手架与契约冻结**：确认 Python 3.12（`uv` 独立虚拟环境）后，按 [MAP.md](MAP.md) 规划态搭建后端骨架并连接本机 MySQL 8.0（自动化测试走内存 SQLite）；先冻结前后端 OpenAPI 契约，再建 `frontend/src/api/` 与 `src/stores/`，把 mock 替换为真实 Axios 调用并补齐 JWT 路由守卫（消费 `/admin` 预留的 `meta.requiresAdmin`，对应 [RISKS.md](RISKS.md) R7/R8）
+2. **W2 首日 P1 实测**：DashScope 流式工具调用（[RISKS.md](RISKS.md) R1，当前为待核实项）
+3. 清理 [RISKS.md](RISKS.md) 中其余「待核实」条目（百炼可用型号清单等；本机 MySQL 8.0.18 已核验）
 
 ## 证据入口
 
