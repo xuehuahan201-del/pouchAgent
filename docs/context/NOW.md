@@ -1,6 +1,6 @@
 # NOW — 当前状态与接续入口
 
-> 更新：2026-12-09 ｜ 权威状态来源（其他文件只放摘要+链接，按 [AGENTS.md](../../AGENTS.md) 写入规则）
+> 更新：2026-12-10 ｜ 权威状态来源（其他文件只放摘要+链接，按 [AGENTS.md](../../AGENTS.md) 写入规则）
 
 ## 当前目标
 
@@ -45,7 +45,7 @@
   - **实测证据（2026-12-09）**：
     - `npm run build`（`vue-tsc -b && vite build`）：0 错误，827ms 通过（仅既有 1.03MB vendor chunk 告警）
     - 真实浏览器（390×844 & 1280×800）多轮视觉与交互自检通过：全检路由 0 控制台报错、0 横向溢出、0 元素重叠（详见 [RUNBOOK.md](RUNBOOK.md) 第 6 节）
-    - 校验级别：**构建通过 + 浏览器交互与视觉自检通过**；已推送至 `feat/frontend-routing-a11y-fixes` 分支，待用户最终视觉验收与合入 `main`
+    - 校验级别：**用户验收通过**（构建通过 + 浏览器交互与视觉自检通过）；2026-12-10 已将 `feat/frontend-routing-a11y-fixes` 合入 `main`
 
 ## 进行中
 
@@ -57,11 +57,10 @@
 
 ## 下一步（按顺序）
 
-1. **前端视觉验收与合入**：请用户浏览 http://127.0.0.1:5174/ 确认 2026-12-09 本轮视觉、组件库化与业务流程改动，确认后可将 `feat/frontend-routing-a11y-fixes` 合入 `main`；后续若需继续打磨前端，可优先处理工程配置（`vite.config.ts` `@` 别名、`/api` 代理、拆包）与清理未使用的 `@element-plus/icons-vue`
-2. **W1 后端脚手架与契约冻结**：目录结构按 [MAP.md](MAP.md) 规划态执行（先锁定 Python 3.12 环境）；先冻结前后端 OpenAPI 契约，再建 `frontend/src/api/` 与 `src/stores/`，把 mock 替换为真实 Axios 调用并补齐 JWT 路由守卫（消费 `/admin` 预留的 `meta.requiresAdmin`，对应 [RISKS.md](RISKS.md) R7/R8）
-3. **W1 工程债评估**：结合 D12（已全站采用 Element-Plus 组件），W1 前重新确认是否仍引入 Vant 4 或改为 Element-Plus 按需引入（`unplugin-vue-components`）解决 ~1MB vendor chunk 体积问题（原 D1/D11 延后项）
-4. **W2 首日 P1 实测**：DashScope 流式工具调用（[RISKS.md](RISKS.md) R1，当前为待核实项）
-5. 清理 [RISKS.md](RISKS.md) 中其余「待核实」条目（MySQL 实际版本、百炼可用型号清单）
+1. **W1 后端脚手架与契约冻结**：目录结构按 [MAP.md](MAP.md) 规划态执行（先锁定 Python 3.12 环境）；先冻结前后端 OpenAPI 契约，再建 `frontend/src/api/` 与 `src/stores/`，把 mock 替换为真实 Axios 调用并补齐 JWT 路由守卫（消费 `/admin` 预留的 `meta.requiresAdmin`，对应 [RISKS.md](RISKS.md) R7/R8）
+2. **W1 工程债评估**：结合 D12（已全站采用 Element-Plus 组件），W1 前重新确认是否仍引入 Vant 4 或改为 Element-Plus 按需引入（`unplugin-vue-components`）解决 ~1MB vendor chunk 体积问题（原 D1/D11 延后项）；同步可按需处理前端工程配置（`vite.config.ts` `@` 别名、`/api` 代理、拆包）与清理未使用的 `@element-plus/icons-vue`
+3. **W2 首日 P1 实测**：DashScope 流式工具调用（[RISKS.md](RISKS.md) R1，当前为待核实项）
+4. 清理 [RISKS.md](RISKS.md) 中其余「待核实」条目（MySQL 实际版本、百炼可用型号清单）
 
 ## 证据入口
 
