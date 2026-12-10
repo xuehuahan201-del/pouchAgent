@@ -137,19 +137,18 @@ onBeforeUnmount(() => {
           <button v-for="s in SUGG" :key="s" type="button" class="s" @click="send(s)">{{ s }}</button>
         </div>
         <div class="hstack" style="gap: 8px">
-          <el-input
+          <van-field
             v-model="input"
-            size="large"
             placeholder="问问你的账本…"
             clearable
-            class="chat-input"
+            class="v-field-box chat-input"
             @keyup.enter="send()"
           >
-            <template #prefix>
+            <template #left-icon>
               <UiIcon name="sparkles" :size="17" style="color: var(--brand)" />
             </template>
-          </el-input>
-          <el-button
+          </van-field>
+          <van-button
             type="primary"
             class="chat-send-btn"
             :disabled="!input.trim()"
@@ -157,7 +156,7 @@ onBeforeUnmount(() => {
             @click="send()"
           >
             <UiIcon name="arrowUp" :size="19" />
-          </el-button>
+          </van-button>
         </div>
       </div>
     </div>
@@ -175,12 +174,11 @@ onBeforeUnmount(() => {
 .chat-input {
   flex: 1;
   min-width: 0;
-}
-.chat-input :deep(.el-input__wrapper) {
+  padding: 9px 12px !important;
   min-height: 42px;
-  background: #fff;
+  background: #fff !important;
   box-shadow: var(--shadow-card);
-  border-radius: 15px;
+  border-radius: 15px !important;
 }
 .chat-send-btn {
   width: 42px;

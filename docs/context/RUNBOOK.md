@@ -39,7 +39,7 @@ npm run build            # vue-tsc -b && vite build，产物在 frontend/dist
 npm run preview          # 本地预览构建产物
 ```
 
-> 已知告警：`vite build` 会输出「部分 chunk > 500 kB」——Element-Plus 全量注册 + ECharts 造成（vendor 约 1.04MB / gzip 338kB），**属告警非错误**。后续可改 EP 按需引入或手动分包。
+> 构建拆包说明（2026-12-10 更新）：已按 D1 落地用户端 Vant 4 + 管理端 Element-Plus 按需自动引入与路由级拆包，入口 JS 仅 **113.10 kB**（gzip 43.74 kB），用户端与管理端零交叉依赖；仅管理端 `AiLogsPage` 懒加载 ECharts 时会有单个 542 kB chunk 体积告警（**属告警非错误**）。
 
 ## 3.5 原型预览（静态，已在本机实际运行）
 
@@ -79,4 +79,6 @@ Docker Compose 方案规划于 W6。部署目标环境待核实（RISKS V6）。
 | Vue 版 23 条路由逐页 DOM 自检 | 2026-12-06 | AI | 通过；用户端 `frame-scroll` / 管理端 `admin-body` / `documentElement` 横向溢出均为 0，运行期报错 0，标题与导航高亮随路由正确切换，单视图挂载 |
 | 关键交互抽查（分类树切换、规则测试运行、聊天建议发送+流式回复、建议采纳开关、参数开关、EP 下拉/数字框尺寸） | 2026-12-06 | AI | 通过；**未做像素级视觉比对，用户验收未进行** |
 | `npm --prefix frontend run build`（`vue-tsc -b && vite build`） | 2026-12-09 | AI | 通过；0 错误，827ms，`UserShell`（1.50 kB）与 `AdminShell`（3.22 kB）独立拆包，仅既有 1.03MB vendor chunk 告警 |
-| 真实浏览器视觉与交互自检（390×844 & 1280×800，覆盖 `chat`/`login`/`profile`/`budget`/`diagnosis`/`bills`/`home`/`entry`/`entry-ai`/`entry-import`/`report`/`admin/models`/`admin/params`/`admin/tools`） | 2026-12-09 | AI | 通过；0 控制台报错、0 横向溢出；验证 `chat` 无底栏重叠且自动滚底、`budget` 圆环居中偏差 `0px`、`diagnosis` 立即诊断与历史抽屉、`bills` 账本汇总联动、`login` `admin` 跳转后台；**待用户最终验收** |
+| 真实浏览器视觉与交互自检（390×844 & 1280×800，覆盖 `chat`/`login`/`profile`/`budget`/`diagnosis`/`bills`/`home`/`entry`/`entry-ai`/`entry-import`/`report`/`admin/models`/`admin/params`/`admin/tools`） | 2026-12-09 | AI | 通过；0 控制台报错、0 横向溢出；验证 `chat` 无底栏重叠且自动滚底、`budget` 圆环居中偏差 `0px`、`diagnosis` 立即诊断与历史抽屉、`bills` 账本汇总联动、`login` `admin` 跳转后台；**已于 2026-12-10 用户验收并合入 main** |
+| D1 双壳重构构建与产物依赖图检验（`npm run build` + `check_chunks.mjs`） | 2026-12-10 | AI | 通过；`vue-tsc -b && vite build` 0 错误（1.37s），入口 JS 降至 113.10 kB（gzip 43.74 kB）；实测用户端 25 chunk 含 EP/ECharts = 0，管理端 25 chunk 含 Vant = 0 |
+| 真实浏览器 Vant 4 移动端与管理端双壳核验（390×844 全 11 页 & 1280×800 核心 5 页） | 2026-12-10 | AI | 通过；0 控制台报错、0 横向溢出；验证 `entry` 数字键盘（接入 `@vant/touch-emulator` 后删除/输入/「完成」收起均通过）与滚轮时间选择器、`bills` 左滑单元格与新建账本弹层、`budget` `van-circle` 居中偏差 `0px`、`diagnosis` 底部 ActionSheet 与报告抽屉、`admin/*` EP 暖色主题与 ECharts；**待用户验收** |

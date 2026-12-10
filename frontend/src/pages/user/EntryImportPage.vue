@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { showToast } from 'vant'
+import 'vant/es/toast/style'
 import UiIcon from '../../components/ui/UiIcon'
 import { yuan } from '../../utils/format'
 
@@ -37,6 +39,10 @@ function onDrop(e: DragEvent) {
   dropActive.value = false
   const f = e.dataTransfer?.files?.[0]
   if (f) fileName.value = f.name
+}
+
+function downloadTemplate() {
+  showToast('演示模板已准备，待 W2 接入下载接口')
 }
 </script>
 
@@ -129,14 +135,14 @@ function onDrop(e: DragEvent) {
       </div>
 
       <div class="hstack" style="gap: 10px; margin-top: 18px">
-        <el-button size="large" class="grow" style="margin: 0">
+        <van-button size="large" class="grow" @click="downloadTemplate">
           <UiIcon name="download" :size="16" />
           <span>下载模板</span>
-        </el-button>
-        <el-button type="primary" size="large" class="grow" style="flex: 2; margin: 0" @click="router.push('/bills')">
+        </van-button>
+        <van-button type="primary" size="large" class="grow" style="flex: 2" @click="router.push('/bills')">
           <UiIcon name="upload" :size="16" />
           <span>导入 {{ stat.ok }} 条</span>
-        </el-button>
+        </van-button>
       </div>
     </div>
   </div>

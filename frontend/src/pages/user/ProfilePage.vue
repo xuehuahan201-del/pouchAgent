@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { showToast } from 'vant'
+import 'vant/es/toast/style'
 import UiIcon from '../../components/ui/UiIcon'
 import { yuan } from '../../utils/format'
 import { preferences, savingsGoal } from '../../mock'
@@ -26,6 +28,7 @@ function addPreference() {
   })
   newPrefText.value = ''
   addDialogVisible.value = false
+  showToast('已新增个人偏好')
 }
 </script>
 
@@ -71,28 +74,45 @@ function addPreference() {
           >
             <UiIcon name="sparkles" :size="14" style="color: var(--purple)" />
             <div class="grow" style="font-size: 12px; line-height: 1.55">{{ p.text }}</div>
-            <el-switch v-model="p.enabled" size="small" :aria-label="`切换偏好：${p.text}`" />
+            <van-switch v-model="p.enabled" size="20px" :aria-label="`切换偏好：${p.text}`" />
           </div>
         </div>
-        <el-button class="w-full" style="margin-top: 12px" @click="addDialogVisible = true">
+        <van-button block style="margin-top: 12px" @click="addDialogVisible = true">
           <UiIcon name="plus" :size="14" />
           <span>新增偏好</span>
-        </el-button>
+        </van-button>
       </div>
 
-      <el-dialog v-model="addDialogVisible" title="新增个人偏好" width="340px" align-center append-to-body>
-        <el-input
-          v-model="newPrefText"
-          type="textarea"
-          :rows="3"
-          placeholder="例如：工作日尽量不点 40 元以上外卖"
-          resize="none"
-        />
-        <template #footer>
-          <el-button @click="addDialogVisible = false">取消</el-button>
-          <el-button type="primary" :disabled="!newPrefText.trim()" @click="addPreference">添加</el-button>
-        </template>
-      </el-dialog>
+      <van-popup v-model:show="addDialogVisible" position="bottom" round closeable teleport="body">
+        <div class="v-sheet-body">
+          <div class="v-sheet-handle" />
+          <div class="v-sheet-head">
+            <h3>新增个人偏好</h3>
+          </div>
+          <div class="field" style="margin-bottom: 16px">
+            <label>偏好描述</label>
+            <van-field
+              v-model="newPrefText"
+              class="v-field-box is-textarea"
+              type="textarea"
+              rows="3"
+              autosize
+              placeholder="例如：工作日尽量不点 40 元以上外卖"
+            />
+          </div>
+          <div class="hstack" style="gap: 10px">
+            <van-button size="large" class="grow" @click="addDialogVisible = false">取消</van-button>
+            <van-button
+              type="primary"
+              size="large"
+              class="grow"
+              style="flex: 2"
+              :disabled="!newPrefText.trim()"
+              @click="addPreference"
+            >添加偏好</van-button>
+          </div>
+        </div>
+      </van-popup>
 
       <div class="section-title">
         <h2>目标与预算</h2>
@@ -115,7 +135,13 @@ function addPreference() {
           </div>
           <span class="chip brand">{{ Math.round(goalRatio * 100) }}%</span>
         </div>
-        <el-progress :percentage="Math.round(goalRatio * 100)" :show-text="false" :stroke-width="7" />
+        <van-progress
+          :percentage="Math.round(goalRatio * 100)"
+          :show-pivot="false"
+          :stroke-width="7"
+          color="#F29A38"
+          track-color="#F2F4F7"
+        />
       </div>
 
       <div class="section-title">
@@ -149,17 +175,17 @@ function addPreference() {
         </div>
       </div>
 
-      <el-button
+      <van-button
         type="danger"
         plain
         size="large"
-        class="w-full"
+        block
         style="margin-top: 14px"
         @click="router.push('/login')"
       >
         <UiIcon name="logout" :size="16" />
         <span>退出登录</span>
-      </el-button>
+      </van-button>
     </div>
   </div>
 </template>

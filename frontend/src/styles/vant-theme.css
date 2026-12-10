@@ -1,0 +1,206 @@
+/* ============================================================
+   Vant 4 主题对齐（仅由 UserShell.vue 引入，与管理端 EP 完全隔离）
+   把 Vant CSS 变量映射到设计系统 token（--brand / --ink / --line …）
+   ============================================================ */
+
+:root:root {
+  --van-primary-color: #F29A38;
+  --van-success-color: #0EA37B;
+  --van-danger-color: #F2634A;
+  --van-warning-color: #E8A020;
+
+  --van-text-color: #14181F;
+  --van-text-color-2: #6B7280;
+  --van-text-color-3: #9AA1AC;
+  --van-border-color: #EDEFF3;
+  --van-background: #F5F6F8;
+  --van-background-2: #FFFFFF;
+  --van-background-3: #F7F8FA;
+
+  --van-base-font: var(--font);
+  --van-radius-sm: 8px;
+  --van-radius-md: 12px;
+  --van-radius-lg: 14px;
+  --van-radius-max: 999px;
+
+  --van-button-default-height: 40px;
+  --van-button-large-height: 46px;
+  --van-button-small-height: 30px;
+  --van-button-radius: 12px;
+  --van-button-primary-background: linear-gradient(135deg, #F7AE4C, #EE7A2F);
+  --van-button-primary-border-color: transparent;
+  --van-button-default-border-color: #EDEFF3;
+  --van-button-default-color: #2B313B;
+
+  --van-switch-on-background: #EE7A2F;
+  --van-switch-background: #DDE1E8;
+
+  --van-field-placeholder-text-color: #9AA1AC;
+  --van-field-input-text-color: #14181F;
+  --van-field-label-color: #6B7280;
+  --van-cell-background: #FFFFFF;
+  --van-cell-font-size: 13.5px;
+
+  --van-progress-background: #F2F4F7;
+  --van-progress-color: #F29A38;
+  --van-circle-layer-color: #F2F4F7;
+  --van-circle-color: #F29A38;
+
+  --van-dialog-radius: 20px;
+  --van-dialog-width: min(340px, calc(100vw - 36px));
+  --van-popup-round-radius: 24px;
+  --van-action-sheet-max-height: 75%;
+  --van-action-sheet-item-font-size: 14.5px;
+  --van-action-sheet-cancel-text-color: #6B7280;
+}
+
+/* ---- 按钮 ---- */
+.van-button {
+  font-weight: 550;
+  font-family: var(--font);
+  transition: transform .12s ease, opacity .15s ease, box-shadow .15s ease;
+}
+.van-button__text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.van-button--large {
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.van-button--small {
+  border-radius: 9px;
+  font-size: 12px;
+  padding: 0 11px;
+}
+.van-button--primary:not(.van-button--plain) {
+  background: linear-gradient(135deg, #F7AE4C, #EE7A2F);
+  border-color: transparent;
+  box-shadow: 0 8px 20px rgba(238, 122, 47, .24);
+}
+.van-button--primary.van-button--disabled {
+  box-shadow: none;
+}
+.van-button--danger.van-button--plain {
+  background: #FFF7F5;
+  border-color: #FAD3CB;
+  color: var(--expense);
+}
+
+/* ---- 表单输入框（卡片圆角风） ---- */
+.v-field-box.van-field {
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+.v-field-box.van-field::after {
+  display: none;
+}
+.v-field-box.van-field:focus-within {
+  background: #FFFFFF;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(242, 154, 56, .14);
+}
+.v-field-box .van-field__left-icon {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 9px;
+  color: var(--ink-400);
+}
+.v-field-box .van-field__control {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-900);
+}
+.v-field-box.is-textarea.van-field {
+  background: #FFFFFF;
+  padding: 10px 14px;
+}
+.v-field-box.is-textarea .van-field__control {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.v-field-box.is-clickable {
+  cursor: pointer;
+}
+
+/* ---- 进度条 ---- */
+.van-progress {
+  border-radius: 99px;
+}
+.van-progress__portion {
+  border-radius: 99px;
+}
+
+/* ---- 标签 ---- */
+.van-tag {
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+/* ---- 底部弹层 / ActionSheet / 数字键盘在桌面居中列对齐 ---- */
+.van-popup--bottom,
+.van-number-keyboard {
+  max-width: 520px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .van-popup--bottom,
+  .van-number-keyboard {
+    max-width: 430px;
+  }
+}
+
+/* ---- 移动端底部报告抽屉内部排版 ---- */
+.v-sheet-body {
+  padding: 18px 20px calc(22px + env(safe-area-inset-bottom, 0px));
+  max-height: 76dvh;
+  overflow-y: auto;
+}
+.v-sheet-handle {
+  width: 36px;
+  height: 4px;
+  border-radius: 99px;
+  background: #DDE1E8;
+  margin: 0 auto 14px;
+}
+.v-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.v-sheet-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink-900);
+  flex: 1;
+}
+
+/* ---- 移动端 Picker 确认按钮色调 ---- */
+.van-picker__confirm {
+  color: var(--brand-ink);
+  font-weight: 600;
+}
+.van-picker__cancel {
+  color: var(--ink-400);
+}
+.van-dialog__confirm,
+.van-dialog__confirm:active {
+  color: var(--brand-ink);
+  font-weight: 600;
+}
+
+/* ---- Toast 样式 ---- */
+.van-toast {
+  border-radius: 12px;
+  font-size: 13px;
+}

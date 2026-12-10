@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import '@vant/touch-emulator'
 import UiIcon from '../components/ui/UiIcon'
+import '../styles/vant-theme.css'
 
 const route = useRoute()
 const scrollEl = ref<HTMLElement | null>(null)

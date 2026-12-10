@@ -1,4 +1,4 @@
-# 钱袋子 Agent — 前端（Vue3 + Element-Plus）
+# 钱袋子 Agent — 前端（Vue3 + Vant 4 / Element-Plus 双壳）
 
 高保真原型（`../prototype/`）的 Vue3 工程化实现。**当前仅界面层 + 交互状态，数据全部来自本地 mock，无后端调用。**
 
@@ -29,21 +29,23 @@ npm run preview        # 预览构建产物
 
 ```
 src/
-├── main.ts                  createApp + ElementPlus(zh-cn) + router
+├── main.ts                  createApp + router（不注册任何 UI 库，双壳按路由懒加载隔离）
 ├── App.vue                  根路由出口（<router-view />）
+├── components.d.ts          unplugin-vue-components 自动生成的按需组件类型声明
 ├── router/index.ts          嵌套路由（hash 模式、懒加载双壳）+ 文档标题
 ├── layouts/
-│   ├── UserShell.vue        滚动区（含切页回顶）/ Tab 栏 / 记账 FAB
-│   └── AdminShell.vue       侧栏 / 顶栏 / 内容滚动区（含切页回顶）
-├── pages/user/              11 个用户端页面
-├── pages/admin/             12 个管理端页面
+│   ├── UserShell.vue        用户端壳：Vant 4 主题 + @vant/touch-emulator + 滚动区/Tab/FAB
+│   └── AdminShell.vue       管理端壳：Element-Plus 中文 ConfigProvider + EP 主题 + 侧栏/顶栏
+├── pages/user/              11 个用户端页面（全量 Vant 4 移动端组件）
+├── pages/admin/             12 个管理端页面（Element-Plus 桌面组件 + ECharts）
 ├── components/
 │   ├── ui/UiIcon.ts         SVG 图标组件（字典在 icons.ts）
-│   └── charts/DualAxisChart.vue  ECharts 双轴图（按需引入 echarts/core）
+│   └── charts/DualAxisChart.vue  ECharts 双轴图（按需引入 echarts/core，仅管理端加载）
 ├── styles/
-│   ├── design-system.css    设计 token + 组件 + 手机/管理壳（与原型同源）
-│   ├── element-theme.css    Element-Plus 变量 → 设计 token
-│   └── app.css              响应式舞台 / 路由过渡 / 语义化按钮焦点与禁用态 / EP 定位修正
+│   ├── design-system.css    设计 token + 卡片骨架 + 手机/管理壳（与原型同源）
+│   ├── vant-theme.css       Vant 4 CSS 变量 → 设计 token（仅 UserShell 引入）
+│   ├── element-theme.css    Element-Plus CSS 变量 → 设计 token（仅 AdminShell 引入）
+│   └── app.css              响应式舞台 / 路由过渡 / 语义化按钮焦点与禁用态
 ├── mock/index.ts            演示数据（虚构，非真实业务数据）
 ├── types/index.ts           领域类型
 └── utils/                   cat.ts（分类→气泡/图标/来源标签）、format.ts（金额分→元）
@@ -51,7 +53,8 @@ src/
 
 ## 约定
 
-- **组件库优先（D12）**：输入框、开关、按钮、下拉、弹窗、抽屉、线性/环形进度条等通用控件一律直接调用 **Element-Plus**（图表用 ECharts），统一在 `src/styles/element-theme.css` 维护主题，不再手写自定义交互控件。布局与展示卡片沿用 `design-system.css`。
+- **双壳组件库隔离与组件库优先（D1 / D12）**：通过 `unplugin-vue-components` 按需自动引入：**用户端（`src/pages/user/`）只用 Vant 4**（主题在 `src/styles/vant-theme.css`，`UserShell` 加载 `@vant/touch-emulator` 兼容桌面鼠标预览），**管理端（`src/pages/admin/`）只用 Element-Plus + ECharts**（主题在 `src/styles/element-theme.css`）；两壳路由懒加载零交叉依赖。布局与展示卡片沿用 `design-system.css`。
+- **工程配置**：`vite.config.ts` 已配置 `@` 指向 `src/`、`/api` 代理至 `http://127.0.0.1:8000`。
 - **用户端去技术化（D13）**：`src/pages/user/` 全部使用面向普通用户的自然语言，不暴露模型名、框架名、向量维度、后端库名、工具调用入参或管理端跳转；技术观测仅保留在 `src/pages/admin/`。
 - **二级页无底栏**：`UserShell.vue` 仅在路由声明了 `meta.tab`（且非 `bare`）时渲染底部 `.tabbar`，`chat` / `entry` / `entry-ai` / `entry-import` 等沉浸式二级页不显示底栏，避免与底部操作区重叠。
 - 金额一律以 **分** 存储、展示时用 `utils/format.ts` 转元。
@@ -62,5 +65,5 @@ src/
 ## 已知状态
 
 - 登录页为演示表单（`demo / demo1234` 进 `/home`，`admin / admin1234` 进 `/admin/dashboard`），**尚无真实 JWT token 与路由守卫**（`/admin` 已预留 `meta.requiresAdmin`，待 W1 接入）。
-- `vite build` 会提示 vendor chunk 约 1.03MB（Element-Plus 全量注册造成），属体积告警非错误。
-- 自检级别：`vue-tsc -b` 通过（0 错误） / `vite build` 通过（827ms，`UserShell` 与 `AdminShell` 独立拆包） / 真实浏览器（390×844 & 1280×800）多页视觉与交互自检通过（0 控制台报错、0 横向溢出、0 重叠）。**待用户最终验收。**
+- `vite build` 入口 JS 为 **113.10 kB**（gzip 43.74 kB），用户端 0 字节 `element-plus` / `echarts` 泄漏、管理端 0 字节 `vant` 泄漏；仅管理端 `AiLogsPage` 懒加载 ECharts 时产生单个 542 kB 体积告警（非错误）。
+- 自检级别：`vue-tsc -b` 通过（0 错误） / `vite build` 通过（1.37s） / 真实浏览器（390×844 & 1280×800）双壳交互与视觉自检通过（0 控制台报错、0 横向溢出、0 重叠）。**待用户最终验收。**

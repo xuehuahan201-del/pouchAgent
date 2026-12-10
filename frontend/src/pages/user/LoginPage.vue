@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { showToast } from 'vant'
+import 'vant/es/toast/style'
 import UiIcon from '../../components/ui/UiIcon'
 
 const router = useRouter()
 const mode = ref<'login' | 'register'>('login')
 const form = reactive({ account: 'xuehua_97', password: 'demo1234' })
 const remember = ref(true)
+const showPassword = ref(false)
 const submitted = ref(false)
 
 function submit() {
@@ -25,6 +28,10 @@ function quickDemo() {
   form.password = 'demo1234'
   submit()
 }
+
+function onForgot() {
+  showToast('演示环境可使用 demo / demo1234 登录')
+}
 </script>
 
 <template>
@@ -41,50 +48,54 @@ function quickDemo() {
         <button type="button" :class="{ on: mode === 'register' }" :aria-pressed="mode === 'register'" @click="mode = 'register'">注册</button>
       </div>
 
-      <el-form label-position="top" @submit.prevent="submit">
-        <el-form-item label="账号" class="login-form-item">
-          <el-input
+      <van-form @submit="submit">
+        <div class="field">
+          <label>账号</label>
+          <van-field
             v-model="form.account"
-            size="large"
+            class="v-field-box"
             placeholder="手机号或账号"
             autocomplete="username"
             clearable
           >
-            <template #prefix>
+            <template #left-icon>
               <UiIcon name="user" :size="17" />
             </template>
-          </el-input>
-        </el-form-item>
+          </van-field>
+        </div>
 
-        <el-form-item label="密码" class="login-form-item">
-          <el-input
+        <div class="field">
+          <label>密码</label>
+          <van-field
             v-model="form.password"
-            size="large"
-            type="password"
+            class="v-field-box"
+            :type="showPassword ? 'text' : 'password'"
             placeholder="至少 8 位"
             autocomplete="current-password"
-            show-password
+            :right-icon="showPassword ? 'eye-o' : 'closed-eye'"
+            @click-right-icon="showPassword = !showPassword"
           >
-            <template #prefix>
+            <template #left-icon>
               <UiIcon name="key" :size="17" />
             </template>
-          </el-input>
-        </el-form-item>
+          </van-field>
+        </div>
 
         <div class="hstack" style="margin: 4px 0 20px">
           <div class="hstack" style="gap: 8px; font-size: 12px; color: var(--ink-500)">
-            <el-switch v-model="remember" size="small" aria-label="记住我 7 天" />
+            <van-switch v-model="remember" size="18px" aria-label="记住我 7 天" />
             <span>记住我 7 天</span>
           </div>
           <span class="grow" />
-          <el-button link type="primary" style="font-size: 12px; padding: 0">忘记密码？</el-button>
+          <button type="button" class="forgot-btn" @click="onForgot">忘记密码？</button>
         </div>
 
-        <el-button type="primary" native-type="submit" size="large" class="w-full">
+        <van-button type="primary" native-type="submit" size="large" block>
           <span>{{ mode === 'login' ? '登录' : '注册并登录' }}</span>
           <UiIcon name="arrowRight" :size="17" />
-        </el-button>
-      </el-form>
+        </van-button>
+      </van-form>
+
       <p v-if="submitted && (!form.account.trim() || !form.password)" class="tiny" style="color: var(--expense); margin: 8px 0 0">
         请填写账号与密码（演示可用 demo / demo1234）。
       </p>
@@ -95,10 +106,10 @@ function quickDemo() {
         <span class="divider grow" style="margin: 0" />
       </div>
 
-      <el-button size="large" class="w-full" @click="quickDemo">
+      <van-button size="large" block @click="quickDemo">
         <UiIcon name="shield" :size="16" />
         <span>演示账号快速进入</span>
-      </el-button>
+      </van-button>
 
       <div class="card" style="margin-top: 24px; padding: 14px 16px; background: #FFFBF5; border: 1px solid #F8ECD8">
         <div class="hstack" style="gap: 8px">
@@ -118,14 +129,14 @@ function quickDemo() {
 </template>
 
 <style scoped>
-.login-form-item {
-  margin-bottom: 16px;
-}
-.login-form-item :deep(.el-form-item__label) {
+.forgot-btn {
+  border: 0;
+  background: transparent;
+  color: var(--brand-ink);
   font-size: 12px;
   font-weight: 500;
-  color: var(--ink-500);
-  line-height: 1.4;
-  padding-bottom: 6px;
+  padding: 2px 0;
+  cursor: pointer;
+  font-family: inherit;
 }
 </style>

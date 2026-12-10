@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { showToast } from 'vant'
+import 'vant/es/toast/style'
 import UiIcon from '../../components/ui/UiIcon'
 import { yuan, percent, amount } from '../../utils/format'
 import { budgets, budgetSummary } from '../../mock'
@@ -43,6 +45,8 @@ const rows = computed(() =>
 )
 
 const usedRatio = computed(() => budgetSummary.usedRatio)
+const ringTarget = computed(() => Math.min(100, Math.round(usedRatio.value * 100)))
+const ringRate = ref(ringTarget.value)
 </script>
 
 <template>
@@ -50,7 +54,7 @@ const usedRatio = computed(() => budgetSummary.usedRatio)
     <div class="appbar">
       <router-link class="icon-btn" to="/bills" aria-label="返回"><UiIcon name="chevronLeft" :size="17" /></router-link>
       <div class="title">预算<small>2026 年 10 月 · 日常账本</small></div>
-      <div class="icon-btn" aria-label="编辑"><UiIcon name="edit" :size="16" /></div>
+      <button type="button" class="icon-btn" aria-label="编辑" @click="showToast('预算编辑将在 W3 接入接口')"><UiIcon name="edit" :size="16" /></button>
     </div>
 
     <div class="page">
@@ -70,21 +74,20 @@ const usedRatio = computed(() => budgetSummary.usedRatio)
             </div>
           </div>
           <span class="grow" />
-          <el-progress
-            type="circle"
-            :percentage="Math.min(100, Math.round(usedRatio * 100))"
-            :width="86"
-            :stroke-width="8"
+          <van-circle
+            v-model:current-rate="ringRate"
+            :rate="ringTarget"
+            :size="86"
+            :stroke-width="92"
             :color="usedRatio >= 1 ? '#F2634A' : '#F29A38'"
+            layer-color="#F2F4F7"
             class="budget-ring"
           >
-            <template #default>
-              <div class="budget-ring-center">
-                <b class="num">{{ percent(usedRatio) }}</b>
-                <span>已用</span>
-              </div>
-            </template>
-          </el-progress>
+            <div class="budget-ring-center">
+              <b class="num">{{ percent(usedRatio) }}</b>
+              <span>已用</span>
+            </div>
+          </van-circle>
         </div>
         <div class="divider" />
         <div class="hstack" style="font-size: 11px; color: var(--ink-400); gap: 6px">
@@ -135,11 +138,12 @@ const usedRatio = computed(() => budgetSummary.usedRatio)
               {{ amount(r.budgeted).replace('.00', '') }}
             </span>
           </div>
-          <el-progress
+          <van-progress
             :percentage="Math.min(100, Math.round(r.ratio * 100))"
-            :show-text="false"
+            :show-pivot="false"
             :stroke-width="7"
             :color="r.over ? '#F2634A' : r.near ? '#E8A020' : '#F29A38'"
+            track-color="#F2F4F7"
           />
           <div
             class="tiny"
@@ -160,14 +164,20 @@ const usedRatio = computed(() => budgetSummary.usedRatio)
               上月餐饮结余 ¥124 已结转至本月额度；居住类不参与结转。
             </div>
           </div>
-          <el-switch v-model="carryoverEnabled" size="small" aria-label="结余结转开关" />
+          <van-switch v-model="carryoverEnabled" size="20px" aria-label="结余结转开关" />
         </div>
       </div>
 
-      <el-button type="primary" size="large" class="w-full" style="margin-top: 18px">
+      <van-button
+        type="primary"
+        size="large"
+        block
+        style="margin-top: 18px"
+        @click="showToast('下月预算配置将在 W3 接入接口')"
+      >
         <UiIcon name="sliders" :size="16" />
         <span>调整下月预算</span>
-      </el-button>
+      </van-button>
     </div>
   </div>
 </template>
@@ -177,6 +187,8 @@ const usedRatio = computed(() => budgetSummary.usedRatio)
   flex: none;
 }
 .budget-ring-center {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;

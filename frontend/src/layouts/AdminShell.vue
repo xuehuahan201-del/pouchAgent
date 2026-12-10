@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import zhCn from 'element-plus/es/locale/lang/zh-cn'
 import UiIcon from '../components/ui/UiIcon'
+import '../styles/element-theme.css'
 
 const route = useRoute()
 const bodyEl = ref<HTMLElement | null>(null)
@@ -47,7 +49,8 @@ const NAV = [
 </script>
 
 <template>
-  <div class="admin-stage">
+  <el-config-provider :locale="zhCn">
+    <div class="admin-stage">
     <div class="admin-frame">
       <aside class="admin-side">
         <div class="brand">
@@ -96,4 +99,5 @@ const NAV = [
       </div>
     </div>
   </div>
+  </el-config-provider>
 </template>
