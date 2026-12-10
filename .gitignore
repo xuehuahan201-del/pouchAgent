@@ -23,8 +23,11 @@ logs/
 npm-debug.log*
 __pycache__/
 *.py[cod]
+.pytest_cache/
 .venv/
 venv/
+*.db
+backend/uploads/
 
 # 环境与密钥
 .env

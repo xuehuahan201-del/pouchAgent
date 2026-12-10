@@ -2,14 +2,29 @@
 
 > 定位修改或运行对象时读。只记必要关系，不虚构环境。更新遵循 [AGENTS.md](../../AGENTS.md) 写入规则。
 
-## 现有结构（实际，2026-12-06 核验）
+## 现有结构（实际，2026-12-10 核验）
 
 ```
 项目根\                     ← 项目根（git 仓库已初始化，远程见 V-git）
 ├── AGENTS.md                 ← AI 协作规则
 ├── PROJECT_INDEX.md          ← 任务路由
 ├── README.md                 ← 项目说明与文档入口
-├── frontend\                 ← Vue3 工程（D10，2026-12-06 创建并实现 23 页）
+├── backend\                  ← FastAPI + SQLAlchemy 2.0 async 后端（2026-12-10 W1-A/B 落地）
+│   ├── pyproject.toml        ← uv 依赖与 pytest 配置（Python 3.12）
+│   ├── uv.lock  .python-version  .env.example  alembic.ini
+│   ├── alembic\              ← 异步 Alembic 迁移环境（env.py / versions/）
+│   ├── app\
+│   │   ├── main.py           ← FastAPI 应用工厂、CORS、/uploads、/health、/api/v1
+│   │   ├── core\             ← config.py / database.py / security.py(Argon2+JWT) / deps.py
+│   │   ├── models\           ← 17 张全量 SQLAlchemy 2.0 异步表模型（W1~W5）
+│   │   ├── schemas\          ← Pydantic v2 请求/响应契约
+│   │   ├── service\          ← auth / transaction / category_helper 业务层
+│   │   ├── dao\              ← 数据访问层预留
+│   │   ├── api\v1\           ← auth / books / categories / merchants / transactions / admin_users
+│   │   ├── ai_core\  agent\  rag\  observability\  ← W2~W5 占位模块
+│   ├── scripts\init_db.py    ← 幂等建表 + 演示种子数据脚本（demo/admin/分类/商户/流水）
+│   └── tests\                ← pytest-asyncio 异步接口测试（内存 SQLite，8/8 通过）
+├── frontend\                 ← Vue3 工程（D1/D10/D12：用户端 Vant 4 + 管理端 Element-Plus 双壳）
 │   ├── index.html            ← 应用入口（zh-CN、theme-color #F29A38）
 │   ├── vite.config.ts  tsconfig*.json  package.json
 │   ├── public\               ← favicon.svg、icons.svg（图标 sprite）
@@ -62,24 +77,24 @@
 
 > **两端布局口径（D11，2026-12-06 实测）**：管理端已无 `.admin-scaler` 固定缩放，改 `.admin-frame` 流体（`max-width:1440px`）+ `.dgrid*` 栅格；用户端 `.frame` 为 100%（手机）/ 430px（≥640）/ 520px（≥1024），假 `.statusbar` 已隐藏。原型 `prototype/` 仍保留评审用 390×844 / 1280×800 展示框，两者刻意不一致，以 `frontend/` 为运行态口径。
 
-## 规划结构（**规划态，后端尚未创建**——W1 后端脚手架落地后以实际为准修订本节）
+## 规划结构（**规划态，待 W6 落地**）
 
 ```
-backend\    FastAPI 应用（api / service / dao / ai_core / agent / rag / observability 分层）
 docker-compose.yml（W6，规划）
 ```
 
-> 现状：仓库里**没有 backend 目录**，全部是前端产物（`frontend/`、`prototype/`）与文档。后端骨架属 W1 首项，见 [NOW.md](NOW.md) 下一步第 3 条。
+> 现状：`backend/` W1 骨架与核心业务接口已落地（W2~W5 的 `ai_core` / `agent` / `rag` / `observability` 当前为占位包）；前端 `frontend/src/api/` 与 `src/stores/` 将在 W1-C 联调阶段创建。
 > 规划细节的权威出处：[../可行性分析报告.md](../可行性分析报告.md) 4.1 总体架构。未创建前，任何文档不得把规划结构写成既成事实。
 
 ## 环境与版本
 
 | 项 | 值 | 状态 |
 |---|---|---|
-| Python | 3.14.2（本机实测，`python -V`） | 已核验（项目需求指定 3.12，见下） |
+| Python | 3.12.13（`backend/.venv`，由 `uv` 独立锁定；系统 Python 3.14.8 未受影响） | 已核验（2026-12-10） |
 | Node | v24.14.0（本机实测，`node -v`） | 已核验 |
-| 前端 dev 端口 | 5174（`frontend/`，Vite）；原型静态服务用 5173 | 已核验（两者可并存） |
-| MySQL | 版本未定 | 待核实（RISKS V5） |
+| 前端 dev 端口 | 5174（`frontend/`，Vite，已配 `/api` → `127.0.0.1:8000` 代理）；原型静态服务用 5173 | 已核验 |
+| 后端 dev 端口 | 8000（`backend/`，Uvicorn） | 已配置 |
+| MySQL | 8.0.18（本机已核验 `mysql --version`；自动化测试走内存 `aiosqlite`） | 已核验（待用户配置 `.env` 密码连真实库） |
 | AI 端点 | `https://dashscope.aliyuncs.com/compatible-mode/v1`（OpenAI 兼容） | 已确认（DECISIONS D5） |
 | API Key | 使用者自填，不入库不入文档 | 已确认（项目需求） |
 | 部署环境 | 未定（本地演示/云服务器） | 待核实（RISKS V6） |

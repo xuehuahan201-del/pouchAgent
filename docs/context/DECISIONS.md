@@ -120,6 +120,16 @@
 - **范围**：`frontend/src/pages/user/` 全部 11 页及后续 W1~W5 新增功能文案。
 - **来源**：用户明确确认（2026-12-09 业务流程审查 3 项拍板）。
 
+## D14 后端 ORM 升级为 SQLAlchemy 2.0 async 并补齐工程依赖清单
+
+- **日期**：2026-12-10
+- **决策**：
+  1. 后端 ORM 由原规划的 `Tortoise ORM + aiomysql` 调整为 **SQLAlchemy 2.0（async，`Mapped` / `mapped_column` 类型声明）+ Alembic 迁移**，MySQL 8.0 异步驱动优先 `asyncmy`（若 Windows wheel 不可用则回退 `aiomysql`），自动化测试使用内存 `sqlite+aiosqlite` 保证零外部库依赖可跑。
+  2. 同步补齐文档原漏配但功能强依赖的工程组件：后端补 `pwdlib[argon2]`（密码哈希）、`python-multipart`（文件上传）、标准库 `csv` 编码识别（账单导入主力）及 W4 轻量 `APScheduler`（周报/月报定时）；前端 W1 补 `Pinia`（状态管理），W4 补 `marked + dompurify`（AI 回复安全渲染）与原生 `fetch` + `ReadableStream`（替代 Axios 消费 SSE 流式问答）；AI 流式调用统一开启 `stream_options={"include_usage": True}` 以支撑观测后台 Token 统计。
+- **理由**：本项目包含大量聚合统计（月度汇总、预算 `activity/leftover`、L2 时间衰减预测、周报月报排行、AI 调用观测趋势），SQLAlchemy 2.0 async + Alembic 在复杂查询表达力、迁移稳定性与 Python 3.12 生态兼容性上明显优于 Tortoise ORM + Aerich；补齐上传、密码哈希、SSE 与 Markdown 安全渲染缺口可避免 W1~W4 返工。
+- **范围**：`backend/` 全部数据层与业务层，`frontend/` 状态管理与 W4 SSE/Markdown 渲染层。
+- **来源**：2026-12-10 技术栈与功能匹配度复盘，用户明确拍板确认。
+
 ---
 
 ## 待定建议（明确区分：以下是建议，不是决策）

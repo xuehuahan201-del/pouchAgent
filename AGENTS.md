@@ -6,10 +6,10 @@
 
 ## 技术栈速览（2026-12-06 确认，决策依据见 [docs/context/DECISIONS.md](docs/context/DECISIONS.md)）
 
-- 后端：FastAPI + Uvicorn + Pydantic + Tortoise ORM（异步）+ aiomysql + LangChain 1.x + LangGraph + PyJWT，Python 3.12，MySQL
-- 前端：Vue3 + Vite + Element-Plus + Vue-Router + Axios + ECharts + Marked + DOMPurify（**保持 Vue3，不改 React**）
+- 后端：FastAPI + Uvicorn + Pydantic + SQLAlchemy 2.0（异步）+ MySQL 驱动（`asyncmy` / `aiomysql`）+ Alembic + PyJWT + `pwdlib[argon2]` + `python-multipart` + LangChain 1.x + LangGraph，Python 3.12，MySQL 8.0（自动化测试用 `aiosqlite`）
+- 前端：Vue3 + Vite + TypeScript + 双壳（用户端 Vant 4 / 管理端 Element-Plus）+ Vue-Router + Pinia + Axios + 原生 `fetch` SSE + ECharts + Marked + DOMPurify（**保持 Vue3，不改 React**）
 - AI：阿里云百炼 DashScope，经 OpenAI 兼容端点 + `langchain_openai.ChatOpenAI` 集成；管理端维护对话/视觉/向量模型，API Key 用户自填
-- 文档处理：Pillow / openpyxl / xlrd
+- 文档处理：Pillow / openpyxl / 标准库 `csv`（UTF-8 BOM / GBK 识别）/ xlrd（兼容旧 `.xls`）
 
 ## 读取规则（接手任务时适用）
 

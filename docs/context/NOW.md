@@ -59,6 +59,12 @@
     - 产物依赖图实测：用户端全部 25 个 JS chunk 合计 301 kB，含 `element-plus` = **0**、含 `echarts` = **0**；管理端 25 个 JS chunk 含 `vant` = **0**
     - 真实浏览器（390×844 & 1280×800）全量核验：全检路由 0 控制台报错、0 横向溢出；验证数字键盘删除/输入/「完成」收起、滚轮时间选择器、左滑单元格、底部 ActionSheet、底部报告弹层、`van-circle` 居中偏差 `0px` 及管理端 Element-Plus 暖色主题与 ECharts 正常渲染
     - 校验级别：**用户验收通过**（构建通过 + 浏览器交互与视觉自检通过）；2026-12-10 已将 `feat/frontend-vant4-split-shell` 合入 `main`
+- [x] **W1-A/B 后端地基骨架、全量 17 表模型与核心业务 API**（2026-12-10，`feat/w1-backend-foundation` 分支，按 [DECISIONS.md](DECISIONS.md) D14 落地）
+  - **环境与骨架**：通过 `uv` 锁定 `backend/.venv`（Python 3.12.13，不影响系统 3.14.8），采用 **SQLAlchemy 2.0 async + `asyncmy` + Alembic + `pwdlib[argon2]` + PyJWT + `python-multipart`**
+  - **全量建表与种子脚本**：覆盖 W1~W5 共 **17 张表**（`users` / `books` / `categories` / `merchants` / `transactions` / `budgets` / `budget_alerts` / `classify_rules` / `ai_models` / `prompt_templates` / `system_params` / `user_preferences` / `chat_conversations` / `chat_messages` / `ai_call_logs` / `tool_call_logs` / `diagnosis_reports`），附幂等初始化与演示种子脚本 [../../backend/scripts/init_db.py](../../backend/scripts/init_db.py)
+  - **W1 核心接口（`/api/v1`）**：认证与用户资料（注册自动建默认账本、登录记住 7 天、改昵称、改密递增 `token_version` 踢旧 Token、头像上传）、账本 CRUD、二级分类列表/树与管理员 CRUD、商户库 CRUD 与合并归并、交易流水 CRUD/月度汇总/大类含子分类筛选/软删除、管理端用户列表与禁用即时踢下线
+  - **实测证据（2026-12-10）**：`pytest -v` **8 passed in 2.75s**（内存 `aiosqlite` 零外部依赖）；17 张表 MySQL 8.0 方言 DDL 编译全部通过；OpenAPI 契约完整生成
+  - 校验级别：**测试通过**（真实本机 MySQL 实例连接待填 `.env`，前端联调将在 W1-C 完成）
 
 ## 进行中
 
@@ -70,9 +76,9 @@
 
 ## 下一步（按顺序）
 
-1. **W1 后端脚手架与契约冻结**：确认 Python 3.12（`uv` 独立虚拟环境）后，按 [MAP.md](MAP.md) 规划态搭建后端骨架并连接本机 MySQL 8.0（自动化测试走内存 SQLite）；先冻结前后端 OpenAPI 契约，再建 `frontend/src/api/` 与 `src/stores/`，把 mock 替换为真实 Axios 调用并补齐 JWT 路由守卫（消费 `/admin` 预留的 `meta.requiresAdmin`，对应 [RISKS.md](RISKS.md) R7/R8）
-2. **W2 首日 P1 实测**：DashScope 流式工具调用（[RISKS.md](RISKS.md) R1，当前为待核实项）
-3. 清理 [RISKS.md](RISKS.md) 中其余「待核实」条目（百炼可用型号清单等；本机 MySQL 8.0.18 已核验）
+1. **W1-C 前端真实接口联调与 JWT 路由守卫**：在 `frontend/` 引入 Pinia、创建 `src/api/` 与 `src/stores/`，补齐 JWT Axios 拦截器与路由守卫（消费 `/admin` 预留的 `meta.requiresAdmin`，闭环 [RISKS.md](RISKS.md) R8），将登录、账本、手动记账、管理端用户/分类/商户页切至真实 FastAPI 接口并完成端到端联调；同步在用户填写 `backend/.env` 后实测本机 MySQL 8.0 建表
+2. **W2 首日 P1 实测**：DashScope 流式工具调用（[RISKS.md](RISKS.md) R1，当前为待核实项），并推进模型配置、一句话/截图记账、分类三层兜底与 CSV/Excel 导入
+3. 清理 [RISKS.md](RISKS.md) 中其余「待核实」条目（百炼可用型号清单等；本机 MySQL 8.0.18 与 Python 3.12 已核验）
 
 ## 证据入口
 
