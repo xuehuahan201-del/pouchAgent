@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { showToast } from 'vant'
+import 'vant/es/toast/style'
 import UiIcon from '../../components/ui/UiIcon'
 import { yuan } from '../../utils/format'
 
@@ -12,8 +14,19 @@ const text = ref('昨天中午跟同事吃海底捞花了 328，AA 之后我付�
 const rawTotal = ref('328')
 const personal = ref(10950)
 const recognized = ref(true)
+const shotFileName = ref('')
 
 const confidence = computed(() => 0.94)
+
+function onReadShot(file: unknown) {
+  const item = Array.isArray(file) ? file[0] : file
+  const f = (item as { file?: File } | undefined)?.file
+  if (f) {
+    shotFileName.value = f.name
+    recognized.value = true
+    showToast(`已载入 ${f.name}，识别结果已更新`)
+  }
+}
 </script>
 
 <template>
@@ -25,14 +38,21 @@ const confidence = computed(() => 0.94)
 
     <div class="page">
       <div class="seg" style="margin-bottom: 16px">
-        <button :class="{ on: mode === 'text' }" @click="mode = 'text'">一句话</button>
-        <button :class="{ on: mode === 'shot' }" @click="mode = 'shot'">截图</button>
+        <button type="button" :class="{ on: mode === 'text' }" @click="mode = 'text'">一句话</button>
+        <button type="button" :class="{ on: mode === 'shot' }" @click="mode = 'shot'">截图</button>
       </div>
 
       <template v-if="mode === 'text'">
         <div class="field">
           <label>说说这笔记了啥</label>
-          <el-input v-model="text" type="textarea" :rows="3" placeholder="例如：午饭点外卖花了 35" resize="none" />
+          <van-field
+            v-model="text"
+            class="v-field-box is-textarea"
+            type="textarea"
+            rows="3"
+            autosize
+            placeholder="例如：午饭点外卖花了 35"
+          />
           <div class="hstack" style="gap: 6px; margin-top: 8px">
             <span class="src-tag ai">智能识别</span>
             <span class="tiny">支持一句话记录多笔消费，入账前可修改</span>
@@ -40,14 +60,14 @@ const confidence = computed(() => 0.94)
         </div>
 
         <div class="hstack" style="gap: 8px">
-          <el-button size="large" class="grow" style="margin: 0" @click="mode = 'shot'">
+          <van-button size="large" class="grow" @click="mode = 'shot'">
             <UiIcon name="camera" :size="17" />
             <span>改用截图</span>
-          </el-button>
-          <el-button type="primary" size="large" class="grow" style="margin: 0" :disabled="!text.trim()" @click="recognized = true">
+          </van-button>
+          <van-button type="primary" size="large" class="grow" :disabled="!text.trim()" @click="recognized = true">
             <UiIcon name="sparkles" :size="17" />
             <span>帮我还原</span>
-          </el-button>
+          </van-button>
         </div>
       </template>
 
@@ -58,12 +78,14 @@ const confidence = computed(() => 0.94)
         </div>
         <div class="dropzone">
           <div class="ic"><UiIcon name="image" :size="22" /></div>
-          <h4>上传小票 / 账单截图</h4>
+          <h4>{{ shotFileName || '上传小票 / 账单截图' }}</h4>
           <p>支持 JPG / PNG · 单张 ≤ 8MB · 自动识别金额与商户</p>
-          <el-button size="small" style="margin-top: 12px">
-            <UiIcon name="upload" :size="14" />
-            <span>选择图片</span>
-          </el-button>
+          <van-uploader accept="image/*" :after-read="onReadShot" style="margin-top: 12px">
+            <van-button size="small">
+              <UiIcon name="upload" :size="14" />
+              <span>{{ shotFileName ? '重新选择图片' : '选择图片' }}</span>
+            </van-button>
+          </van-uploader>
         </div>
         <div class="tiny" style="margin-top: 10px; line-height: 1.7">
           上传后系统会自动提取金额、时间与商户，如上传非账单图片会给出提示，入账前可逐项核对修改。
@@ -128,11 +150,11 @@ const confidence = computed(() => 0.94)
         </div>
 
         <div class="hstack" style="gap: 10px; margin-top: 18px">
-          <el-button size="large" class="grow" style="margin: 0" @click="router.push('/home')">放弃</el-button>
-          <el-button type="primary" size="large" class="grow" style="flex: 2; margin: 0" @click="router.push('/bills')">
+          <van-button size="large" class="grow" @click="router.push('/home')">放弃</van-button>
+          <van-button type="primary" size="large" class="grow" style="flex: 2" @click="router.push('/bills')">
             <UiIcon name="check" :size="17" />
             <span>确认入账</span>
-          </el-button>
+          </van-button>
         </div>
         <div class="tiny" style="text-align: center; margin-top: 10px">
           入账后将标记为 <span class="src-tag ai">AI</span> 记账，方便后续筛选

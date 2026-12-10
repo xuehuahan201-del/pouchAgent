@@ -46,6 +46,19 @@
     - `npm run build`（`vue-tsc -b && vite build`）：0 错误，827ms 通过（仅既有 1.03MB vendor chunk 告警）
     - 真实浏览器（390×844 & 1280×800）多轮视觉与交互自检通过：全检路由 0 控制台报错、0 横向溢出、0 元素重叠（详见 [RUNBOOK.md](RUNBOOK.md) 第 6 节）
     - 校验级别：**用户验收通过**（构建通过 + 浏览器交互与视觉自检通过）；2026-12-10 已将 `feat/frontend-routing-a11y-fixes` 合入 `main`
+- [x] **D1 双壳组件库拆分落地：用户端迁至 Vant 4 + 管理端隔离 Element-Plus**（2026-12-10，`feat/frontend-vant4-split-shell` 分支，落实 [DECISIONS.md](DECISIONS.md) D1/D11 延后项）
+  - **按需引入与双壳完全隔离**：`main.ts` 移除全量 `ElementPlus` 注册；`vite.config.ts` 接入 `unplugin-vue-components`（`VantResolver` + `ElementPlusResolver`）、`@` 路径别名与 `/api` 开发代理，卸载未使用的 `@element-plus/icons-vue`；`UserShell.vue` 独占引入 `vant-theme.css` 与 `@vant/touch-emulator`（桌面鼠标无缝兼容移动端触控组件）；`AdminShell.vue` 独占引入 `<el-config-provider :locale="zhCn">` 与 `element-theme.css`
+  - **11 个用户端页面全量迁移 Vant 4 与移动端原生交互增强**：
+    - `EntryPage` 新增 `van-number-keyboard`（数字小键盘）与 `van-picker-group` + `van-date-picker`/`van-time-picker`（滚轮日期时间选择器）
+    - `BillsPage` 流水行接入 `van-swipe-cell`（左滑删除）与底部 `van-popup` 新建账本弹层
+    - `DiagnosisPage` 诊断范围改用底部 `van-action-sheet`，历史报告抽屉改用圆角底部 `van-popup`
+    - `BudgetPage` 圆环改用 `van-circle`（实测居中偏差 `dx=0, dy=0`）、进度条改用 `van-progress`、开关改用 `van-switch`
+    - `LoginPage` / `EntryAiPage` / `EntryImportPage` / `ChatPage` / `ReportPage` / `ProfilePage` 全部替换为 `van-form` / `van-field` / `van-uploader` / `van-button` / `van-switch` / `van-progress` / `van-popup` / `showToast`
+  - **实测证据（2026-12-10）**：
+    - `npm run build`（`vue-tsc -b && vite build`）：0 错误，1.37s 通过；入口 JS 从 ~1.04 MB（gzip 338 kB）降至 **113.10 kB**（gzip **43.74 kB**），仅管理端 `AiLogsPage` 因 ECharts 懒加载占 542.04 kB（gzip 183.89 kB）
+    - 产物依赖图实测：用户端全部 25 个 JS chunk 合计 301 kB，含 `element-plus` = **0**、含 `echarts` = **0**；管理端 25 个 JS chunk 含 `vant` = **0**
+    - 真实浏览器（390×844 & 1280×800）全量核验：全检路由 0 控制台报错、0 横向溢出；验证数字键盘删除/输入/「完成」收起、滚轮时间选择器、左滑单元格、底部 ActionSheet、底部报告弹层、`van-circle` 居中偏差 `0px` 及管理端 Element-Plus 暖色主题与 ECharts 正常渲染
+    - 校验级别：**构建通过 + 浏览器交互与视觉自检通过**；位于 `feat/frontend-vant4-split-shell` 分支，待用户视觉验收与合入 `main`
 
 ## 进行中
 
@@ -57,10 +70,10 @@
 
 ## 下一步（按顺序）
 
-1. **W1 后端脚手架与契约冻结**：目录结构按 [MAP.md](MAP.md) 规划态执行（先锁定 Python 3.12 环境）；先冻结前后端 OpenAPI 契约，再建 `frontend/src/api/` 与 `src/stores/`，把 mock 替换为真实 Axios 调用并补齐 JWT 路由守卫（消费 `/admin` 预留的 `meta.requiresAdmin`，对应 [RISKS.md](RISKS.md) R7/R8）
-2. **W1 工程债评估**：结合 D12（已全站采用 Element-Plus 组件），W1 前重新确认是否仍引入 Vant 4 或改为 Element-Plus 按需引入（`unplugin-vue-components`）解决 ~1MB vendor chunk 体积问题（原 D1/D11 延后项）；同步可按需处理前端工程配置（`vite.config.ts` `@` 别名、`/api` 代理、拆包）与清理未使用的 `@element-plus/icons-vue`
+1. **前端 Vant 4 双壳验收与合入**：请用户在 http://127.0.0.1:5174/ 验收 2026-12-10 用户端 Vant 4 迁移与双壳拆包改动，确认后将 `feat/frontend-vant4-split-shell` 合入 `main`
+2. **W1 后端脚手架与契约冻结**：确认 Python 3.12（`uv` 独立虚拟环境）后，按 [MAP.md](MAP.md) 规划态搭建后端骨架并连接本机 MySQL 8.0（自动化测试走内存 SQLite）；先冻结前后端 OpenAPI 契约，再建 `frontend/src/api/` 与 `src/stores/`，把 mock 替换为真实 Axios 调用并补齐 JWT 路由守卫（消费 `/admin` 预留的 `meta.requiresAdmin`，对应 [RISKS.md](RISKS.md) R7/R8）
 3. **W2 首日 P1 实测**：DashScope 流式工具调用（[RISKS.md](RISKS.md) R1，当前为待核实项）
-4. 清理 [RISKS.md](RISKS.md) 中其余「待核实」条目（MySQL 实际版本、百炼可用型号清单）
+4. 清理 [RISKS.md](RISKS.md) 中其余「待核实」条目（百炼可用型号清单等；本机 MySQL 8.0.18 已核验）
 
 ## 证据入口
 

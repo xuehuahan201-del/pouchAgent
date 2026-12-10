@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
+import type { ActionSheetAction } from 'vant'
 import UiIcon from '../../components/ui/UiIcon'
 import { yuan } from '../../utils/format'
 import { diagnosisReport } from '../../mock'
@@ -26,9 +27,23 @@ interface HistoryReport {
 const tab = ref<'report' | 'history'>('report')
 const selectedScope = ref('2026 年 10 月')
 const scopes = ['2026 年 10 月', '近 30 天消费', '外卖支出专项']
+const scopeSheetOpen = ref(false)
 const diagnosing = ref(false)
 const lastUpdated = ref('2026-10-24 15:41')
 const adopted = ref<number[]>([])
+
+const scopeActions = computed<ActionSheetAction[]>(() =>
+  scopes.map((s) => ({
+    name: s,
+    color: s === selectedScope.value ? '#C76912' : undefined,
+    subname: s === selectedScope.value ? '当前选中' : undefined
+  }))
+)
+
+function onSelectScope(action: ActionSheetAction) {
+  if (action.name) selectedScope.value = action.name
+  scopeSheetOpen.value = false
+}
 
 const ADVICE: Advice[] = [
   {
@@ -159,9 +174,16 @@ onBeforeUnmount(() => {
   <div style="position: relative; min-height: 100%">
     <div class="appbar">
       <div class="title">消费诊断<small>已生成 {{ historyReports.length }} 份诊断报告</small></div>
-      <el-button link aria-label="重新诊断" :loading="diagnosing" @click="runDiagnosis">
-        <UiIcon v-if="!diagnosing" name="refresh" :size="16" />
-      </el-button>
+      <button
+        type="button"
+        class="icon-btn"
+        aria-label="重新诊断"
+        :disabled="diagnosing"
+        @click="runDiagnosis"
+      >
+        <van-loading v-if="diagnosing" size="15" color="#F29A38" />
+        <UiIcon v-else name="refresh" :size="16" />
+      </button>
     </div>
 
     <div class="page">
@@ -182,13 +204,25 @@ onBeforeUnmount(() => {
             </div>
           </div>
           <div class="hstack" style="gap: 8px; margin-top: 14px">
-            <el-select v-model="selectedScope" size="small" style="width: 146px" aria-label="选择诊断范围">
-              <el-option v-for="s in scopes" :key="s" :label="s" :value="s" />
-            </el-select>
+            <button
+              type="button"
+              class="scope-picker-btn"
+              aria-label="选择诊断范围"
+              @click="scopeSheetOpen = true"
+            >
+              <span>{{ selectedScope }}</span>
+              <UiIcon name="chevronDown" :size="14" />
+            </button>
             <span class="grow" />
-            <el-button type="primary" size="small" :loading="diagnosing" @click="runDiagnosis">
-              <span>{{ diagnosing ? '诊断中…' : '立即诊断' }}</span>
-            </el-button>
+            <van-button
+              type="primary"
+              size="small"
+              :loading="diagnosing"
+              loading-text="诊断中…"
+              @click="runDiagnosis"
+            >
+              立即诊断
+            </van-button>
           </div>
         </div>
 
@@ -209,17 +243,17 @@ onBeforeUnmount(() => {
           <div class="decomp">
             <div class="dc">
               <span class="nm">餐饮超支</span>
-              <div class="grow"><el-progress :percentage="100" :show-text="false" :stroke-width="7" color="#F2634A" /></div>
+              <div class="grow"><van-progress :percentage="100" :show-pivot="false" :stroke-width="7" color="#F2634A" track-color="#F2F4F7" /></div>
               <span class="pv">¥86</span>
             </div>
             <div class="dc">
               <span class="nm">外卖占比</span>
-              <div class="grow"><el-progress :percentage="34" :show-text="false" :stroke-width="7" color="#F29A38" /></div>
+              <div class="grow"><van-progress :percentage="34" :show-pivot="false" :stroke-width="7" color="#F29A38" track-color="#F2F4F7" /></div>
               <span class="pv">34%</span>
             </div>
             <div class="dc">
               <span class="nm">未用额度</span>
-              <div class="grow"><el-progress :percentage="74" :show-text="false" :stroke-width="7" color="#0EA37B" /></div>
+              <div class="grow"><van-progress :percentage="74" :show-pivot="false" :stroke-width="7" color="#0EA37B" track-color="#F2F4F7" /></div>
               <span class="pv">¥710</span>
             </div>
           </div>
@@ -235,13 +269,13 @@ onBeforeUnmount(() => {
             <span class="chip brand">{{ String(a.id).padStart(2, '0') }}</span>
             <span style="font-size: 12.5px; font-weight: 600">{{ a.title }}</span>
             <span class="grow" />
-            <el-button
+            <van-button
               size="small"
               :type="adopted.includes(a.id) ? 'primary' : 'default'"
               @click="adopt(a.id)"
             >
               {{ adopted.includes(a.id) ? '已采纳' : '采纳' }}
-            </el-button>
+            </van-button>
           </div>
           <p class="tiny" style="margin: 8px 0 0; line-height: 1.65; color: var(--ink-500)">
             {{ a.detail }}
@@ -284,27 +318,47 @@ onBeforeUnmount(() => {
               <div class="t">{{ r.title }}</div>
               <div class="s">{{ r.date }} · {{ r.summary }}</div>
             </div>
-            <el-tag :type="r.status === 'ok' ? 'success' : 'danger'" size="small" effect="light">
+            <van-tag
+              :color="r.status === 'ok' ? '#E6F7F2' : '#FFEEE9'"
+              :text-color="r.status === 'ok' ? '#0EA37B' : '#F2634A'"
+            >
               {{ r.status === 'ok' ? '已完成' : '未完成' }}
-            </el-tag>
+            </van-tag>
           </div>
         </div>
       </template>
     </div>
 
-    <el-drawer
-      v-model="drawerOpen"
-      :title="activeReport?.title || '诊断报告详情'"
-      direction="btt"
-      size="70%"
-      append-to-body
-      class="report-drawer"
+    <van-action-sheet
+      v-model:show="scopeSheetOpen"
+      :actions="scopeActions"
+      title="选择诊断范围"
+      cancel-text="取消"
+      close-on-click-action
+      teleport="body"
+      @select="onSelectScope"
+    />
+
+    <van-popup
+      v-model:show="drawerOpen"
+      position="bottom"
+      round
+      closeable
+      teleport="body"
     >
-      <template v-if="activeReport">
+      <div v-if="activeReport" class="v-sheet-body">
+        <div class="v-sheet-handle" />
+        <div class="v-sheet-head">
+          <h3>{{ activeReport.title }}</h3>
+        </div>
+
         <div class="hstack" style="gap: 8px; margin-bottom: 14px">
-          <el-tag :type="activeReport.status === 'ok' ? 'success' : 'danger'" size="small" effect="light">
+          <van-tag
+            :color="activeReport.status === 'ok' ? '#E6F7F2' : '#FFEEE9'"
+            :text-color="activeReport.status === 'ok' ? '#0EA37B' : '#F2634A'"
+          >
             {{ activeReport.status === 'ok' ? '已完成' : '未完成' }}
-          </el-tag>
+          </van-tag>
           <span class="tiny">{{ activeReport.scope }} · {{ activeReport.date }}</span>
         </div>
 
@@ -327,19 +381,32 @@ onBeforeUnmount(() => {
           </ul>
         </template>
         <div v-else style="margin-top: 8px">
-          <el-button type="primary" class="w-full" @click="drawerOpen = false; tab = 'report'; runDiagnosis()">
+          <van-button type="primary" size="large" block @click="drawerOpen = false; tab = 'report'; runDiagnosis()">
             重新发起本次诊断
-          </el-button>
+          </van-button>
         </div>
-      </template>
-    </el-drawer>
+      </div>
+    </van-popup>
   </div>
 </template>
 
 <style scoped>
-:deep(.el-drawer__header) {
-  margin-bottom: 10px;
-  font-weight: 700;
-  color: var(--ink-900);
+.scope-picker-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink-700);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+}
+.scope-picker-btn:active {
+  background: #ECEEF2;
 }
 </style>

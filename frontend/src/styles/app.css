@@ -119,9 +119,6 @@ body {
 .dcard > .el-table { border-radius: 0 0 16px 16px; }
 .dcard > .el-table::before { display: none; }
 
-/* 手机框内的 EP 弹层（dialog）改为手机内浮层 */
-.frame .el-overlay { position: absolute; }
-
 /* 聊天页输入区：原型里绝对定位于机框底部；Vue 中页面处于滚动容器内，改为粘附底部。
    注意不要用负外边距扩张：flex 列里自动宽度会被负 margin 撑破机框。 */
 .composer.sticky {
@@ -135,13 +132,6 @@ body {
 
 /* 管理端里 el-drawer / el-dialog 需要覆盖整个 admin-frame */
 .admin-frame .el-overlay { position: absolute; }
-
-/* 用户端底部抽屉在桌面端居中对齐手机列宽 */
-.report-drawer.el-drawer.btt {
-  border-radius: 24px 24px 0 0;
-  max-width: 520px;
-  margin: 0 auto;
-}
 
 /* ---- 语义化按钮重置、键盘焦点与禁用态 ---- */
 button.btn,

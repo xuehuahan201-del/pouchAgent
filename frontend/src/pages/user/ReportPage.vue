@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { showToast } from 'vant'
+import 'vant/es/toast/style'
 import UiIcon from '../../components/ui/UiIcon'
 import { amount, percent, yuan } from '../../utils/format'
 import { reports } from '../../mock'
@@ -35,13 +37,13 @@ const highlights = computed(() => [
     <div class="appbar">
       <router-link class="icon-btn" to="/home" aria-label="返回"><UiIcon name="chevronLeft" :size="17" /></router-link>
       <div class="title">财务报告<small>{{ week.range }}</small></div>
-      <div class="icon-btn" aria-label="导出"><UiIcon name="download" :size="16" /></div>
+      <button type="button" class="icon-btn" aria-label="导出" @click="showToast('报告导出将在 W4 接入')"><UiIcon name="download" :size="16" /></button>
     </div>
 
     <div class="page">
       <div class="seg">
-        <button :class="{ on: range === 'week' }" @click="range = 'week'">周报</button>
-        <button :class="{ on: range === 'month' }" @click="range = 'month'">月报</button>
+        <button type="button" :class="{ on: range === 'week' }" @click="range = 'week'">周报</button>
+        <button type="button" :class="{ on: range === 'month' }" @click="range = 'month'">月报</button>
       </div>
 
       <div v-if="range === 'week'">
@@ -84,11 +86,12 @@ const highlights = computed(() => [
               <span v-if="c.over" class="chip expense" style="font-size: 9.5px">超支</span>
               <span class="nums"><b class="num">{{ c.text }}</b> · {{ c.pct }}</span>
             </div>
-            <el-progress
+            <van-progress
               :percentage="Math.round(c.ratio * 100)"
-              :show-text="false"
+              :show-pivot="false"
               :stroke-width="7"
               :color="c.over ? '#F2634A' : '#F29A38'"
+              track-color="#F2F4F7"
             />
           </div>
         </div>
@@ -145,10 +148,16 @@ const highlights = computed(() => [
         </div>
       </div>
 
-      <el-button type="primary" size="large" class="w-full" style="margin-top: 18px">
+      <van-button
+        type="primary"
+        size="large"
+        block
+        style="margin-top: 18px"
+        @click="showToast('图片分享将在 W4 接入')"
+      >
         <UiIcon name="download" :size="16" />
         <span>导出图片分享</span>
-      </el-button>
+      </van-button>
       <p class="tiny" style="text-align: center; margin-top: 10px">月报于每月 1 日 08:00 自动生成</p>
     </div>
   </div>
